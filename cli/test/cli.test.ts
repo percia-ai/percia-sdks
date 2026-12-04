@@ -195,6 +195,19 @@ describe("watches", () => {
 		const list = await e.run("watches", "list");
 		expect(list.out).not.toContain("whsec_");
 	});
+	it("create --engine sends the engine and prints what runs it", async () => {
+		e.mock.script("createWatch", { status: 201, body: { id: "w_2", displayStatus: "active", engine: "preview-211", engineRunning: { engine: "preview-211", release: "v2-0.12.0" } } });
+		const r = await e.run("watches", "create", "--source", "percia-file://u1", "--goal", "A person at the door", "--engine", "preview-211", "--json");
+		expect(r.code, r.err).toBe(0);
+		expect(e.mock.requests[0].body).toEqual({ sourceUrl: "percia-file://u1", goal: "A person at the door", engine: "preview-211" });
+		e.mock.script("createWatch", { status: 201, body: { id: "w_3", displayStatus: "active", engine: "preview-211", engineRunning: { engine: "preview-211", release: "v2-0.12.0" } } });
+		const t = await e.run("watches", "create", "--source", "percia-file://u1", "--goal", "A person at the door", "--engine", "preview-211");
+		expect(t.out).toContain("Engine: preview-211 (release v2-0.12.0)");
+	});
+	it("create without --engine sends no engine field", async () => {
+		await e.run("watches", "create", "--source", "rtsp://cam.example.com/s", "--goal", "A person at the door");
+		expect(e.mock.requests[0].body).not.toHaveProperty("engine");
+	});
 	it("validates usage before calling the API", async () => {
 		expect((await e.run("watches", "create", "--source", "rtsp://x")).code).toBe(2);
 		expect((await e.run("watches", "create", "--source", "rtsp://x", "--goal", "g", "--agent", "a")).code).toBe(2);

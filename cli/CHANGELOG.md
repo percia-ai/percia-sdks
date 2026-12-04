@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.6 (2026-12-04)
+
+- `percia watches create --engine <line>` (for example `preview-211`); the result prints the engine and its release, `watches get` shows `engineRelease`. Built against `@percia/sdk` 0.3.6.
+
 ## 0.3.5 (2026-11-27)
 
 - `percia watches create --help` describes `--agent` / `--agent-version` as available again (the API deploys a published agent). Built against `@percia/sdk` 0.3.5.

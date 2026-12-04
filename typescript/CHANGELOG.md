@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.6 (2026-12-04)
+
+- `client.watches.create(body, { engine: "preview-211" })` sends the optional `engine` field (also accepted in the body); `engineOf(watch)` returns `{ line, running, release }`. `SDK_VERSION` is 0.3.6. README: "Choosing an engine".
+
 ## 0.3.5 (2026-11-27)
 
 - Synced with the Percia API (146 operations). Deploying a published agent to a watch (`agentId`, `agentVersion`) works again: its concerns are what the watch judges, and a version a watch cannot run answers 422 `agent_deploy_unavailable`, also from `POST /api/agents/{id}/publish` when a watch follows the latest. Create can answer 400 `agent_not_published`. Redeeming a used-up code answers 409 `code_fully_claimed` (new error code). `SDK_VERSION` is 0.3.5.

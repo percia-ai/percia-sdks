@@ -129,6 +129,26 @@ client.request("POST", "/hooks", json={"url": "...", "events": ["goal.met"]})
 
 Results of `client.watches`, `client.events`, `client.cameras`, `client.integrations`, `client.hooks` are the generated attrs models in `percia._generated.models` (snake_case attributes, `.to_dict()` for the API shape). Request bodies take either those models or plain dicts in the API's camelCase JSON shape. `client.account.get_me()` calls `GET /api/me`, which the OpenAPI document marks as session-cookie only: an API key is refused (401).
 
+## Choosing an engine
+
+Optional, and not part of the public API description: `engine` selects which Percia engine line a new watch runs. It is available to accounts with engine access; any other account gets `ValidationError` (400, `field: "engine"`) and nothing is created.
+
+```python
+from percia import Percia, engine_of
+
+client = Percia(api_key="pk_live_...")
+watch = client.watches.create(
+    {"sourceUrl": "percia-file://<uploadId>", "goal": "A person is standing at the front door"},
+    engine="preview-211",           # Percia 2.0.11; "standard" = the default engine
+)
+info = engine_of(watch)             # EngineInfo(line="preview-211", running="preview-211", release="v2-0.12.0")
+```
+
+- The value is an **engine line id** (`preview-211`, `standard`), not a release id. The line names exactly one engine release (`preview-211` = `v2-0.12.0`); that release is stored on the watch when it is created and the watch keeps it, so a later change of the account default does not move it. Record `info.release` with every result.
+- `engine_of(watch)` returns `None` when the API sent no engine fields (an account without engine access).
+- Same keyword on `AsyncPercia`; a plain `{"engine": ...}` key in the body dict works too.
+- Reproducible installs from a tag, without PyPI: `pip install "git+https://github.com/percia-ai/percia-sdks@sdk-v0.3.6#subdirectory=python"`.
+
 ## How it is built
 
 `percia/_generated/` is generated from `../spec/openapi.json` by [openapi-python-client](https://github.com/openapi-generators/openapi-python-client) and **committed**; everything else in `percia/` is hand-written.

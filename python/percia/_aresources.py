@@ -82,13 +82,21 @@ class AsyncWatches:
     async def get(self, id: str) -> Any:  # noqa: A002
         return await self._c._call(_get_watch, id=id)
 
-    async def create(self, body: Union[CreateWatchBody, Body]) -> Any:
+    async def create(self, body: Union[CreateWatchBody, Body], *, engine: Optional[str] = None) -> Any:
         """Create a watch. The response holds ``webhook_secret`` (webhook watches) once: save it.
 
         A clear goal creates the watch; an unclear one answers 422 ``clarification_needed``, and parts that cannot be
         watched answer 409 ``unsupported_not_acknowledged`` (repeat with ``acknowledge_unsupported=True`` after telling the person).
+
+        ``engine`` (optional, not in the public API description): choose the engine line the watch runs, for example
+        ``engine="preview-211"``, or ``"standard"`` for the default engine. Only accounts with engine access may send it
+        (anyone else gets 400 ``invalid_request`` with ``field: "engine"``). The line's release is stored on the watch, so
+        the watch keeps that engine for its whole life. Read it back with ``percia.engine_of(watch)``.
         """
-        return await self._c._call(_create_watch, body=coerce_body(CreateWatchBody, body))
+        model = coerce_body(CreateWatchBody, body)
+        if engine is not None:
+            model = CreateWatchBody.from_dict({**model.to_dict(), "engine": engine})
+        return await self._c._call(_create_watch, body=model)
 
     async def update(self, id: str, body: Union[UpdateWatchBody, Body]) -> Any:  # noqa: A002
         return await self._c._call(_update_watch, id=id, body=coerce_body(UpdateWatchBody, body))
@@ -327,7 +335,9 @@ class AsyncIntegrations:
 
     async def set_watch_rules(self, watch_id: str, rules: Union[SetWatchIntegrationsBody, Body]) -> Any:
         """``rules`` is ``{"rules": [{"connectionId": ..., "on": "*"}]}``."""
-        return await self._c._call(_set_watch_integrations, id=watch_id, body=coerce_body(SetWatchIntegrationsBody, rules))
+        return await self._c._call(
+            _set_watch_integrations, id=watch_id, body=coerce_body(SetWatchIntegrationsBody, rules)
+        )
 
 
 class AsyncHooks:

@@ -9,6 +9,7 @@ from __future__ import annotations
 from ._billing import Billing, billing_of, describe_billing
 from ._client import AsyncPercia, Percia
 from ._config import DEFAULT_BASE_URL
+from ._engine import EngineInfo, engine_of
 from ._errors import (
     APIError,
     AuthenticationError,
@@ -50,6 +51,7 @@ __all__ = [
     "ConnectionError",
     "DEFAULT_BASE_URL",
     "End",
+    "EngineInfo",
     "Event",
     "Open",
     "Ping",
@@ -74,6 +76,7 @@ __all__ = [
     "billing_of",
     "build_publish_commands",
     "check_webhook_signature",
+    "engine_of",
     "describe_billing",
     "publish_argv",
     "scrub_token",

@@ -2,6 +2,10 @@
 
 Per-package changelogs: [typescript](typescript/CHANGELOG.md), [cli](cli/CHANGELOG.md), [python](python/CHANGELOG.md).
 
+## 0.3.6 (2026-12-04)
+
+- New optional `engine` on create watch (Python `watches.create(body, engine=...)`, TypeScript `watches.create(body, { engine })`, CLI `percia watches create --engine <line>`), plus `engine_of` / `engineOf` to read it back. It is not in the public OpenAPI description (the generated types are unchanged): accounts with engine access choose an engine line such as `preview-211` (Percia 2.0.11, engine release `v2-0.12.0`) or `standard`; other accounts get 400 `invalid_request`. See "Choosing an engine" in each README. No API sync in this release (still the 0.3.5 spec).
+
 ## 0.3.5 (2026-11-27)
 
 - Synced with the Percia API (146 operations). Deploying a published agent to a watch (`agentId`, `agentVersion`) works again: its concerns are what the watch judges, and a version a watch cannot run answers 422 `agent_deploy_unavailable`, also from `POST /api/agents/{id}/publish` when a watch follows the latest. Create can answer 400 `agent_not_published`. Redeeming a used-up code answers 409 `code_fully_claimed` (new error code). `percia watches create --help` describes `--agent` / `--agent-version` as available again.

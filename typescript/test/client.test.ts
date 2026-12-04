@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { billingOf, describeBilling } from "../src/index.js";
+import { billingOf, describeBilling, engineOf } from "../src/index.js";
 import { AuthenticationError, ConflictError, NotFoundError, PerciaApiError, PerciaConnectionError, PerciaError, PermissionError, RateLimitError, ServerError, ValidationError, createClient, normalizeBaseUrl, toArray } from "../src/index.js";
 import { MockPercia } from "./mock-server.js";
 
@@ -301,5 +301,35 @@ describe("billing and device kind (additive)", () => {
 		mock.handlers.set("listCameras", () => ({ status: 200, body: [{ id: "c1", name: "Old", deviceKind: null }, { id: "c2", name: "Tab", deviceKind: "tablet" }] }));
 		const kinds = (await c.cameras.list()).map((x) => x.deviceKind ?? null);
 		expect(kinds).toEqual([null, "tablet"]);
+	});
+});
+
+describe("choosing an engine", () => {
+	const base = { sourceUrl: "percia-file://upl_1", goal: "A person is standing at the front door" };
+	it("sends no engine field unless asked", async () => {
+		await make().watches.create(base);
+		expect(mock.requests[0].body).not.toHaveProperty("engine");
+	});
+	it("passes engine from the options and from the body", async () => {
+		const c = make();
+		await c.watches.create(base, { engine: "preview-211" });
+		await c.watches.create({ ...base, engine: "standard" });
+		expect(mock.requests[0].body).toMatchObject({ ...base, engine: "preview-211" });
+		expect(mock.requests[1].body).toMatchObject({ engine: "standard" });
+		expect(mock.requests[0].url.pathname).toBe("/api/watches/owned");
+	});
+	it("an engine in the options wins over one in the body", async () => {
+		await make().watches.create({ ...base, engine: "standard" }, { engine: "preview-211" });
+		expect(mock.requests[0].body).toMatchObject({ engine: "preview-211" });
+	});
+	it("a refusal for an account without engine access is a ValidationError", async () => {
+		mock.script("createWatch", { status: 400, body: { error: { code: "invalid_request", message: "Invalid engine.", field: "engine" } } });
+		await expect(make().watches.create(base, { engine: "preview-211" })).rejects.toBeInstanceOf(ValidationError);
+	});
+	it("engineOf reads the engine back", async () => {
+		mock.script("createWatch", { status: 201, body: { id: "w_1", engine: "preview-211", engineRunning: { engine: "preview-211", release: "v2-0.12.0" } } });
+		const w = await make().watches.create(base, { engine: "preview-211" });
+		expect(engineOf(w)).toEqual({ line: "preview-211", running: "preview-211", release: "v2-0.12.0" });
+		expect(engineOf({ id: "w_2" })).toBeNull();
 	});
 });

@@ -1,4 +1,5 @@
 import { Command } from "commander";
+import { engineOf } from "@percia/sdk";
 import type { Context, GlobalOptions } from "../context.js";
 import { CliError, EXIT } from "../errors.js";
 import { isoOrDash, json, table } from "../output.js";
@@ -25,6 +26,8 @@ export function registerWatches(program: Command, { ctx, globals }: Deps) {
 			const watch = await (await openSession(ctx, g)).client.watches.get(id);
 			if (g.json) return json(ctx, watch);
 			for (const [k, v] of Object.entries(watch)) if (v !== null && v !== undefined && typeof v !== "object") ctx.stdout(`${k.padEnd(14)} ${v}\n`);
+			const eng = engineOf(watch);
+			if (eng?.release) ctx.stdout(`${"engineRelease".padEnd(14)} ${eng.release}\n`);
 		});
 
 	w.command("create")
@@ -35,7 +38,8 @@ export function registerWatches(program: Command, { ctx, globals }: Deps) {
 		.option("--agent-version <n>", "pin an agent version", (v) => Number(v))
 		.option("--webhook <url>", "send a signed webhook to this public https address")
 		.option("--email <address>", "email this address (default: the account owner)")
-		.action(async (o: { source: string; goal?: string; agent?: string; agentVersion?: number; webhook?: string; email?: string}) => {
+		.option("--engine <id>", "optional: engine line the watch runs (for example preview-211, or standard). Available to accounts with engine access.")
+		.action(async (o: { source: string; goal?: string; agent?: string; agentVersion?: number; webhook?: string; email?: string; engine?: string }) => {
 			const g = globals();
 			if (!o.goal && !o.agent) throw new CliError("Give --goal or --agent.", EXIT.USAGE);
 			if (o.goal && o.agent) throw new CliError("Use --goal or --agent, not both.", EXIT.USAGE);
@@ -45,9 +49,12 @@ export function registerWatches(program: Command, { ctx, globals }: Deps) {
 			if (o.agent) Object.assign(body, { agentId: o.agent, ...(o.agentVersion ? { agentVersion: o.agentVersion } : {}) });
 			if (o.webhook) body.notify = { type: "webhook", target: o.webhook };
 			else if (o.email) body.notify = { type: "email", target: o.email };
+			if (o.engine) body.engine = o.engine;
 			const created = (await (await openSession(ctx, g)).client.watches.create(body as never)) as { id?: string; webhookSecret?: string; [k: string]: unknown };
 			if (g.json) return json(ctx, created);
 			ctx.stdout(`Created watch ${created.id} (${created.displayStatus ?? "active"}).\n`);
+			const eng = engineOf(created);
+			if (eng) ctx.stdout(`Engine: ${eng.line ?? "-"}${eng.release ? ` (release ${eng.release})` : ""}\n`);
 			if (created.webhookSecret) ctx.stdout(`\nWebhook signing secret (shown only now, store it as PERCIA_WEBHOOK_SECRET):\n  ${created.webhookSecret}\n`);
 		});
 

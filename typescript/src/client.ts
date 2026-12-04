@@ -5,12 +5,13 @@ import type { Camera, Event, EventPage, GetWhoamiResponse, Watch } from "./gener
 import { NotFoundError, PerciaError, errorFromResponse } from "./errors.js";
 import { billingOf, type Billing, type Plan } from "./billing.js";
 import type { BulkItem, BulkResult, CameraStatus, PushRegistration } from "./push.js";
+import type { CreateWatchOptions } from "./engine.js";
 import { createRetryingFetch, type RetryOptions } from "./retry.js";
 import { paginate } from "./pagination.js";
 import { streamEvents, type EventStreamOptions, type StreamDeps } from "./stream.js";
 
 export const DEFAULT_BASE_URL = "https://playground.percia.ai";
-export const SDK_VERSION = "0.3.5";
+export const SDK_VERSION = "0.3.6";
 
 export type TokenSource = string | (() => string | Promise<string>);
 
@@ -132,8 +133,13 @@ class Watches {
 	 * Create a watch. The response is the only time `webhookSecret` is shown: store it.
 	 * A clear goal creates the watch; an unclear one answers 422 `clarification_needed` (see the API docs). Parts that cannot be watched
 	 * answer 409 `unsupported_not_acknowledged`: tell the person, then repeat with `acknowledgeUnsupported: true`.
+	 * `engine` (in `options` or in the body; optional, not in the public API description) selects the engine line, for example
+	 * `{ engine: "preview-211" }`, or `"standard"`; available to accounts with engine access. Read it back with `engineOf(watch)`.
 	 */
-	create(body: Body<"createWatch">) { return unwrap(this.c.api.createWatch({ body })); }
+	create(body: Body<"createWatch"> & CreateWatchOptions, options: CreateWatchOptions = {}) {
+		const engine = options.engine ?? body.engine;
+		return unwrap(this.c.api.createWatch({ body: (engine === undefined ? body : { ...body, engine }) as Body<"createWatch"> }));
+	}
 	update(id: string, body: Body<"updateWatch">) { return unwrap(this.c.api.updateWatch({ path: { id }, body })); }
 	pause(id: string) { return this.update(id, { status: "paused" } as Body<"updateWatch">); }
 	resume(id: string) { return this.update(id, { status: "active" } as Body<"updateWatch">); }

@@ -105,6 +105,25 @@ const event = await constructWebhookEvent(rawBody, req.headers, secret);
 
 Scheme (see the integrator webhooks doc): header `Percia-Signature: t=<unix>,v1=<hex>`, HMAC-SHA256 over `"<t>.<raw body>"` keyed by the `whsec_...` secret, constant-time compare, reject timestamps more than 300 s from now (either direction). Dedupe on `event.id`; treat `reason` as untrusted. Tested against the shared vectors in `spec/webhook-vectors.json`.
 
+## Choosing an engine
+
+Optional, and not part of the public API description (so not in the generated `Watch` type): `engine` selects which Percia engine line a new watch runs. It is available to accounts with engine access; any other account gets a `ValidationError` (400, `field: "engine"`) and nothing is created.
+
+```ts
+import { createClient, engineOf } from "@percia/sdk";
+
+const percia = createClient({ apiKey: process.env.PERCIA_API_KEY });
+const watch = await percia.watches.create(
+	{ sourceUrl: "percia-file://<uploadId>", goal: "A person is standing at the front door" },
+	{ engine: "preview-211" }, // Percia 2.0.11; "standard" = the default engine (also accepted as `engine` in the body)
+);
+engineOf(watch); // { line: "preview-211", running: "preview-211", release: "v2-0.12.0" }
+```
+
+- The value is an **engine line id**, not a release id. A line names exactly one engine release (`preview-211` = `v2-0.12.0`); that release is stored on the watch at creation and the watch keeps it. Record `engineOf(watch)?.release` with every result.
+- `engineOf` returns `null` when the API sent no engine fields.
+- Reproducible install from a tag without npm (the package is built from source, there is no `dist` in git): `git clone --branch sdk-v0.3.6 https://github.com/percia-ai/percia-sdks && cd percia-sdks && pnpm install --frozen-lockfile && pnpm --filter @percia/sdk build && (cd typescript && npm pack)`, then `npm install ./percia-sdk-0.3.6.tgz`.
+
 ## Regenerate
 
 `pnpm generate` rebuilds `src/generated` from `../spec/openapi.json` (committed). `dist/` is built in CI and on publish.
