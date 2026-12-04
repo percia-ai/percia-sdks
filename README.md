@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/brand/lockup-white.svg">
+    <img alt="Percia" src=".github/brand/lockup-black.svg" width="220">
+  </picture>
+</p>
+
 # percia-sdks
 
 Official SDKs, CLI and OpenAPI spec for the [Percia](https://www.percia.ai) API. Percia 1.0 watches cameras (a phone, a tablet, a computer or any video URL) for a goal you write in plain language and tells you when it is met.
@@ -31,7 +38,8 @@ Packages: [`@percia/sdk`](https://www.npmjs.com/package/@percia/sdk) · [`@perci
 - Using Percia from a coding agent: <https://playground.percia.ai/coding-agents>
 - OpenAPI document: <https://playground.percia.ai/api/openapi.json>
 - LLM-readable summary: <https://playground.percia.ai/llms.txt>
-- Questions and security reports: support@velvee.ai (see [SECURITY.md](SECURITY.md))
+- Questions and security reports: support@percia.ai (see [SECURITY.md](SECURITY.md))
+- Community: [Discord](https://discord.gg/ubPCpJyEG) and support@percia.ai
 
 ## Quick starts
 
