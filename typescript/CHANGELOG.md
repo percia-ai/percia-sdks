@@ -3,6 +3,7 @@
 ## 0.3.6 (2026-12-04)
 
 - `client.watches.create(body, { engine: "preview-211" })` sends the optional `engine` field (also accepted in the body); `engineOf(watch)` returns `{ line, running, release }`. `SDK_VERSION` is 0.3.6. README: "Choosing an engine".
+- Synced with the live API document of 2026-12-04 (158 operations): camera rename, live view and stop routes, site zones, Talk (chat, hands-free, mic, speak) and new response fields. Types and clients regenerated; the `engine` option is unchanged.
 
 ## 0.3.5 (2026-11-27)
 
