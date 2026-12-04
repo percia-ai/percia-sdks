@@ -98,7 +98,7 @@ def sync_detailed(
 ) -> Response[Union[CreateWatchResponse201, CreateWatchResponse422, Error]]:
     """Create a watch as the signed-in user (email or webhook; no Turnstile). sourceUrl may be percia-
     cam://<cameraId> for one of your own phone or bridge cameras; a private address (192.168.x.x, an
-    NVR) is refused: the person installs the Percia bridge (https://github.com/velvee-ai/percia-bridge)
+    NVR) is refused: the person installs the Percia bridge (https://github.com/percia-ai/percia-bridge)
     to push that camera. Send `goal`, or `agentId` (+ optional `agentVersion`; omitted = follow the
     latest) to deploy a published agent: its concerns are what the watch judges, and a version a watch
     cannot run (more than 8 concerns, zones, excludeZones, minConfidence, rearmS, recheckS, cooldownS, a
@@ -145,7 +145,7 @@ def sync(
 ) -> Optional[Union[CreateWatchResponse201, CreateWatchResponse422, Error]]:
     """Create a watch as the signed-in user (email or webhook; no Turnstile). sourceUrl may be percia-
     cam://<cameraId> for one of your own phone or bridge cameras; a private address (192.168.x.x, an
-    NVR) is refused: the person installs the Percia bridge (https://github.com/velvee-ai/percia-bridge)
+    NVR) is refused: the person installs the Percia bridge (https://github.com/percia-ai/percia-bridge)
     to push that camera. Send `goal`, or `agentId` (+ optional `agentVersion`; omitted = follow the
     latest) to deploy a published agent: its concerns are what the watch judges, and a version a watch
     cannot run (more than 8 concerns, zones, excludeZones, minConfidence, rearmS, recheckS, cooldownS, a
@@ -187,7 +187,7 @@ async def asyncio_detailed(
 ) -> Response[Union[CreateWatchResponse201, CreateWatchResponse422, Error]]:
     """Create a watch as the signed-in user (email or webhook; no Turnstile). sourceUrl may be percia-
     cam://<cameraId> for one of your own phone or bridge cameras; a private address (192.168.x.x, an
-    NVR) is refused: the person installs the Percia bridge (https://github.com/velvee-ai/percia-bridge)
+    NVR) is refused: the person installs the Percia bridge (https://github.com/percia-ai/percia-bridge)
     to push that camera. Send `goal`, or `agentId` (+ optional `agentVersion`; omitted = follow the
     latest) to deploy a published agent: its concerns are what the watch judges, and a version a watch
     cannot run (more than 8 concerns, zones, excludeZones, minConfidence, rearmS, recheckS, cooldownS, a
@@ -232,7 +232,7 @@ async def asyncio(
 ) -> Optional[Union[CreateWatchResponse201, CreateWatchResponse422, Error]]:
     """Create a watch as the signed-in user (email or webhook; no Turnstile). sourceUrl may be percia-
     cam://<cameraId> for one of your own phone or bridge cameras; a private address (192.168.x.x, an
-    NVR) is refused: the person installs the Percia bridge (https://github.com/velvee-ai/percia-bridge)
+    NVR) is refused: the person installs the Percia bridge (https://github.com/percia-ai/percia-bridge)
     to push that camera. Send `goal`, or `agentId` (+ optional `agentVersion`; omitted = follow the
     latest) to deploy a published agent: its concerns are what the watch judges, and a version a watch
     cannot run (more than 8 concerns, zones, excludeZones, minConfidence, rearmS, recheckS, cooldownS, a

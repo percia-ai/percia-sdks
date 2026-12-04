@@ -92,7 +92,7 @@ def sync_detailed(
     body: CreateCameraBody,
 ) -> Response[Union[CreateCameraResponse200, CreateCameraResponse201, Error]]:
     r"""Create a camera. For a camera on a private network (ONVIF, RTSP, Frigate, Home Assistant, NVR) the
-    person installs the Percia bridge (https://github.com/velvee-ai/percia-bridge), which registers the
+    person installs the Percia bridge (https://github.com/percia-ai/percia-bridge), which registers the
     cameras itself. Default (a paired phone, tablet or computer; its deviceKind is set when it opens the
     link): returns a pairing link (single use, 10 minutes). With kind:\"push\" (cameras on a private
     network, a connector pushes WHIP): returns whipUrl and a publish `token` shown once, no pairing;
@@ -127,7 +127,7 @@ def sync(
     body: CreateCameraBody,
 ) -> Optional[Union[CreateCameraResponse200, CreateCameraResponse201, Error]]:
     r"""Create a camera. For a camera on a private network (ONVIF, RTSP, Frigate, Home Assistant, NVR) the
-    person installs the Percia bridge (https://github.com/velvee-ai/percia-bridge), which registers the
+    person installs the Percia bridge (https://github.com/percia-ai/percia-bridge), which registers the
     cameras itself. Default (a paired phone, tablet or computer; its deviceKind is set when it opens the
     link): returns a pairing link (single use, 10 minutes). With kind:\"push\" (cameras on a private
     network, a connector pushes WHIP): returns whipUrl and a publish `token` shown once, no pairing;
@@ -157,7 +157,7 @@ async def asyncio_detailed(
     body: CreateCameraBody,
 ) -> Response[Union[CreateCameraResponse200, CreateCameraResponse201, Error]]:
     r"""Create a camera. For a camera on a private network (ONVIF, RTSP, Frigate, Home Assistant, NVR) the
-    person installs the Percia bridge (https://github.com/velvee-ai/percia-bridge), which registers the
+    person installs the Percia bridge (https://github.com/percia-ai/percia-bridge), which registers the
     cameras itself. Default (a paired phone, tablet or computer; its deviceKind is set when it opens the
     link): returns a pairing link (single use, 10 minutes). With kind:\"push\" (cameras on a private
     network, a connector pushes WHIP): returns whipUrl and a publish `token` shown once, no pairing;
@@ -190,7 +190,7 @@ async def asyncio(
     body: CreateCameraBody,
 ) -> Optional[Union[CreateCameraResponse200, CreateCameraResponse201, Error]]:
     r"""Create a camera. For a camera on a private network (ONVIF, RTSP, Frigate, Home Assistant, NVR) the
-    person installs the Percia bridge (https://github.com/velvee-ai/percia-bridge), which registers the
+    person installs the Percia bridge (https://github.com/percia-ai/percia-bridge), which registers the
     cameras itself. Default (a paired phone, tablet or computer; its deviceKind is set when it opens the
     link): returns a pairing link (single use, 10 minutes). With kind:\"push\" (cameras on a private
     network, a connector pushes WHIP): returns whipUrl and a publish `token` shown once, no pairing;

@@ -8,9 +8,9 @@
   "bin": { "percia": "./dist/bin.js" },
   "files": ["dist", "README.md", "CHANGELOG.md", "LICENSE"],
   "engines": { "node": ">=20" },
-  "repository": { "type": "git", "url": "git+https://github.com/velvee-ai/percia-sdks.git", "directory": "cli" },
+  "repository": { "type": "git", "url": "git+https://github.com/percia-ai/percia-sdks.git", "directory": "cli" },
   "homepage": "https://www.percia.ai",
-  "bugs": { "url": "https://github.com/velvee-ai/percia-sdks/issues", "email": "support@velvee.ai" },
+  "bugs": { "url": "https://github.com/percia-ai/percia-sdks/issues", "email": "support@velvee.ai" },
   "keywords": ["percia", "cli", "webhooks", "camera", "mcp"],
   "publishConfig": { "access": "public", "provenance": true },
   "scripts": {

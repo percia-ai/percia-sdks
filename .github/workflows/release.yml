@@ -17,7 +17,7 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
-    if: github.repository == 'velvee-ai/percia-sdks' && vars.NPM_TRUSTED_PUBLISHING == 'true'
+    if: github.repository == 'percia-ai/percia-sdks' && vars.NPM_TRUSTED_PUBLISHING == 'true'
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4

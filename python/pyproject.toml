@@ -26,9 +26,9 @@ dependencies = ["httpx>=0.25,<1", "attrs>=22.2", "python-dateutil>=2.8.2"]
 
 [project.urls]
 Homepage = "https://www.percia.ai"
-Repository = "https://github.com/velvee-ai/percia-sdks"
+Repository = "https://github.com/percia-ai/percia-sdks"
 Documentation = "https://playground.percia.ai/docs/"
-Issues = "https://github.com/velvee-ai/percia-sdks/issues"
+Issues = "https://github.com/percia-ai/percia-sdks/issues"
 
 [project.optional-dependencies]
 dev = [
