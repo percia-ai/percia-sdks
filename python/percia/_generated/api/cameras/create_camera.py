@@ -97,7 +97,7 @@ def sync_detailed(
     link): returns a pairing link (single use, 10 minutes). With kind:\"push\" (cameras on a private
     network, a connector pushes WHIP): returns whipUrl and a publish `token` shown once, no pairing;
     send externalId (or an Idempotency-Key header) so a re-registering connector gets the same camera
-    back (200, token null, existing true). 404 while phone cameras are off.
+    back (200, token null, existing true). 404 while cameras are switched off.
 
     Args:
         body (CreateCameraBody):
@@ -132,7 +132,7 @@ def sync(
     link): returns a pairing link (single use, 10 minutes). With kind:\"push\" (cameras on a private
     network, a connector pushes WHIP): returns whipUrl and a publish `token` shown once, no pairing;
     send externalId (or an Idempotency-Key header) so a re-registering connector gets the same camera
-    back (200, token null, existing true). 404 while phone cameras are off.
+    back (200, token null, existing true). 404 while cameras are switched off.
 
     Args:
         body (CreateCameraBody):
@@ -162,7 +162,7 @@ async def asyncio_detailed(
     link): returns a pairing link (single use, 10 minutes). With kind:\"push\" (cameras on a private
     network, a connector pushes WHIP): returns whipUrl and a publish `token` shown once, no pairing;
     send externalId (or an Idempotency-Key header) so a re-registering connector gets the same camera
-    back (200, token null, existing true). 404 while phone cameras are off.
+    back (200, token null, existing true). 404 while cameras are switched off.
 
     Args:
         body (CreateCameraBody):
@@ -195,7 +195,7 @@ async def asyncio(
     link): returns a pairing link (single use, 10 minutes). With kind:\"push\" (cameras on a private
     network, a connector pushes WHIP): returns whipUrl and a publish `token` shown once, no pairing;
     send externalId (or an Idempotency-Key header) so a re-registering connector gets the same camera
-    back (200, token null, existing true). 404 while phone cameras are off.
+    back (200, token null, existing true). 404 while cameras are switched off.
 
     Args:
         body (CreateCameraBody):

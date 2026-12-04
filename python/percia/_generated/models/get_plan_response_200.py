@@ -45,6 +45,10 @@ class GetPlanResponse200:
         credit_expires_at (Union[None, Unset, str]):
         credit_minutes (Union[Unset, int]): Redeemed or granted camera-minutes left (used first).
         enforced (Union[Unset, bool]):
+        event_credit_expires_at (Union[None, Unset, str]): When the nearest of those event minutes expire: tell the
+            person "expires <date>".
+        event_credit_minutes (Union[Unset, int]): Event (hackathon) minutes left; they are used after the free minutes
+            and the card bonus and before other credits.
         free_minutes (Union[Unset, int]):
         free_minutes_left (Union[Unset, int]): The monthly free minutes left (at most freeMinutes). The one-time card
             bonus is bonusMinutesLeft: never add them.
@@ -79,6 +83,8 @@ class GetPlanResponse200:
     credit_expires_at: Union[None, Unset, str] = UNSET
     credit_minutes: Union[Unset, int] = UNSET
     enforced: Union[Unset, bool] = UNSET
+    event_credit_expires_at: Union[None, Unset, str] = UNSET
+    event_credit_minutes: Union[Unset, int] = UNSET
     free_minutes: Union[Unset, int] = UNSET
     free_minutes_left: Union[Unset, int] = UNSET
     free_minutes_resets_at: Union[Unset, str] = UNSET
@@ -131,6 +137,14 @@ class GetPlanResponse200:
         credit_minutes = self.credit_minutes
 
         enforced = self.enforced
+
+        event_credit_expires_at: Union[None, Unset, str]
+        if isinstance(self.event_credit_expires_at, Unset):
+            event_credit_expires_at = UNSET
+        else:
+            event_credit_expires_at = self.event_credit_expires_at
+
+        event_credit_minutes = self.event_credit_minutes
 
         free_minutes = self.free_minutes
 
@@ -203,6 +217,10 @@ class GetPlanResponse200:
             field_dict["creditMinutes"] = credit_minutes
         if enforced is not UNSET:
             field_dict["enforced"] = enforced
+        if event_credit_expires_at is not UNSET:
+            field_dict["eventCreditExpiresAt"] = event_credit_expires_at
+        if event_credit_minutes is not UNSET:
+            field_dict["eventCreditMinutes"] = event_credit_minutes
         if free_minutes is not UNSET:
             field_dict["freeMinutes"] = free_minutes
         if free_minutes_left is not UNSET:
@@ -300,6 +318,17 @@ class GetPlanResponse200:
 
         enforced = d.pop("enforced", UNSET)
 
+        def _parse_event_credit_expires_at(data: object) -> Union[None, Unset, str]:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Union[None, Unset, str], data)
+
+        event_credit_expires_at = _parse_event_credit_expires_at(d.pop("eventCreditExpiresAt", UNSET))
+
+        event_credit_minutes = d.pop("eventCreditMinutes", UNSET)
+
         free_minutes = d.pop("freeMinutes", UNSET)
 
         free_minutes_left = d.pop("freeMinutesLeft", UNSET)
@@ -376,6 +405,8 @@ class GetPlanResponse200:
             credit_expires_at=credit_expires_at,
             credit_minutes=credit_minutes,
             enforced=enforced,
+            event_credit_expires_at=event_credit_expires_at,
+            event_credit_minutes=event_credit_minutes,
             free_minutes=free_minutes,
             free_minutes_left=free_minutes_left,
             free_minutes_resets_at=free_minutes_resets_at,

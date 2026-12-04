@@ -9,9 +9,6 @@ from typing import (
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.get_credits_response_200_grants_item_source import (
-    GetCreditsResponse200GrantsItemSource,
-)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="GetCreditsResponse200GrantsItem")
@@ -25,14 +22,14 @@ class GetCreditsResponse200GrantsItem:
         id (Union[Unset, str]):
         minutes (Union[Unset, int]):
         remaining (Union[Unset, int]):
-        source (Union[Unset, GetCreditsResponse200GrantsItemSource]):
+        source (Union[Unset, str]): admin, code, or event:<id>.
     """
 
     expires_at: Union[None, Unset, str] = UNSET
     id: Union[Unset, str] = UNSET
     minutes: Union[Unset, int] = UNSET
     remaining: Union[Unset, int] = UNSET
-    source: Union[Unset, GetCreditsResponse200GrantsItemSource] = UNSET
+    source: Union[Unset, str] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -48,9 +45,7 @@ class GetCreditsResponse200GrantsItem:
 
         remaining = self.remaining
 
-        source: Union[Unset, str] = UNSET
-        if not isinstance(self.source, Unset):
-            source = self.source.value
+        source = self.source
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -87,12 +82,7 @@ class GetCreditsResponse200GrantsItem:
 
         remaining = d.pop("remaining", UNSET)
 
-        _source = d.pop("source", UNSET)
-        source: Union[Unset, GetCreditsResponse200GrantsItemSource]
-        if isinstance(_source, Unset):
-            source = UNSET
-        else:
-            source = GetCreditsResponse200GrantsItemSource(_source)
+        source = d.pop("source", UNSET)
 
         get_credits_response_200_grants_item = cls(
             expires_at=expires_at,

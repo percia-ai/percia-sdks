@@ -74,7 +74,7 @@ def sync_detailed(
     client: AuthenticatedClient,
 ) -> Response[Union[Error, RotateCameraTokenResponse200]]:
     """Rotate the publish token of a push camera (no request body); the old one stops working at once.
-    Returns the new token once. Phone cameras: 409 wrong_kind (pair again).
+    Returns the new token once. Phone, tablet and computer cameras: 409 wrong_kind (pair again).
 
     Args:
         id (str):
@@ -104,7 +104,7 @@ def sync(
     client: AuthenticatedClient,
 ) -> Optional[Union[Error, RotateCameraTokenResponse200]]:
     """Rotate the publish token of a push camera (no request body); the old one stops working at once.
-    Returns the new token once. Phone cameras: 409 wrong_kind (pair again).
+    Returns the new token once. Phone, tablet and computer cameras: 409 wrong_kind (pair again).
 
     Args:
         id (str):
@@ -129,7 +129,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
 ) -> Response[Union[Error, RotateCameraTokenResponse200]]:
     """Rotate the publish token of a push camera (no request body); the old one stops working at once.
-    Returns the new token once. Phone cameras: 409 wrong_kind (pair again).
+    Returns the new token once. Phone, tablet and computer cameras: 409 wrong_kind (pair again).
 
     Args:
         id (str):
@@ -157,7 +157,7 @@ async def asyncio(
     client: AuthenticatedClient,
 ) -> Optional[Union[Error, RotateCameraTokenResponse200]]:
     """Rotate the publish token of a push camera (no request body); the old one stops working at once.
-    Returns the new token once. Phone cameras: 409 wrong_kind (pair again).
+    Returns the new token once. Phone, tablet and computer cameras: 409 wrong_kind (pair again).
 
     Args:
         id (str):

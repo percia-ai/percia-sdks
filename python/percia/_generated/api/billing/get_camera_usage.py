@@ -53,7 +53,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Union[Error, GetCameraUsageResponse200]]:
-    """This UTC month's camera minutes per camera (a phone camera by its name, a video link by its host),
+    """This UTC month's camera minutes per camera (a Percia camera by its name, a video link by its host),
     priced at the list price. `costCents` is list price, not what was charged: free and credit minutes
     are used first (see /plan). `unattributedMinutes` are minutes metered before per-camera counting
     began.
@@ -79,7 +79,7 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> Optional[Union[Error, GetCameraUsageResponse200]]:
-    """This UTC month's camera minutes per camera (a phone camera by its name, a video link by its host),
+    """This UTC month's camera minutes per camera (a Percia camera by its name, a video link by its host),
     priced at the list price. `costCents` is list price, not what was charged: free and credit minutes
     are used first (see /plan). `unattributedMinutes` are minutes metered before per-camera counting
     began.
@@ -101,7 +101,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Union[Error, GetCameraUsageResponse200]]:
-    """This UTC month's camera minutes per camera (a phone camera by its name, a video link by its host),
+    """This UTC month's camera minutes per camera (a Percia camera by its name, a video link by its host),
     priced at the list price. `costCents` is list price, not what was charged: free and credit minutes
     are used first (see /plan). `unattributedMinutes` are minutes metered before per-camera counting
     began.
@@ -125,7 +125,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> Optional[Union[Error, GetCameraUsageResponse200]]:
-    """This UTC month's camera minutes per camera (a phone camera by its name, a video link by its host),
+    """This UTC month's camera minutes per camera (a Percia camera by its name, a video link by its host),
     priced at the list price. `costCents` is list price, not what was charged: free and credit minutes
     are used first (see /plan). `unattributedMinutes` are minutes metered before per-camera counting
     began.

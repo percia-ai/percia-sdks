@@ -18,7 +18,7 @@ T = TypeVar("T", bound="CreateWatchResponse201CameraType0")
 
 @_attrs_define
 class CreateWatchResponse201CameraType0:
-    """Only on phone-camera watches.
+    """Only on watches of a Percia camera.
 
     Attributes:
         id (Union[Unset, str]):

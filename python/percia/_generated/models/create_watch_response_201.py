@@ -64,7 +64,7 @@ class CreateWatchResponse201:
             engine reported them; `siteRev` is the revision of the site's context it runs on.
         agent (Union['CreateWatchResponse201AgentType0', None, Unset]): Only on watches deployed with an agent. version
             is the one it runs; followsLatest is true when it was not pinned.
-        camera (Union['CreateWatchResponse201CameraType0', None, Unset]): Only on phone-camera watches.
+        camera (Union['CreateWatchResponse201CameraType0', None, Unset]): Only on watches of a Percia camera.
         created_at (Union[Unset, datetime.datetime]):
         delivery_problem (Union[None, Unset, str]): One plain sentence for a watch whose newest settled delivery failed
             ("Slack answered 500."), else null.
@@ -86,9 +86,10 @@ class CreateWatchResponse201:
             picture is still, so nothing is judged; a state goal is still looked at about every 5 minutes), no_video, paused
             (see `reason`), over_budget (the hourly judge limit skipped calls), judge_unavailable, starting (also: no frames
             yet, for up to 4 minutes after the pool started the watch; noVideoSince reads null then), not_running (no
-            container reports) or unknown (core runtime). A confirmed no-alert is `judging` or `waiting_for_change` with a
-            recent lastFrameAt: silence with state not_running or no_video means nothing was watched. `stalled` is true when
-            video flows and a scheduled judge call is 15+ minutes overdue.
+            container reports), waiting_for_camera (the camera stopped, so the watch holds no engine; it restarts by
+            itself), restarting (the camera is back, the engine is starting) or unknown (core runtime). A confirmed no-alert
+            is `judging` or `waiting_for_change` with a recent lastFrameAt: silence with state not_running or no_video means
+            nothing was watched. `stalled` is true when video flows and a scheduled judge call is 15+ minutes overdue.
         last_delivery (Union[CreateWatchResponse201LastDeliveryType1, None, Unset]): Status of the newest event that is
             not pending. displayStatus comes from this, so a pending event does not hide a failed one.
         last_event (Union['CreateWatchResponse201LastEventType0', None, Unset]):
@@ -118,7 +119,9 @@ class CreateWatchResponse201:
         source_url (Union[Unset, str]): Credentials are redacted. A video file is percia-file://<uploadId>.
         status (Union[Unset, CreateWatchResponse201Status]):
         sync_error (Union[None, Unset, str]):
-        synced_at (Union[None, Unset, datetime.datetime]):
+        synced_at (Union[None, Unset, datetime.datetime]): When the watch's job was last written because the watch
+            itself changed (the first write, an edit, a resume). The pool's 15-minute re-check does not move it. It is not a
+            start time: use createdAt for that.
         test_until (Union[None, Unset, datetime.datetime]): Set while the watch is in a live test run: when it ends (30
             minutes after PATCH {status: "active", testRun: true}). Its events are marked `test: true`, its webhooks carry
             `test: true`, and the watch is paused by itself at this time (pausedReason test_ended). PATCH {status: "active"}

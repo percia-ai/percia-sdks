@@ -97,7 +97,7 @@ def sync_detailed(
     body: CreateWatchBody,
 ) -> Response[Union[CreateWatchResponse201, CreateWatchResponse422, Error]]:
     """Create a watch as the signed-in user (email or webhook; no Turnstile). sourceUrl may be percia-
-    cam://<cameraId> for one of your own phone or bridge cameras; a private address (192.168.x.x, an
+    cam://<cameraId> for one of your own paired or bridge cameras; a private address (192.168.x.x, an
     NVR) is refused: the person installs the Percia bridge (https://github.com/percia-ai/percia-bridge)
     to push that camera. Send `goal`, or `agentId` (+ optional `agentVersion`; omitted = follow the
     latest) to deploy a published agent: its concerns are what the watch judges, and a version a watch
@@ -144,7 +144,7 @@ def sync(
     body: CreateWatchBody,
 ) -> Optional[Union[CreateWatchResponse201, CreateWatchResponse422, Error]]:
     """Create a watch as the signed-in user (email or webhook; no Turnstile). sourceUrl may be percia-
-    cam://<cameraId> for one of your own phone or bridge cameras; a private address (192.168.x.x, an
+    cam://<cameraId> for one of your own paired or bridge cameras; a private address (192.168.x.x, an
     NVR) is refused: the person installs the Percia bridge (https://github.com/percia-ai/percia-bridge)
     to push that camera. Send `goal`, or `agentId` (+ optional `agentVersion`; omitted = follow the
     latest) to deploy a published agent: its concerns are what the watch judges, and a version a watch
@@ -186,7 +186,7 @@ async def asyncio_detailed(
     body: CreateWatchBody,
 ) -> Response[Union[CreateWatchResponse201, CreateWatchResponse422, Error]]:
     """Create a watch as the signed-in user (email or webhook; no Turnstile). sourceUrl may be percia-
-    cam://<cameraId> for one of your own phone or bridge cameras; a private address (192.168.x.x, an
+    cam://<cameraId> for one of your own paired or bridge cameras; a private address (192.168.x.x, an
     NVR) is refused: the person installs the Percia bridge (https://github.com/percia-ai/percia-bridge)
     to push that camera. Send `goal`, or `agentId` (+ optional `agentVersion`; omitted = follow the
     latest) to deploy a published agent: its concerns are what the watch judges, and a version a watch
@@ -231,7 +231,7 @@ async def asyncio(
     body: CreateWatchBody,
 ) -> Optional[Union[CreateWatchResponse201, CreateWatchResponse422, Error]]:
     """Create a watch as the signed-in user (email or webhook; no Turnstile). sourceUrl may be percia-
-    cam://<cameraId> for one of your own phone or bridge cameras; a private address (192.168.x.x, an
+    cam://<cameraId> for one of your own paired or bridge cameras; a private address (192.168.x.x, an
     NVR) is refused: the person installs the Percia bridge (https://github.com/percia-ai/percia-bridge)
     to push that camera. Send `goal`, or `agentId` (+ optional `agentVersion`; omitted = follow the
     latest) to deploy a published agent: its concerns are what the watch judges, and a version a watch

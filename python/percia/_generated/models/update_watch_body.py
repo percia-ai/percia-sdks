@@ -38,6 +38,7 @@ class UpdateWatchBody:
             first, and join the watch to that site with siteId). The source must be a Percia camera. See /docs/advanced.md.
         agent_id (Union[Unset, str]):
         agent_version (Union[None, Unset, int]):
+        camera_opens_next (Union[Unset, bool]):
         goal (Union[Unset, str]):
         media (Union[Unset, UpdateWatchBodyMedia]):
         notify (Union['UpdateWatchBodyNotifyType0', 'UpdateWatchBodyNotifyType1', Unset]):
@@ -51,6 +52,7 @@ class UpdateWatchBody:
     advanced: Union[Unset, "UpdateWatchBodyAdvanced"] = UNSET
     agent_id: Union[Unset, str] = UNSET
     agent_version: Union[None, Unset, int] = UNSET
+    camera_opens_next: Union[Unset, bool] = UNSET
     goal: Union[Unset, str] = UNSET
     media: Union[Unset, UpdateWatchBodyMedia] = UNSET
     notify: Union["UpdateWatchBodyNotifyType0", "UpdateWatchBodyNotifyType1", Unset] = UNSET
@@ -76,6 +78,8 @@ class UpdateWatchBody:
             agent_version = UNSET
         else:
             agent_version = self.agent_version
+
+        camera_opens_next = self.camera_opens_next
 
         goal = self.goal
 
@@ -116,6 +120,8 @@ class UpdateWatchBody:
             field_dict["agentId"] = agent_id
         if agent_version is not UNSET:
             field_dict["agentVersion"] = agent_version
+        if camera_opens_next is not UNSET:
+            field_dict["cameraOpensNext"] = camera_opens_next
         if goal is not UNSET:
             field_dict["goal"] = goal
         if media is not UNSET:
@@ -159,6 +165,8 @@ class UpdateWatchBody:
             return cast(Union[None, Unset, int], data)
 
         agent_version = _parse_agent_version(d.pop("agentVersion", UNSET))
+
+        camera_opens_next = d.pop("cameraOpensNext", UNSET)
 
         goal = d.pop("goal", UNSET)
 
@@ -215,6 +223,7 @@ class UpdateWatchBody:
             advanced=advanced,
             agent_id=agent_id,
             agent_version=agent_version,
+            camera_opens_next=camera_opens_next,
             goal=goal,
             media=media,
             notify=notify,

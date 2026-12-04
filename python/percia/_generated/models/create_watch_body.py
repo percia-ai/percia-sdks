@@ -38,6 +38,7 @@ class CreateWatchBody:
             first, and join the watch to that site with siteId). The source must be a Percia camera. See /docs/advanced.md.
         agent_id (Union[Unset, str]):
         agent_version (Union[Unset, int]):
+        camera_opens_next (Union[Unset, bool]):
         destinations (Union[Unset, list[str]]):
         draft_id (Union[Unset, str]):
         goal (Union[Unset, str]):
@@ -52,6 +53,7 @@ class CreateWatchBody:
     advanced: Union[Unset, "CreateWatchBodyAdvanced"] = UNSET
     agent_id: Union[Unset, str] = UNSET
     agent_version: Union[Unset, int] = UNSET
+    camera_opens_next: Union[Unset, bool] = UNSET
     destinations: Union[Unset, list[str]] = UNSET
     draft_id: Union[Unset, str] = UNSET
     goal: Union[Unset, str] = UNSET
@@ -75,6 +77,8 @@ class CreateWatchBody:
         agent_id = self.agent_id
 
         agent_version = self.agent_version
+
+        camera_opens_next = self.camera_opens_next
 
         destinations: Union[Unset, list[str]] = UNSET
         if not isinstance(self.destinations, Unset):
@@ -115,6 +119,8 @@ class CreateWatchBody:
             field_dict["agentId"] = agent_id
         if agent_version is not UNSET:
             field_dict["agentVersion"] = agent_version
+        if camera_opens_next is not UNSET:
+            field_dict["cameraOpensNext"] = camera_opens_next
         if destinations is not UNSET:
             field_dict["destinations"] = destinations
         if draft_id is not UNSET:
@@ -153,6 +159,8 @@ class CreateWatchBody:
         agent_id = d.pop("agentId", UNSET)
 
         agent_version = d.pop("agentVersion", UNSET)
+
+        camera_opens_next = d.pop("cameraOpensNext", UNSET)
 
         destinations = cast(list[str], d.pop("destinations", UNSET))
 
@@ -198,6 +206,7 @@ class CreateWatchBody:
             advanced=advanced,
             agent_id=agent_id,
             agent_version=agent_version,
+            camera_opens_next=camera_opens_next,
             destinations=destinations,
             draft_id=draft_id,
             goal=goal,

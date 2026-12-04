@@ -1,6 +1,7 @@
 import datetime
 from collections.abc import Mapping
 from typing import (
+    TYPE_CHECKING,
     Any,
     TypeVar,
     Union,
@@ -14,6 +15,12 @@ from dateutil.parser import isoparse
 from ..models.watch_judging_state import WatchJudgingState
 from ..types import UNSET, Unset
 
+if TYPE_CHECKING:
+    from ..models.watch_judging_could_not_check_item import (
+        WatchJudgingCouldNotCheckItem,
+    )
+
+
 T = TypeVar("T", bound="WatchJudging")
 
 
@@ -23,11 +30,18 @@ class WatchJudging:
     minutes), waiting_for_change (video arrives and the picture is still, so nothing is judged; a state goal is still
     looked at about every 5 minutes), no_video, paused (see `reason`), over_budget (the hourly judge limit skipped
     calls), judge_unavailable, starting (also: no frames yet, for up to 4 minutes after the pool started the watch;
-    noVideoSince reads null then), not_running (no container reports) or unknown (core runtime). A confirmed no-alert is
-    `judging` or `waiting_for_change` with a recent lastFrameAt: silence with state not_running or no_video means
-    nothing was watched. `stalled` is true when video flows and a scheduled judge call is 15+ minutes overdue.
+    noVideoSince reads null then), not_running (no container reports), waiting_for_camera (the camera stopped, so the
+    watch holds no engine; it restarts by itself), restarting (the camera is back, the engine is starting) or unknown
+    (core runtime). A confirmed no-alert is `judging` or `waiting_for_change` with a recent lastFrameAt: silence with
+    state not_running or no_video means nothing was watched. `stalled` is true when video flows and a scheduled judge
+    call is 15+ minutes overdue.
 
         Attributes:
+            could_not_check (Union[Unset, list['WatchJudgingCouldNotCheckItem']]): Parts of the goal Percia could not check
+                at the last report: one row per condition (or the whole watch), only while video flows and only once a gap has
+                lasted 30 seconds or more. It clears at the next report after the gap ends. An empty list is NOT a promise that
+                everything was checked (an older container does not say, and a short gap is not listed); a row is NOT an event
+                and nothing here is sent as a webhook.
             frames_received (Union[None, Unset, int]): Frames the current container has received.
             judge_calls_last_hour (Union[None, Unset, int]):
             judge_calls_today (Union[None, Unset, int]): UTC day.
@@ -41,6 +55,7 @@ class WatchJudging:
             state (Union[Unset, WatchJudgingState]):
     """
 
+    could_not_check: Union[Unset, list["WatchJudgingCouldNotCheckItem"]] = UNSET
     frames_received: Union[None, Unset, int] = UNSET
     judge_calls_last_hour: Union[None, Unset, int] = UNSET
     judge_calls_today: Union[None, Unset, int] = UNSET
@@ -55,6 +70,13 @@ class WatchJudging:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        could_not_check: Union[Unset, list[dict[str, Any]]] = UNSET
+        if not isinstance(self.could_not_check, Unset):
+            could_not_check = []
+            for could_not_check_item_data in self.could_not_check:
+                could_not_check_item = could_not_check_item_data.to_dict()
+                could_not_check.append(could_not_check_item)
+
         frames_received: Union[None, Unset, int]
         if isinstance(self.frames_received, Unset):
             frames_received = UNSET
@@ -126,6 +148,8 @@ class WatchJudging:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if could_not_check is not UNSET:
+            field_dict["couldNotCheck"] = could_not_check
         if frames_received is not UNSET:
             field_dict["framesReceived"] = frames_received
         if judge_calls_last_hour is not UNSET:
@@ -153,7 +177,17 @@ class WatchJudging:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.watch_judging_could_not_check_item import (
+            WatchJudgingCouldNotCheckItem,
+        )
+
         d = dict(src_dict)
+        could_not_check = []
+        _could_not_check = d.pop("couldNotCheck", UNSET)
+        for could_not_check_item_data in _could_not_check or []:
+            could_not_check_item = WatchJudgingCouldNotCheckItem.from_dict(could_not_check_item_data)
+
+            could_not_check.append(could_not_check_item)
 
         def _parse_frames_received(data: object) -> Union[None, Unset, int]:
             if data is None:
@@ -282,6 +316,7 @@ class WatchJudging:
             state = WatchJudgingState(_state)
 
         watch_judging = cls(
+            could_not_check=could_not_check,
             frames_received=frames_received,
             judge_calls_last_hour=judge_calls_last_hour,
             judge_calls_today=judge_calls_today,

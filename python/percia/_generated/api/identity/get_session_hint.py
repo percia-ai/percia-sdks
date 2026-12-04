@@ -43,7 +43,7 @@ def sync_detailed(
     client: Union[AuthenticatedClient, Client],
 ) -> Response[Union[Any, Error]]:
     """Is this browser signed in? Reads the session cookie only and answers {signedIn} (no user data). For
-    the percia.ai landing page: CORS with credentials for https://percia.ai and https://www.percia.ai
+    the website (the Worker's SITE_URL): CORS with credentials for its origins and the privacy center
     only; any failure is {signedIn:false}.
 
     Raises:
@@ -68,7 +68,7 @@ def sync(
     client: Union[AuthenticatedClient, Client],
 ) -> Optional[Union[Any, Error]]:
     """Is this browser signed in? Reads the session cookie only and answers {signedIn} (no user data). For
-    the percia.ai landing page: CORS with credentials for https://percia.ai and https://www.percia.ai
+    the website (the Worker's SITE_URL): CORS with credentials for its origins and the privacy center
     only; any failure is {signedIn:false}.
 
     Raises:
@@ -89,7 +89,7 @@ async def asyncio_detailed(
     client: Union[AuthenticatedClient, Client],
 ) -> Response[Union[Any, Error]]:
     """Is this browser signed in? Reads the session cookie only and answers {signedIn} (no user data). For
-    the percia.ai landing page: CORS with credentials for https://percia.ai and https://www.percia.ai
+    the website (the Worker's SITE_URL): CORS with credentials for its origins and the privacy center
     only; any failure is {signedIn:false}.
 
     Raises:
@@ -112,7 +112,7 @@ async def asyncio(
     client: Union[AuthenticatedClient, Client],
 ) -> Optional[Union[Any, Error]]:
     """Is this browser signed in? Reads the session cookie only and answers {signedIn} (no user data). For
-    the percia.ai landing page: CORS with credentials for https://percia.ai and https://www.percia.ai
+    the website (the Worker's SITE_URL): CORS with credentials for its origins and the privacy center
     only; any failure is {signedIn:false}.
 
     Raises:

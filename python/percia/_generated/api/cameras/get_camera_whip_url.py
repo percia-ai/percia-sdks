@@ -61,7 +61,7 @@ def sync_detailed(
     """Where this camera publishes right now. Authorization: Bearer <camera token>. Returns {whipUrl}: the
     camera's home relay host while it is up, else another up relay. Ask on every (re)connect so a relay
     failure moves the camera by itself; a client that stored the URL stays on that relay. 401 for a
-    wrong or revoked token, 404 when phone cameras are off.
+    wrong or revoked token, 404 when cameras are switched off.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -87,7 +87,7 @@ def sync(
     """Where this camera publishes right now. Authorization: Bearer <camera token>. Returns {whipUrl}: the
     camera's home relay host while it is up, else another up relay. Ask on every (re)connect so a relay
     failure moves the camera by itself; a client that stored the URL stays on that relay. 401 for a
-    wrong or revoked token, 404 when phone cameras are off.
+    wrong or revoked token, 404 when cameras are switched off.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -109,7 +109,7 @@ async def asyncio_detailed(
     """Where this camera publishes right now. Authorization: Bearer <camera token>. Returns {whipUrl}: the
     camera's home relay host while it is up, else another up relay. Ask on every (re)connect so a relay
     failure moves the camera by itself; a client that stored the URL stays on that relay. 401 for a
-    wrong or revoked token, 404 when phone cameras are off.
+    wrong or revoked token, 404 when cameras are switched off.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -133,7 +133,7 @@ async def asyncio(
     """Where this camera publishes right now. Authorization: Bearer <camera token>. Returns {whipUrl}: the
     camera's home relay host while it is up, else another up relay. Ask on every (re)connect so a relay
     failure moves the camera by itself; a client that stored the URL stays on that relay. 401 for a
-    wrong or revoked token, 404 when phone cameras are off.
+    wrong or revoked token, 404 when cameras are switched off.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

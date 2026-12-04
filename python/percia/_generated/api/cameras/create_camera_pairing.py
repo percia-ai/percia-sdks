@@ -68,7 +68,8 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Union[CreateCameraPairingResponse200, Error]]:
-    """Issue a new pairing link; any unused earlier link stops working (no request body; phone cameras)
+    """Issue a new pairing link; any unused earlier link stops working (no request body; phone, tablet and
+    computer cameras)
 
     Args:
         id (str):
@@ -97,7 +98,8 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> Optional[Union[CreateCameraPairingResponse200, Error]]:
-    """Issue a new pairing link; any unused earlier link stops working (no request body; phone cameras)
+    """Issue a new pairing link; any unused earlier link stops working (no request body; phone, tablet and
+    computer cameras)
 
     Args:
         id (str):
@@ -121,7 +123,8 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Union[CreateCameraPairingResponse200, Error]]:
-    """Issue a new pairing link; any unused earlier link stops working (no request body; phone cameras)
+    """Issue a new pairing link; any unused earlier link stops working (no request body; phone, tablet and
+    computer cameras)
 
     Args:
         id (str):
@@ -148,7 +151,8 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> Optional[Union[CreateCameraPairingResponse200, Error]]:
-    """Issue a new pairing link; any unused earlier link stops working (no request body; phone cameras)
+    """Issue a new pairing link; any unused earlier link stops working (no request body; phone, tablet and
+    computer cameras)
 
     Args:
         id (str):

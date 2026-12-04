@@ -741,6 +741,7 @@
                   "ask_unavailable",
                   "judge_unavailable",
                   "live_unavailable",
+                  "camera_offline",
                   "plan_limit",
                   "key_invalid",
                   "keys_unavailable",
@@ -752,16 +753,24 @@
                   "code_invalid",
                   "code_already_redeemed",
                   "code_fully_claimed",
+                  "event_unavailable",
+                  "event_full",
+                  "discord_not_configured",
                   "card_required",
                   "already_subscribed",
                   "advanced_unavailable",
                   "advanced_needs_percia_camera",
                   "advanced_signal_undeclared",
+                  "not_supported_on_engine",
+                  "zone_unknown",
+                  "zone_needs_site",
                   "advanced_required",
                   "revision_mismatch",
                   "context_limit",
                   "signal_rejected",
                   "signals_unavailable",
+                  "voice_limit",
+                  "voice_unavailable",
                   "event_here",
                   "tests_unavailable",
                   "test_running",
@@ -1576,7 +1585,7 @@
             ]
           },
           "camera": {
-            "description": "Only on phone-camera watches.",
+            "description": "Only on watches of a Percia camera.",
             "properties": {
               "id": {
                 "type": "string"
@@ -1649,8 +1658,48 @@
             "type": "string"
           },
           "judging": {
-            "description": "Whether the pool is judging this watch (read-only, additive). `state`: judging (a judge call in the last 10 minutes), waiting_for_change (video arrives and the picture is still, so nothing is judged; a state goal is still looked at about every 5 minutes), no_video, paused (see `reason`), over_budget (the hourly judge limit skipped calls), judge_unavailable, starting (also: no frames yet, for up to 4 minutes after the pool started the watch; noVideoSince reads null then), not_running (no container reports) or unknown (core runtime). A confirmed no-alert is `judging` or `waiting_for_change` with a recent lastFrameAt: silence with state not_running or no_video means nothing was watched. `stalled` is true when video flows and a scheduled judge call is 15+ minutes overdue.",
+            "description": "Whether the pool is judging this watch (read-only, additive). `state`: judging (a judge call in the last 10 minutes), waiting_for_change (video arrives and the picture is still, so nothing is judged; a state goal is still looked at about every 5 minutes), no_video, paused (see `reason`), over_budget (the hourly judge limit skipped calls), judge_unavailable, starting (also: no frames yet, for up to 4 minutes after the pool started the watch; noVideoSince reads null then), not_running (no container reports), waiting_for_camera (the camera stopped, so the watch holds no engine; it restarts by itself), restarting (the camera is back, the engine is starting) or unknown (core runtime). A confirmed no-alert is `judging` or `waiting_for_change` with a recent lastFrameAt: silence with state not_running or no_video means nothing was watched. `stalled` is true when video flows and a scheduled judge call is 15+ minutes overdue.",
             "properties": {
+              "couldNotCheck": {
+                "description": "Parts of the goal Percia could not check at the last report: one row per condition (or the whole watch), only while video flows and only once a gap has lasted 30 seconds or more. It clears at the next report after the gap ends. An empty list is NOT a promise that everything was checked (an older container does not say, and a short gap is not listed); a row is NOT an event and nothing here is sent as a webhook.",
+                "items": {
+                  "properties": {
+                    "conditionId": {
+                      "description": "The condition; null = the whole watch.",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "reason": {
+                      "enum": [
+                        "not_observable",
+                        "resolution_insufficient",
+                        "occluded",
+                        "low_light",
+                        "no_capability",
+                        "needs_audio",
+                        "needs_multi_camera",
+                        "budget_insufficient",
+                        "ambiguous_condition",
+                        "policy_refused",
+                        "degraded",
+                        "signal_stale",
+                        "not_supported_yet",
+                        "too_many_subjects",
+                        "other"
+                      ]
+                    },
+                    "since": {
+                      "description": "When the gap began (the report time minus its age).",
+                      "format": "date-time",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              },
               "framesReceived": {
                 "description": "Frames the current container has received.",
                 "type": [
@@ -1727,6 +1776,8 @@
                   "judge_unavailable",
                   "starting",
                   "not_running",
+                  "waiting_for_camera",
+                  "restarting",
                   "unknown"
                 ]
               }
@@ -1875,6 +1926,7 @@
             ]
           },
           "syncedAt": {
+            "description": "When the watch's job was last written because the watch itself changed (the first write, an edit, a resume). The pool's 15-minute re-check does not move it. It is not a start time: use createdAt for that.",
             "format": "date-time",
             "type": [
               "string",
@@ -1932,6 +1984,11 @@
     }
   },
   "info": {
+    "contact": {
+      "email": "support@percia.ai",
+      "name": "Percia support",
+      "url": "https://www.percia.ai/support"
+    },
     "description": "Public HTTP API. Internal (/internal/*) and test (/test-sink/*) routes are not documented.",
     "title": "Percia API",
     "version": "1.0.0"
@@ -4082,10 +4139,8 @@
                             "type": "integer"
                           },
                           "source": {
-                            "enum": [
-                              "admin",
-                              "code"
-                            ]
+                            "description": "admin, code, or event:<id>.",
+                            "type": "string"
                           }
                         },
                         "type": "object"
@@ -4424,7 +4479,7 @@
                 }
               }
             },
-            "description": "Phone cameras are off."
+            "description": "Cameras are switched off."
           },
           "429": {
             "content": {
@@ -4438,7 +4493,7 @@
           }
         },
         "security": [],
-        "summary": "Pair a phone: exchange the single-use pairing token for the camera token (returned once). Public, rate limited per IP.",
+        "summary": "Pair a camera: exchange the single-use pairing token for the camera token (returned once). Public, rate limited per IP.",
         "tags": [
           "cameras"
         ]
@@ -4469,11 +4524,81 @@
                 }
               }
             },
-            "description": "Phone cameras are off."
+            "description": "Cameras are switched off."
           }
         },
         "security": [],
-        "summary": "Camera is alive (no request body). Authorization: Bearer <camera token>: a phone's token or a push camera's publish token. Send it every 20 s while publishing; online = under 60 s since the last heartbeat or allowed publish. 401 for a wrong, rotated or revoked token or a deleted camera.",
+        "summary": "Camera is alive (no request body). Authorization: Bearer <camera token>: a paired camera's token or a push camera's publish token. Send it every 20 s while publishing; online = under 60 s since the last heartbeat or allowed publish. 401 for a wrong, rotated or revoked token or a deleted camera.",
+        "tags": [
+          "cameras"
+        ]
+      }
+    },
+    "/cam/site-token/revoke": {
+      "post": {
+        "operationId": "revokeCameraSiteSession",
+        "responses": {
+          "204": {
+            "description": "Revoked."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Wrong or revoked token."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Cameras are switched off."
+          }
+        },
+        "security": [],
+        "summary": "End the website hand-off's publish session of this camera (no request body). Authorization: Bearer <camera token, or the website's publish token>. Every token of the session stops working; a stream already open runs until it is closed.",
+        "tags": [
+          "cameras"
+        ]
+      }
+    },
+    "/cam/stopped": {
+      "post": {
+        "operationId": "reportCameraStopped",
+        "responses": {
+          "204": {
+            "description": "Recorded."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Wrong or revoked camera token."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Cameras are switched off."
+          }
+        },
+        "security": [],
+        "summary": "The camera says it stopped sending (no request body). Authorization: Bearer <camera token>. It shows offline at once instead of after the heartbeat window; the next heartbeat or allowed publish shows it online again.",
         "tags": [
           "cameras"
         ]
@@ -4516,11 +4641,11 @@
                 }
               }
             },
-            "description": "Phone cameras are off."
+            "description": "Cameras are switched off."
           }
         },
         "security": [],
-        "summary": "Where this camera publishes right now. Authorization: Bearer <camera token>. Returns {whipUrl}: the camera's home relay host while it is up, else another up relay. Ask on every (re)connect so a relay failure moves the camera by itself; a client that stored the URL stays on that relay. 401 for a wrong or revoked token, 404 when phone cameras are off.",
+        "summary": "Where this camera publishes right now. Authorization: Bearer <camera token>. Returns {whipUrl}: the camera's home relay host while it is up, else another up relay. Ask on every (re)connect so a relay failure moves the camera by itself; a client that stored the URL stays on that relay. 401 for a wrong or revoked token, 404 when cameras are switched off.",
         "tags": [
           "cameras"
         ]
@@ -4561,7 +4686,7 @@
                 }
               }
             },
-            "description": "Phone cameras are off."
+            "description": "Cameras are switched off."
           }
         },
         "security": [
@@ -4679,7 +4804,7 @@
                 }
               }
             },
-            "description": "Created. Phone: pairUrl and pairExpiresAt. Push: whipUrl, token (once), expiresAt null, publish (ffmpeg/OBS/heartbeat examples with $PERCIA_CAMERA_TOKEN)."
+            "description": "Created. Paired camera: pairUrl and pairExpiresAt. Push: whipUrl, token (once), expiresAt null, publish (ffmpeg/OBS/heartbeat examples with $PERCIA_CAMERA_TOKEN)."
           },
           "400": {
             "content": {
@@ -4719,7 +4844,7 @@
                 }
               }
             },
-            "description": "Phone cameras are off."
+            "description": "Cameras are switched off."
           },
           "429": {
             "content": {
@@ -4739,7 +4864,7 @@
             ]
           }
         ],
-        "summary": "Create a camera. For a camera on a private network (ONVIF, RTSP, Frigate, Home Assistant, NVR) the person installs the Percia bridge (https://github.com/percia-ai/percia-bridge), which registers the cameras itself. Default (a paired phone, tablet or computer; its deviceKind is set when it opens the link): returns a pairing link (single use, 10 minutes). With kind:\"push\" (cameras on a private network, a connector pushes WHIP): returns whipUrl and a publish `token` shown once, no pairing; send externalId (or an Idempotency-Key header) so a re-registering connector gets the same camera back (200, token null, existing true). 404 while phone cameras are off.",
+        "summary": "Create a camera. For a camera on a private network (ONVIF, RTSP, Frigate, Home Assistant, NVR) the person installs the Percia bridge (https://github.com/percia-ai/percia-bridge), which registers the cameras itself. Default (a paired phone, tablet or computer; its deviceKind is set when it opens the link): returns a pairing link (single use, 10 minutes). With kind:\"push\" (cameras on a private network, a connector pushes WHIP): returns whipUrl and a publish `token` shown once, no pairing; send externalId (or an Idempotency-Key header) so a re-registering connector gets the same camera back (200, token null, existing true). 404 while cameras are switched off.",
         "tags": [
           "cameras"
         ],
@@ -4866,7 +4991,7 @@
                 }
               }
             },
-            "description": "Phone cameras are off."
+            "description": "Cameras are switched off."
           },
           "429": {
             "content": {
@@ -5104,7 +5229,7 @@
                 }
               }
             },
-            "description": "Phone cameras are off."
+            "description": "Cameras are switched off."
           }
         },
         "security": [
@@ -5180,7 +5305,7 @@
                 }
               }
             },
-            "description": "Not your camera, or phone cameras are off."
+            "description": "Not your camera, or cameras are switched off."
           },
           "409": {
             "content": {
@@ -5209,6 +5334,205 @@
         "x-percia-scopes": [
           "cameras:write",
           "watches:delete"
+        ]
+      },
+      "patch": {
+        "operationId": "renameCamera",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "name": {
+                    "maxLength": 60,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "camera": {
+                      "$ref": "#/components/schemas/Camera"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Renamed."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Empty or too long name (1-60 characters)."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not signed in."
+          },
+          "402": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "payment_required: the last payment failed and the 48-hour grace is over. Body: error.code payment_required, paymentState blocked, billingUrl. Reads still work. Tell the person to update their payment method on the Billing page; do not retry."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not your camera, or cameras are switched off."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "cameras:write"
+            ]
+          }
+        ],
+        "summary": "Rename a camera (any kind); its pairing, token and watches are unchanged",
+        "tags": [
+          "cameras"
+        ],
+        "x-percia-scopes": [
+          "cameras:write"
+        ]
+      }
+    },
+    "/cameras/{id}/live": {
+      "post": {
+        "operationId": "startCameraLiveView",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "expiresAt": {
+                      "format": "date-time",
+                      "type": "string"
+                    },
+                    "token": {
+                      "type": "string"
+                    },
+                    "whepUrl": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "`{whepUrl, token, expiresAt}`. The camera must be sending video for the stream to play."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not signed in."
+          },
+          "402": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "payment_required: the last payment failed and the 48-hour grace is over. Body: error.code payment_required, paymentState blocked, billingUrl. Reads still work. Tell the person to update their payment method on the Billing page; do not retry."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not your camera, a link or file camera, or cameras are switched off."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "live_unavailable."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "cameras:read",
+              "events:read"
+            ]
+          }
+        ],
+        "summary": "Live view of one camera, before or without a watch (paired and push cameras): a WHEP address and a 10 minute viewer token for that camera only",
+        "tags": [
+          "cameras"
+        ],
+        "x-percia-scopes": [
+          "cameras:read",
+          "events:read"
         ]
       }
     },
@@ -5274,7 +5598,7 @@
                 }
               }
             },
-            "description": "Not your camera, or phone cameras are off."
+            "description": "Not your camera, or cameras are switched off."
           }
         },
         "security": [
@@ -5284,7 +5608,7 @@
             ]
           }
         ],
-        "summary": "Issue a new pairing link; any unused earlier link stops working (no request body; phone cameras)",
+        "summary": "Issue a new pairing link; any unused earlier link stops working (no request body; phone, tablet and computer cameras)",
         "tags": [
           "cameras"
         ],
@@ -5385,7 +5709,7 @@
                 }
               }
             },
-            "description": "Not your camera, or phone cameras are off."
+            "description": "Not your camera, or cameras are switched off."
           }
         },
         "security": [
@@ -5505,7 +5829,7 @@
                 }
               }
             },
-            "description": "Not your camera, or phone cameras are off."
+            "description": "Not your camera, or cameras are switched off."
           },
           "409": {
             "content": {
@@ -5598,7 +5922,7 @@
                 }
               }
             },
-            "description": "Not your camera, or phone cameras are off."
+            "description": "Not your camera, or cameras are switched off."
           },
           "409": {
             "content": {
@@ -5619,7 +5943,7 @@
             ]
           }
         ],
-        "summary": "Rotate the publish token of a push camera (no request body); the old one stops working at once. Returns the new token once. Phone cameras: 409 wrong_kind (pair again).",
+        "summary": "Rotate the publish token of a push camera (no request body); the old one stops working at once. Returns the new token once. Phone, tablet and computer cameras: 409 wrong_kind (pair again).",
         "tags": [
           "cameras"
         ],
@@ -5638,6 +5962,14 @@
               "application/json": {
                 "schema": {
                   "properties": {
+                    "appUrl": {
+                      "description": "This environment's app address, no trailing slash.",
+                      "type": "string"
+                    },
+                    "cameraDrawerEnabled": {
+                      "description": "Present and true only where the app keeps this browser's camera on while the person moves between pages (the camera drawer).",
+                      "type": "boolean"
+                    },
                     "fileSourcesEnabled": {
                       "description": "Present and true only where video files can be uploaded as a watch source.",
                       "type": "boolean"
@@ -5650,7 +5982,34 @@
                       "type": "boolean"
                     },
                     "phoneCameraEnabled": {
-                      "description": "False while phone cameras are switched off.",
+                      "description": "False while cameras are switched off.",
+                      "type": "boolean"
+                    },
+                    "siteOrigins": {
+                      "description": "The website's origins: the ones CORS, the session hint and the camera hand-off accept.",
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "siteUrl": {
+                      "description": "This environment's website address, no trailing slash.",
+                      "type": "string"
+                    },
+                    "talkChatEnabled": {
+                      "description": "Present and true only where Talk to Percia is a conversation.",
+                      "type": "boolean"
+                    },
+                    "talkHandsFreeEnabled": {
+                      "description": "Present and true when Talk offers hands-free conversations.",
+                      "type": "boolean"
+                    },
+                    "talkMicEnabled": {
+                      "description": "Present and true only where Talk to Percia has voice input.",
+                      "type": "boolean"
+                    },
+                    "talkSpeakEnabled": {
+                      "description": "Present and true only where Percia can speak her replies.",
                       "type": "boolean"
                     },
                     "turnstileSiteKey": {
@@ -9040,6 +9399,17 @@
                     "enforced": {
                       "type": "boolean"
                     },
+                    "eventCreditExpiresAt": {
+                      "description": "When the nearest of those event minutes expire: tell the person \"expires <date>\".",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "eventCreditMinutes": {
+                      "description": "Event (hackathon) minutes left; they are used after the free minutes and the card bonus and before other credits.",
+                      "type": "integer"
+                    },
                     "freeMinutes": {
                       "type": "integer"
                     },
@@ -9088,10 +9458,22 @@
                     },
                     "monthToDate": {
                       "properties": {
+                        "billableMinutes": {
+                          "description": "This month's minutes billed to the card.",
+                          "type": "integer"
+                        },
                         "cameraMinutes": {
                           "type": "integer"
                         },
                         "cents": {
+                          "type": "integer"
+                        },
+                        "creditMinutes": {
+                          "description": "This month's minutes covered by credits.",
+                          "type": "integer"
+                        },
+                        "freeMinutes": {
+                          "description": "This month's minutes covered by the monthly free minutes and the card bonus.",
                           "type": "integer"
                         }
                       },
@@ -9326,7 +9708,7 @@
           }
         },
         "security": [],
-        "summary": "Is this browser signed in? Reads the session cookie only and answers {signedIn} (no user data). For the percia.ai landing page: CORS with credentials for https://percia.ai and https://www.percia.ai only; any failure is {signedIn:false}.",
+        "summary": "Is this browser signed in? Reads the session cookie only and answers {signedIn} (no user data). For the website (the Worker's SITE_URL): CORS with credentials for its origins and the privacy center only; any failure is {signedIn:false}.",
         "tags": [
           "identity"
         ]
@@ -10415,7 +10797,7 @@
                 }
               }
             },
-            "description": "context_limit: an array is over its limit (32 cameras, 64 zones, 64 signals, 128 facts, 16 reference_images)."
+            "description": "context_limit: an array is over its limit (32 cameras, 64 zones, 20 named_zones, 64 signals, 128 facts, 16 reference_images)."
           }
         },
         "security": [
@@ -10425,7 +10807,7 @@
             ]
           }
         ],
-        "summary": "Replace the site's context (SiteContext): calibration, facts, zones, signal declarations (advanced)",
+        "summary": "Replace the site's context (SiteContext): calibration, facts, zones, named_zones, signal declarations (advanced)",
         "tags": [
           "advanced"
         ],
@@ -10758,6 +11140,89 @@
         ]
       }
     },
+    "/sites/{id}/zones": {
+      "get": {
+        "description": "The named zones a site defines (`named_zones` of its context: polygons per camera, in fractions of the picture). Each says `observability.state: unvalidated`: defined, not yet shown to be seen by the engine. Name them in a watch with `advanced.conditions[].zone_ids` (engine lines that list the `zones` capability only; others answer 422 `not_supported_on_engine`).",
+        "operationId": "getSiteZones",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "revision": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "siteId": {
+                      "type": "string"
+                    },
+                    "zones": {
+                      "items": {
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "siteId",
+                    "zones"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "description": "`zones[]` of the site's context (`named_zones`; PUT /sites/{id}/context to define them). Each has `id`, `name`, `aliases`, `partOf`, `adjacent`, `cameras[{cameraId, points}]` (fractions of the picture, 0 to 1, top left origin) and `observability` `{state: \"unvalidated\", text: \"defined, not validated\"}`: a defined zone is not an observable zone. `revision` is null when the site has no context yet (then `zones` is empty)."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not signed in."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not found, or advanced features are not available on this deployment."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "watches:read"
+            ]
+          }
+        ],
+        "summary": "List the named zones of a site: id, name, per-camera polygons, and whether the engine has seen them (advanced)",
+        "tags": [
+          "advanced"
+        ],
+        "x-percia-scopes": [
+          "watches:read"
+        ]
+      }
+    },
     "/status": {
       "get": {
         "operationId": "getStatus",
@@ -10832,6 +11297,887 @@
         "summary": "Stripe webhook receiver (signed by Stripe)",
         "tags": [
           "billing"
+        ]
+      }
+    },
+    "/talk/chat": {
+      "post": {
+        "operationId": "sendTalkMessage",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "context": {
+                    "description": "What the page already has: the open draft, the chosen camera and the browser's time zone.",
+                    "properties": {
+                      "agentId": {
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "buttonsOpen": {
+                        "description": "A draft's Start watching and Run a test buttons are on screen and untapped.",
+                        "type": "boolean"
+                      },
+                      "cameraId": {
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "draftId": {
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                        "type": "string"
+                      },
+                      "engine": {
+                        "description": "The engine a tester chose for the open draft (checked on the server).",
+                        "pattern": "^[a-z][a-z0-9_-]{0,23}$",
+                        "type": "string"
+                      },
+                      "link": {
+                        "pattern": "^link-\\d{1,2}$",
+                        "type": "string"
+                      },
+                      "sourceUrl": {
+                        "description": "The video link or uploaded file chosen on screen, kept by the page until another source is chosen.",
+                        "maxLength": 2048,
+                        "pattern": "^(?:rtsps?|https?|rtmp|percia-file):\\/\\/\\S+$",
+                        "type": "string"
+                      },
+                      "startAsked": {
+                        "description": "The person's own message asked to start, and the page starts a ready watch by itself after a countdown they can cancel (B58).",
+                        "type": "boolean"
+                      },
+                      "things": {
+                        "items": {
+                          "properties": {
+                            "id": {
+                              "maxLength": 32,
+                              "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$",
+                              "type": "string"
+                            },
+                            "ignore": {
+                              "items": {
+                                "maxLength": 200,
+                                "minLength": 1,
+                                "type": "string"
+                              },
+                              "maxItems": 20,
+                              "type": "array"
+                            },
+                            "kind": {
+                              "enum": [
+                                "event",
+                                "state"
+                              ],
+                              "type": "string"
+                            },
+                            "text": {
+                              "maxLength": 500,
+                              "minLength": 5,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "text",
+                            "kind"
+                          ],
+                          "type": "object"
+                        },
+                        "maxItems": 8,
+                        "type": "array"
+                      },
+                      "thingsName": {
+                        "maxLength": 80,
+                        "type": "string"
+                      },
+                      "timeZone": {
+                        "maxLength": 64,
+                        "type": "string"
+                      },
+                      "wide": {
+                        "description": "The \"Your watch\" panel is beside the chat, so a draft's buttons are there.",
+                        "type": "boolean"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "history": {
+                    "default": [],
+                    "description": "Earlier texts of this conversation, oldest first. Only the last 12 are used; nothing is stored.",
+                    "items": {
+                      "properties": {
+                        "role": {
+                          "enum": [
+                            "user",
+                            "assistant"
+                          ],
+                          "type": "string"
+                        },
+                        "text": {
+                          "maxLength": 8000,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "role",
+                        "text"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 60,
+                    "type": "array"
+                  },
+                  "message": {
+                    "description": "What the person typed or said.",
+                    "maxLength": 1000,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "message"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "text/event-stream. Each `data:` line is JSON: `{t:\"text\",v}`, `{t:\"tool\",name}`, `{t:\"card\",card}`, `{t:\"error\",code,message}` or `{t:\"done\",tools,usage}`. Nothing is stored."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Invalid request, or a message over 1,000 characters."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not signed in."
+          },
+          "402": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "payment_required: the last payment failed and the 48-hour grace is over. Body: error.code payment_required, paymentState blocked, billingUrl. Reads still work. Tell the person to update their payment method on the Billing page; do not retry."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "An API key or OAuth token (session only)."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The chat is off."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "rate_limited: too many messages."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "summary": "Talk to Percia: one chat message, the reply streamed as server-sent events (session only; a person at the screen)",
+        "tags": [
+          "voice"
+        ]
+      }
+    },
+    "/talk/chat/confirm": {
+      "post": {
+        "operationId": "confirmTalkAction",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "action": {
+                    "description": "The sealed action from a confirm card.",
+                    "maxLength": 24000,
+                    "minLength": 20,
+                    "type": "string"
+                  },
+                  "destinations": {
+                    "description": "Connected destinations for a new watch.",
+                    "items": {
+                      "maxLength": 64,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "maxItems": 5,
+                    "type": "array"
+                  },
+                  "engine": {
+                    "description": "The engine the person chose in the chat or the panel for a new watch (testers only; the server checks).",
+                    "pattern": "^[a-z][a-z0-9_-]{0,23}$",
+                    "type": "string"
+                  },
+                  "via": {
+                    "description": "How the person confirmed: a tap (default), or the countdown after they asked to start.",
+                    "enum": [
+                      "tap",
+                      "countdown"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "action"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "`ok`, `message`, `cards`, and `watchId`, `cameraId` or `testId` when there is one."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not an action of this person."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not signed in."
+          },
+          "402": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "payment_required: the last payment failed and the 48-hour grace is over. Body: error.code payment_required, paymentState blocked, billingUrl. Reads still work. Tell the person to update their payment method on the Billing page; do not retry."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "An API key or OAuth token (session only)."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The chat is off."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Already used."
+          },
+          "410": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Older than ten minutes."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Too many requests."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "summary": "Talk to Percia: run the action of a card the person tapped (session only). One use, ten minutes",
+        "tags": [
+          "voice"
+        ]
+      }
+    },
+    "/talk/handsfree/end": {
+      "post": {
+        "operationId": "endTalkHandsfree",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "bargeIns": {
+                    "description": "Times the person spoke over a reply.",
+                    "maximum": 1000,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "mutedSeconds": {
+                    "maximum": 3600,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  "outcome": {
+                    "enum": [
+                      "ended",
+                      "silence",
+                      "max_length",
+                      "hidden",
+                      "left",
+                      "connect_failed",
+                      "stream_error",
+                      "mic_failed"
+                    ],
+                    "type": "string"
+                  },
+                  "sessionId": {
+                    "description": "From POST /talk/handsfree/start.",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                    "type": "string"
+                  },
+                  "turns": {
+                    "description": "Things the person said that were sent to the chat.",
+                    "maximum": 1000,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "sessionId",
+                  "outcome",
+                  "turns",
+                  "bargeIns",
+                  "mutedSeconds"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Counted."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Invalid request."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not signed in."
+          },
+          "402": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "payment_required: the last payment failed and the 48-hour grace is over. Body: error.code payment_required, paymentState blocked, billingUrl. Reads still work. Tell the person to update their payment method on the Billing page; do not retry."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "An API key or OAuth token (session only)."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Hands-free is off."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "summary": "Talk to Percia: report that a hands-free conversation ended, so unused time is given back to the caps (session only)",
+        "tags": [
+          "voice"
+        ]
+      }
+    },
+    "/talk/handsfree/start": {
+      "post": {
+        "operationId": "startTalkHandsfree",
+        "responses": {
+          "200": {
+            "description": "`sessionId`, `token`, `url`, `speechModel`, turn silence settings, `maxSeconds`, `silenceSeconds`. The browser streams audio to AssemblyAI itself."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not signed in."
+          },
+          "402": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "payment_required: the last payment failed and the 48-hour grace is over. Body: error.code payment_required, paymentState blocked, billingUrl. Reads still work. Tell the person to update their payment method on the Billing page; do not retry."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "An API key or OAuth token (session only)."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Hands-free is off."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "rate_limited: too many starts, or a spend cap is used up."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Speech is not available."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "summary": "Talk to Percia: a speech token for one hands-free conversation (session only). Its whole length is held against the chat's spend caps",
+        "tags": [
+          "voice"
+        ]
+      }
+    },
+    "/talk/mic/end": {
+      "post": {
+        "operationId": "endTalkMicHold",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "holdId": {
+                    "description": "From POST /talk/mic/token. Absent when the hold never got a token (microphone denied or missing).",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                    "type": "string"
+                  },
+                  "outcome": {
+                    "enum": [
+                      "ok",
+                      "no_speech",
+                      "max_length",
+                      "cancelled",
+                      "connect_failed",
+                      "stream_error",
+                      "mic_denied",
+                      "mic_missing"
+                    ],
+                    "type": "string"
+                  },
+                  "seconds": {
+                    "description": "How long the mic was held.",
+                    "maximum": 3600,
+                    "minimum": 0,
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "seconds",
+                  "outcome"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Counted."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Invalid request."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not signed in."
+          },
+          "402": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "payment_required: the last payment failed and the 48-hour grace is over. Body: error.code payment_required, paymentState blocked, billingUrl. Reads still work. Tell the person to update their payment method on the Billing page; do not retry."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Voice input is off."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "summary": "Voice input: report that a recording ended, so unused seconds are given back (session only)",
+        "tags": [
+          "voice"
+        ]
+      }
+    },
+    "/talk/mic/token": {
+      "post": {
+        "operationId": "createTalkMicToken",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "holdId": {
+                      "type": "string"
+                    },
+                    "maxSeconds": {
+                      "type": "integer"
+                    },
+                    "speechModel": {
+                      "type": "string"
+                    },
+                    "token": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Open `url` with `token` and `speech_model` within 30 seconds; record at most `maxSeconds`. The browser sends the audio to AssemblyAI itself."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not signed in."
+          },
+          "402": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "payment_required: the last payment failed and the 48-hour grace is over. Body: error.code payment_required, paymentState blocked, billingUrl. Reads still work. Tell the person to update their payment method on the Billing page; do not retry."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "An API key or OAuth token (session only)."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Voice input is off."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "rate_limited, or voice_limit: today's voice time is used up."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "voice_unavailable."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "summary": "Voice input in Talk to Percia: a speech token for one recording (session only; a person at the screen)",
+        "tags": [
+          "voice"
+        ]
+      }
+    },
+    "/talk/speak": {
+      "post": {
+        "operationId": "speakTalkReply",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "text": {
+                    "description": "A sentence or two of a reply.",
+                    "maxLength": 600,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "text"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "`audio/mpeg`."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Over 600 characters."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not signed in."
+          },
+          "402": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "payment_required: the last payment failed and the 48-hour grace is over. Body: error.code payment_required, paymentState blocked, billingUrl. Reads still work. Tell the person to update their payment method on the Billing page; do not retry."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "An API key or OAuth token (session only)."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Spoken replies are off."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Today's spoken characters or the spend cap are used up."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Speech is not available."
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "summary": "Talk to Percia: speak a sentence or two of a reply (session only). Counted in characters per day",
+        "tags": [
+          "voice"
         ]
       }
     },
@@ -12387,7 +13733,7 @@
             ]
           }
         ],
-        "summary": "This UTC month's camera minutes per camera (a phone camera by its name, a video link by its host), priced at the list price. `costCents` is list price, not what was charged: free and credit minutes are used first (see /plan). `unattributedMinutes` are minutes metered before per-camera counting began.",
+        "summary": "This UTC month's camera minutes per camera (a Percia camera by its name, a video link by its host), priced at the list price. `costCents` is list price, not what was charged: free and credit minutes are used first (see /plan). `unattributedMinutes` are minutes metered before per-camera counting began.",
         "tags": [
           "billing"
         ],
@@ -12805,6 +14151,9 @@
                     "minimum": 1,
                     "type": "integer"
                   },
+                  "cameraOpensNext": {
+                    "type": "boolean"
+                  },
                   "destinations": {
                     "items": {
                       "maxLength": 64,
@@ -12960,7 +14309,7 @@
                       ]
                     },
                     "camera": {
-                      "description": "Only on phone-camera watches.",
+                      "description": "Only on watches of a Percia camera.",
                       "properties": {
                         "id": {
                           "type": "string"
@@ -13041,8 +14390,48 @@
                       "type": "string"
                     },
                     "judging": {
-                      "description": "Whether the pool is judging this watch (read-only, additive). `state`: judging (a judge call in the last 10 minutes), waiting_for_change (video arrives and the picture is still, so nothing is judged; a state goal is still looked at about every 5 minutes), no_video, paused (see `reason`), over_budget (the hourly judge limit skipped calls), judge_unavailable, starting (also: no frames yet, for up to 4 minutes after the pool started the watch; noVideoSince reads null then), not_running (no container reports) or unknown (core runtime). A confirmed no-alert is `judging` or `waiting_for_change` with a recent lastFrameAt: silence with state not_running or no_video means nothing was watched. `stalled` is true when video flows and a scheduled judge call is 15+ minutes overdue.",
+                      "description": "Whether the pool is judging this watch (read-only, additive). `state`: judging (a judge call in the last 10 minutes), waiting_for_change (video arrives and the picture is still, so nothing is judged; a state goal is still looked at about every 5 minutes), no_video, paused (see `reason`), over_budget (the hourly judge limit skipped calls), judge_unavailable, starting (also: no frames yet, for up to 4 minutes after the pool started the watch; noVideoSince reads null then), not_running (no container reports), waiting_for_camera (the camera stopped, so the watch holds no engine; it restarts by itself), restarting (the camera is back, the engine is starting) or unknown (core runtime). A confirmed no-alert is `judging` or `waiting_for_change` with a recent lastFrameAt: silence with state not_running or no_video means nothing was watched. `stalled` is true when video flows and a scheduled judge call is 15+ minutes overdue.",
                       "properties": {
+                        "couldNotCheck": {
+                          "description": "Parts of the goal Percia could not check at the last report: one row per condition (or the whole watch), only while video flows and only once a gap has lasted 30 seconds or more. It clears at the next report after the gap ends. An empty list is NOT a promise that everything was checked (an older container does not say, and a short gap is not listed); a row is NOT an event and nothing here is sent as a webhook.",
+                          "items": {
+                            "properties": {
+                              "conditionId": {
+                                "description": "The condition; null = the whole watch.",
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "reason": {
+                                "enum": [
+                                  "not_observable",
+                                  "resolution_insufficient",
+                                  "occluded",
+                                  "low_light",
+                                  "no_capability",
+                                  "needs_audio",
+                                  "needs_multi_camera",
+                                  "budget_insufficient",
+                                  "ambiguous_condition",
+                                  "policy_refused",
+                                  "degraded",
+                                  "signal_stale",
+                                  "not_supported_yet",
+                                  "too_many_subjects",
+                                  "other"
+                                ]
+                              },
+                              "since": {
+                                "description": "When the gap began (the report time minus its age).",
+                                "format": "date-time",
+                                "type": "string"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
                         "framesReceived": {
                           "description": "Frames the current container has received.",
                           "type": [
@@ -13119,6 +14508,8 @@
                             "judge_unavailable",
                             "starting",
                             "not_running",
+                            "waiting_for_camera",
+                            "restarting",
                             "unknown"
                           ]
                         }
@@ -13273,6 +14664,7 @@
                       ]
                     },
                     "syncedAt": {
+                      "description": "When the watch's job was last written because the watch itself changed (the first write, an edit, a resume). The pool's 15-minute re-check does not move it. It is not a start time: use createdAt for that.",
                       "format": "date-time",
                       "type": [
                         "string",
@@ -13335,7 +14727,7 @@
                 }
               }
             },
-            "description": "unsupported_not_acknowledged (Percia): part of the goal cannot be watched; the body has `draftId` and `unsupported`. Also draft_closed, draft_not_ready."
+            "description": "unsupported_not_acknowledged (Percia): part of the goal cannot be watched; the body has `draftId` and `unsupported`. Also draft_closed, draft_not_ready. Web app sessions only: camera_offline (a create without startPaused on your phone, tablet or computer camera that is offline or never connected; API keys, MCP and OAuth apps are not refused)."
           },
           "422": {
             "content": {
@@ -13414,7 +14806,7 @@
             ]
           }
         ],
-        "summary": "Create a watch as the signed-in user (email or webhook; no Turnstile). sourceUrl may be percia-cam://<cameraId> for one of your own phone or bridge cameras; a private address (192.168.x.x, an NVR) is refused: the person installs the Percia bridge (https://github.com/percia-ai/percia-bridge) to push that camera. Send `goal`, or `agentId` (+ optional `agentVersion`; omitted = follow the latest) to deploy a published agent: its concerns are what the watch judges, and a version a watch cannot run (more than 8 concerns, zones, excludeZones, minConfidence, rearmS, recheckS, cooldownS, a non-default budget, or a concern text plus ignore list over 2000 characters) answers 422 `agent_deploy_unavailable` with `error.field` naming the setting, and creates nothing. Percia reads the goal through its intelligence layer (see POST /watches/draft). Send `draftId` (a ready draft from POST /watches/draft, with `acknowledgeUnsupported: true` when it left parts out) instead of `goal`; the draft holds the conditions. A create with a `goal` is read by Percia's layer first. A clear goal creates the watch as before. An unclear one creates nothing and answers 422 `clarification_needed` with `draftId`, `question` and `options` (and `guidance`): ask the person, answer with POST /watches/draft/{draftId}/answer {text}, then create with {sourceUrl, draftId}; or send a clearer goal. Parts that cannot be watched answer 409 `unsupported_not_acknowledged` (tell the person, then repeat with `acknowledgeUnsupported: true`). Per-watch tuning knobs from older versions are refused with 422 `invalid_request` naming the field in `error.field` (cooldownS, kind, rearmS, recheckS, minConfidence, notWhen, zones, concerns, judgeKey, interpret, runtime): the goal and the draft say everything.",
+        "summary": "Create a watch as the signed-in user (email or webhook; no Turnstile). sourceUrl may be percia-cam://<cameraId> for one of your own paired or bridge cameras; a private address (192.168.x.x, an NVR) is refused: the person installs the Percia bridge (https://github.com/percia-ai/percia-bridge) to push that camera. Send `goal`, or `agentId` (+ optional `agentVersion`; omitted = follow the latest) to deploy a published agent: its concerns are what the watch judges, and a version a watch cannot run (more than 8 concerns, zones, excludeZones, minConfidence, rearmS, recheckS, cooldownS, a non-default budget, or a concern text plus ignore list over 2000 characters) answers 422 `agent_deploy_unavailable` with `error.field` naming the setting, and creates nothing. Percia reads the goal through its intelligence layer (see POST /watches/draft). Send `draftId` (a ready draft from POST /watches/draft, with `acknowledgeUnsupported: true` when it left parts out) instead of `goal`; the draft holds the conditions. A create with a `goal` is read by Percia's layer first. A clear goal creates the watch as before. An unclear one creates nothing and answers 422 `clarification_needed` with `draftId`, `question` and `options` (and `guidance`): ask the person, answer with POST /watches/draft/{draftId}/answer {text}, then create with {sourceUrl, draftId}; or send a clearer goal. Parts that cannot be watched answer 409 `unsupported_not_acknowledged` (tell the person, then repeat with `acknowledgeUnsupported: true`). Per-watch tuning knobs from older versions are refused with 422 `invalid_request` naming the field in `error.field` (cooldownS, kind, rearmS, recheckS, minConfidence, notWhen, zones, concerns, judgeKey, interpret, runtime): the goal and the draft say everything.",
         "tags": [
           "watches"
         ],
@@ -13570,7 +14962,7 @@
                       ]
                     },
                     "camera": {
-                      "description": "Only on phone-camera watches.",
+                      "description": "Only on watches of a Percia camera.",
                       "properties": {
                         "id": {
                           "type": "string"
@@ -13643,8 +15035,48 @@
                       "type": "string"
                     },
                     "judging": {
-                      "description": "Whether the pool is judging this watch (read-only, additive). `state`: judging (a judge call in the last 10 minutes), waiting_for_change (video arrives and the picture is still, so nothing is judged; a state goal is still looked at about every 5 minutes), no_video, paused (see `reason`), over_budget (the hourly judge limit skipped calls), judge_unavailable, starting (also: no frames yet, for up to 4 minutes after the pool started the watch; noVideoSince reads null then), not_running (no container reports) or unknown (core runtime). A confirmed no-alert is `judging` or `waiting_for_change` with a recent lastFrameAt: silence with state not_running or no_video means nothing was watched. `stalled` is true when video flows and a scheduled judge call is 15+ minutes overdue.",
+                      "description": "Whether the pool is judging this watch (read-only, additive). `state`: judging (a judge call in the last 10 minutes), waiting_for_change (video arrives and the picture is still, so nothing is judged; a state goal is still looked at about every 5 minutes), no_video, paused (see `reason`), over_budget (the hourly judge limit skipped calls), judge_unavailable, starting (also: no frames yet, for up to 4 minutes after the pool started the watch; noVideoSince reads null then), not_running (no container reports), waiting_for_camera (the camera stopped, so the watch holds no engine; it restarts by itself), restarting (the camera is back, the engine is starting) or unknown (core runtime). A confirmed no-alert is `judging` or `waiting_for_change` with a recent lastFrameAt: silence with state not_running or no_video means nothing was watched. `stalled` is true when video flows and a scheduled judge call is 15+ minutes overdue.",
                       "properties": {
+                        "couldNotCheck": {
+                          "description": "Parts of the goal Percia could not check at the last report: one row per condition (or the whole watch), only while video flows and only once a gap has lasted 30 seconds or more. It clears at the next report after the gap ends. An empty list is NOT a promise that everything was checked (an older container does not say, and a short gap is not listed); a row is NOT an event and nothing here is sent as a webhook.",
+                          "items": {
+                            "properties": {
+                              "conditionId": {
+                                "description": "The condition; null = the whole watch.",
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "reason": {
+                                "enum": [
+                                  "not_observable",
+                                  "resolution_insufficient",
+                                  "occluded",
+                                  "low_light",
+                                  "no_capability",
+                                  "needs_audio",
+                                  "needs_multi_camera",
+                                  "budget_insufficient",
+                                  "ambiguous_condition",
+                                  "policy_refused",
+                                  "degraded",
+                                  "signal_stale",
+                                  "not_supported_yet",
+                                  "too_many_subjects",
+                                  "other"
+                                ]
+                              },
+                              "since": {
+                                "description": "When the gap began (the report time minus its age).",
+                                "format": "date-time",
+                                "type": "string"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
                         "framesReceived": {
                           "description": "Frames the current container has received.",
                           "type": [
@@ -13721,6 +15153,8 @@
                             "judge_unavailable",
                             "starting",
                             "not_running",
+                            "waiting_for_camera",
+                            "restarting",
                             "unknown"
                           ]
                         }
@@ -13875,6 +15309,7 @@
                       ]
                     },
                     "syncedAt": {
+                      "description": "When the watch's job was last written because the watch itself changed (the first write, an edit, a resume). The pool's 15-minute re-check does not move it. It is not a start time: use createdAt for that.",
                       "format": "date-time",
                       "type": [
                         "string",
@@ -14023,6 +15458,9 @@
                       }
                     ]
                   },
+                  "cameraOpensNext": {
+                    "type": "boolean"
+                  },
                   "goal": {
                     "maxLength": 500,
                     "minLength": 5,
@@ -14168,7 +15606,7 @@
                 }
               }
             },
-            "description": "unsupported_not_acknowledged (part of a new goal cannot be watched), or draft_not_ready (a resume while Percia still has a question about the watch)."
+            "description": "unsupported_not_acknowledged (part of a new goal cannot be watched), or draft_not_ready (a resume while Percia still has a question about the watch). Web app sessions only: camera_offline (a resume on your phone, tablet or computer camera that is offline or never connected)."
           },
           "422": {
             "content": {
@@ -14269,6 +15707,10 @@
                             "type": "string"
                           },
                           "kind": {
+                            "type": "string"
+                          },
+                          "line": {
+                            "description": "One readable line (a count alert: the engine's own text).",
                             "type": "string"
                           },
                           "t": {
@@ -16484,7 +17926,7 @@
                 }
               }
             },
-            "description": "Phone camera: `{whepUrl, token, expiresAt}`. Other sources: `{latestKeyframe: eventId | null, latestKeyframeAt}`."
+            "description": "Paired or push camera: `{whepUrl, token, expiresAt}`. Other sources: `{latestKeyframe: eventId | null, latestKeyframeAt}`."
           },
           "401": {
             "content": {
@@ -16534,7 +17976,7 @@
             ]
           }
         ],
-        "summary": "Live view of a watch. Phone cameras get a WHEP address and a 10 minute viewer token; other sources get the latest keyframe.",
+        "summary": "Live view of a watch. Paired and push cameras get a WHEP address and a 10 minute viewer token; other sources get the latest keyframe.",
         "tags": [
           "evidence"
         ],
@@ -18037,12 +19479,16 @@
       "name": "billing"
     },
     {
-      "description": "Cameras: a phone (pairing link a person opens) or a push camera (WHIP URL and token for a connector on a private network).",
+      "description": "Cameras: a paired phone, tablet or computer (pairing link a person opens) or a push camera (WHIP URL and token for a connector on a private network).",
       "name": "cameras"
     },
     {
       "description": "Video files as watch sources (where enabled): upload in parts (a person's app), `POST /uploads/from-url` for a public https video URL, or `POST /uploads/link` for an upload page the person opens (agents over MCP cannot send bytes), then watch `percia-file://<id>`. The file plays once at real speed and the watch ends.",
       "name": "uploads"
+    },
+    {
+      "description": "Voice input in Talk to Percia (where enabled). For the signed-in web app only.",
+      "name": "voice"
     },
     {
       "description": "Push devices of the Percia Camera app.",

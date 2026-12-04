@@ -30,6 +30,7 @@ class ListWatchActionsResponse200ActionsItem:
         created_at (Union[Unset, datetime.datetime]):
         id (Union[Unset, str]):
         kind (Union[Unset, str]):
+        line (Union[Unset, str]): One readable line (a count alert: the engine's own text).
         t (Union[Unset, float]):
     """
 
@@ -37,6 +38,7 @@ class ListWatchActionsResponse200ActionsItem:
     created_at: Union[Unset, datetime.datetime] = UNSET
     id: Union[Unset, str] = UNSET
     kind: Union[Unset, str] = UNSET
+    line: Union[Unset, str] = UNSET
     t: Union[Unset, float] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -53,6 +55,8 @@ class ListWatchActionsResponse200ActionsItem:
 
         kind = self.kind
 
+        line = self.line
+
         t = self.t
 
         field_dict: dict[str, Any] = {}
@@ -66,6 +70,8 @@ class ListWatchActionsResponse200ActionsItem:
             field_dict["id"] = id
         if kind is not UNSET:
             field_dict["kind"] = kind
+        if line is not UNSET:
+            field_dict["line"] = line
         if t is not UNSET:
             field_dict["t"] = t
 
@@ -96,6 +102,8 @@ class ListWatchActionsResponse200ActionsItem:
 
         kind = d.pop("kind", UNSET)
 
+        line = d.pop("line", UNSET)
+
         t = d.pop("t", UNSET)
 
         list_watch_actions_response_200_actions_item = cls(
@@ -103,6 +111,7 @@ class ListWatchActionsResponse200ActionsItem:
             created_at=created_at,
             id=id,
             kind=kind,
+            line=line,
             t=t,
         )
 

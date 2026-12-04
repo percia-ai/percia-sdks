@@ -261,7 +261,7 @@ export type Entity = {
  */
 export type Error = {
     error: {
-        code: 'unauthenticated' | 'invalid_api_key' | 'insufficient_scope' | 'not_found' | 'invalid_request' | 'rate_limited' | 'bot_check_failed' | 'conflict' | 'forbidden' | 'internal' | 'instant_disabled' | 'daily_cap' | 'ip_cap' | 'pairing_invalid' | 'camera_in_use' | 'unsupported_type' | 'too_large' | 'too_long' | 'bad_container' | 'bad_codec' | 'bad_part' | 'upload_limit' | 'invalid_url' | 'fetch_failed' | 'in_use' | 'draft_closed' | 'draft_ready' | 'draft_refused' | 'draft_too_long' | 'draft_not_ready' | 'draft_changed' | 'draft_multi_watch' | 'draft_unreadable' | 'clarification_needed' | 'unsupported_not_acknowledged' | 'layer_unconfigured' | 'layer_budget' | 'layer_unavailable' | 'wrong_kind' | 'demo_unavailable' | 'demo_capped' | 'session_frames' | 'session_over' | 'bad_token' | 'judge_failed' | 'camera_limit' | 'goal_not_allowed' | 'agent_limit' | 'nothing_to_publish' | 'agent_in_use' | 'agent_not_published' | 'agent_deploy_unavailable' | 'builder_unavailable' | 'gone' | 'site_limit' | 'ask_unavailable' | 'judge_unavailable' | 'live_unavailable' | 'plan_limit' | 'key_invalid' | 'keys_unavailable' | 'selling_disabled' | 'payment_required' | 'integration_unavailable' | 'reauth_required' | 'deletion_incomplete' | 'code_invalid' | 'code_already_redeemed' | 'code_fully_claimed' | 'card_required' | 'already_subscribed' | 'advanced_unavailable' | 'advanced_needs_percia_camera' | 'advanced_signal_undeclared' | 'advanced_required' | 'revision_mismatch' | 'context_limit' | 'signal_rejected' | 'signals_unavailable' | 'event_here' | 'tests_unavailable' | 'test_running' | 'clip_unavailable';
+        code: 'unauthenticated' | 'invalid_api_key' | 'insufficient_scope' | 'not_found' | 'invalid_request' | 'rate_limited' | 'bot_check_failed' | 'conflict' | 'forbidden' | 'internal' | 'instant_disabled' | 'daily_cap' | 'ip_cap' | 'pairing_invalid' | 'camera_in_use' | 'unsupported_type' | 'too_large' | 'too_long' | 'bad_container' | 'bad_codec' | 'bad_part' | 'upload_limit' | 'invalid_url' | 'fetch_failed' | 'in_use' | 'draft_closed' | 'draft_ready' | 'draft_refused' | 'draft_too_long' | 'draft_not_ready' | 'draft_changed' | 'draft_multi_watch' | 'draft_unreadable' | 'clarification_needed' | 'unsupported_not_acknowledged' | 'layer_unconfigured' | 'layer_budget' | 'layer_unavailable' | 'wrong_kind' | 'demo_unavailable' | 'demo_capped' | 'session_frames' | 'session_over' | 'bad_token' | 'judge_failed' | 'camera_limit' | 'goal_not_allowed' | 'agent_limit' | 'nothing_to_publish' | 'agent_in_use' | 'agent_not_published' | 'agent_deploy_unavailable' | 'builder_unavailable' | 'gone' | 'site_limit' | 'ask_unavailable' | 'judge_unavailable' | 'live_unavailable' | 'camera_offline' | 'plan_limit' | 'key_invalid' | 'keys_unavailable' | 'selling_disabled' | 'payment_required' | 'integration_unavailable' | 'reauth_required' | 'deletion_incomplete' | 'code_invalid' | 'code_already_redeemed' | 'code_fully_claimed' | 'event_unavailable' | 'event_full' | 'discord_not_configured' | 'card_required' | 'already_subscribed' | 'advanced_unavailable' | 'advanced_needs_percia_camera' | 'advanced_signal_undeclared' | 'not_supported_on_engine' | 'zone_unknown' | 'zone_needs_site' | 'advanced_required' | 'revision_mismatch' | 'context_limit' | 'signal_rejected' | 'signals_unavailable' | 'voice_limit' | 'voice_unavailable' | 'event_here' | 'tests_unavailable' | 'test_running' | 'clip_unavailable';
         /**
          * Name of the offending request field, on validation errors.
          */
@@ -587,7 +587,7 @@ export type Watch = {
         version?: number | null;
     } | null;
     /**
-     * Only on phone-camera watches.
+     * Only on watches of a Percia camera.
      */
     camera?: {
         id?: string;
@@ -622,9 +622,23 @@ export type Watch = {
     goal?: string;
     id?: string;
     /**
-     * Whether the pool is judging this watch (read-only, additive). `state`: judging (a judge call in the last 10 minutes), waiting_for_change (video arrives and the picture is still, so nothing is judged; a state goal is still looked at about every 5 minutes), no_video, paused (see `reason`), over_budget (the hourly judge limit skipped calls), judge_unavailable, starting (also: no frames yet, for up to 4 minutes after the pool started the watch; noVideoSince reads null then), not_running (no container reports) or unknown (core runtime). A confirmed no-alert is `judging` or `waiting_for_change` with a recent lastFrameAt: silence with state not_running or no_video means nothing was watched. `stalled` is true when video flows and a scheduled judge call is 15+ minutes overdue.
+     * Whether the pool is judging this watch (read-only, additive). `state`: judging (a judge call in the last 10 minutes), waiting_for_change (video arrives and the picture is still, so nothing is judged; a state goal is still looked at about every 5 minutes), no_video, paused (see `reason`), over_budget (the hourly judge limit skipped calls), judge_unavailable, starting (also: no frames yet, for up to 4 minutes after the pool started the watch; noVideoSince reads null then), not_running (no container reports), waiting_for_camera (the camera stopped, so the watch holds no engine; it restarts by itself), restarting (the camera is back, the engine is starting) or unknown (core runtime). A confirmed no-alert is `judging` or `waiting_for_change` with a recent lastFrameAt: silence with state not_running or no_video means nothing was watched. `stalled` is true when video flows and a scheduled judge call is 15+ minutes overdue.
      */
     judging?: {
+        /**
+         * Parts of the goal Percia could not check at the last report: one row per condition (or the whole watch), only while video flows and only once a gap has lasted 30 seconds or more. It clears at the next report after the gap ends. An empty list is NOT a promise that everything was checked (an older container does not say, and a short gap is not listed); a row is NOT an event and nothing here is sent as a webhook.
+         */
+        couldNotCheck?: Array<{
+            /**
+             * The condition; null = the whole watch.
+             */
+            conditionId?: string | null;
+            reason?: 'not_observable' | 'resolution_insufficient' | 'occluded' | 'low_light' | 'no_capability' | 'needs_audio' | 'needs_multi_camera' | 'budget_insufficient' | 'ambiguous_condition' | 'policy_refused' | 'degraded' | 'signal_stale' | 'not_supported_yet' | 'too_many_subjects' | 'other';
+            /**
+             * When the gap began (the report time minus its age).
+             */
+            since?: string;
+        }>;
         /**
          * Frames the current container has received.
          */
@@ -650,7 +664,7 @@ export type Watch = {
          */
         reportedAt?: string | null;
         stalled?: boolean;
-        state?: 'judging' | 'waiting_for_change' | 'no_video' | 'paused' | 'over_budget' | 'judge_unavailable' | 'starting' | 'not_running' | 'unknown';
+        state?: 'judging' | 'waiting_for_change' | 'no_video' | 'paused' | 'over_budget' | 'judge_unavailable' | 'starting' | 'not_running' | 'waiting_for_camera' | 'restarting' | 'unknown';
     };
     /**
      * Status of the newest event that is not pending. displayStatus comes from this, so a pending event does not hide a failed one.
@@ -715,6 +729,9 @@ export type Watch = {
     sourceUrl?: string;
     status?: 'active' | 'paused';
     syncError?: string | null;
+    /**
+     * When the watch's job was last written because the watch itself changed (the first write, an edit, a resume). The pool's 15-minute re-check does not move it. It is not a start time: use createdAt for that.
+     */
     syncedAt?: string | null;
     /**
      * Set while the watch is in a live test run: when it ends (30 minutes after PATCH {status: "active", testRun: true}). Its events are marked `test: true`, its webhooks carry `test: true`, and the watch is paused by itself at this time (pausedReason test_ended). PATCH {status: "active"} goes live with no restart; null otherwise.
@@ -1576,7 +1593,10 @@ export type GetCreditsResponses = {
             id?: string;
             minutes?: number;
             remaining?: number;
-            source?: 'admin' | 'code';
+            /**
+             * admin, code, or event:<id>.
+             */
+            source?: string;
         }>;
         redemptions?: Array<{
             minutes?: number;
@@ -1713,7 +1733,7 @@ export type ClaimCameraDeviceErrors = {
      */
     400: Error;
     /**
-     * Phone cameras are off.
+     * Cameras are switched off.
      */
     404: Error;
     /**
@@ -1751,7 +1771,7 @@ export type SendCameraHeartbeatErrors = {
      */
     401: Error;
     /**
-     * Phone cameras are off.
+     * Cameras are switched off.
      */
     404: Error;
 };
@@ -1767,6 +1787,64 @@ export type SendCameraHeartbeatResponses = {
 
 export type SendCameraHeartbeatResponse = SendCameraHeartbeatResponses[keyof SendCameraHeartbeatResponses];
 
+export type RevokeCameraSiteSessionData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/cam/site-token/revoke';
+};
+
+export type RevokeCameraSiteSessionErrors = {
+    /**
+     * Wrong or revoked token.
+     */
+    401: Error;
+    /**
+     * Cameras are switched off.
+     */
+    404: Error;
+};
+
+export type RevokeCameraSiteSessionError = RevokeCameraSiteSessionErrors[keyof RevokeCameraSiteSessionErrors];
+
+export type RevokeCameraSiteSessionResponses = {
+    /**
+     * Revoked.
+     */
+    204: void;
+};
+
+export type RevokeCameraSiteSessionResponse = RevokeCameraSiteSessionResponses[keyof RevokeCameraSiteSessionResponses];
+
+export type ReportCameraStoppedData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/cam/stopped';
+};
+
+export type ReportCameraStoppedErrors = {
+    /**
+     * Wrong or revoked camera token.
+     */
+    401: Error;
+    /**
+     * Cameras are switched off.
+     */
+    404: Error;
+};
+
+export type ReportCameraStoppedError = ReportCameraStoppedErrors[keyof ReportCameraStoppedErrors];
+
+export type ReportCameraStoppedResponses = {
+    /**
+     * Recorded.
+     */
+    204: void;
+};
+
+export type ReportCameraStoppedResponse = ReportCameraStoppedResponses[keyof ReportCameraStoppedResponses];
+
 export type GetCameraWhipUrlData = {
     body?: never;
     path?: never;
@@ -1780,7 +1858,7 @@ export type GetCameraWhipUrlErrors = {
      */
     401: Error;
     /**
-     * Phone cameras are off.
+     * Cameras are switched off.
      */
     404: Error;
 };
@@ -1811,7 +1889,7 @@ export type ListCamerasErrors = {
      */
     401: Error;
     /**
-     * Phone cameras are off.
+     * Cameras are switched off.
      */
     404: Error;
 };
@@ -1853,7 +1931,7 @@ export type CreateCameraErrors = {
      */
     402: Error;
     /**
-     * Phone cameras are off.
+     * Cameras are switched off.
      */
     404: Error;
     /**
@@ -1875,7 +1953,7 @@ export type CreateCameraResponses = {
         whipUrl?: string;
     };
     /**
-     * Created. Phone: pairUrl and pairExpiresAt. Push: whipUrl, token (once), expiresAt null, publish (ffmpeg/OBS/heartbeat examples with $PERCIA_CAMERA_TOKEN).
+     * Created. Paired camera: pairUrl and pairExpiresAt. Push: whipUrl, token (once), expiresAt null, publish (ffmpeg/OBS/heartbeat examples with $PERCIA_CAMERA_TOKEN).
      */
     201: {
         camera?: Camera;
@@ -1924,7 +2002,7 @@ export type CreateCamerasErrors = {
      */
     402: Error;
     /**
-     * Phone cameras are off.
+     * Cameras are switched off.
      */
     404: Error;
     /**
@@ -2032,7 +2110,7 @@ export type CheckCameraPairingErrors = {
      */
     402: Error;
     /**
-     * Phone cameras are off.
+     * Cameras are switched off.
      */
     404: Error;
 };
@@ -2069,7 +2147,7 @@ export type DeleteCameraErrors = {
      */
     402: Error;
     /**
-     * Not your camera, or phone cameras are off.
+     * Not your camera, or cameras are switched off.
      */
     404: Error;
     /**
@@ -2091,6 +2169,92 @@ export type DeleteCameraResponses = {
 
 export type DeleteCameraResponse = DeleteCameraResponses[keyof DeleteCameraResponses];
 
+export type RenameCameraData = {
+    body: {
+        name: string;
+    };
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/cameras/{id}';
+};
+
+export type RenameCameraErrors = {
+    /**
+     * Empty or too long name (1-60 characters).
+     */
+    400: Error;
+    /**
+     * Not signed in.
+     */
+    401: Error;
+    /**
+     * payment_required: the last payment failed and the 48-hour grace is over. Body: error.code payment_required, paymentState blocked, billingUrl. Reads still work. Tell the person to update their payment method on the Billing page; do not retry.
+     */
+    402: Error;
+    /**
+     * Not your camera, or cameras are switched off.
+     */
+    404: Error;
+};
+
+export type RenameCameraError = RenameCameraErrors[keyof RenameCameraErrors];
+
+export type RenameCameraResponses = {
+    /**
+     * Renamed.
+     */
+    200: {
+        camera?: Camera;
+    };
+};
+
+export type RenameCameraResponse = RenameCameraResponses[keyof RenameCameraResponses];
+
+export type StartCameraLiveViewData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/cameras/{id}/live';
+};
+
+export type StartCameraLiveViewErrors = {
+    /**
+     * Not signed in.
+     */
+    401: Error;
+    /**
+     * payment_required: the last payment failed and the 48-hour grace is over. Body: error.code payment_required, paymentState blocked, billingUrl. Reads still work. Tell the person to update their payment method on the Billing page; do not retry.
+     */
+    402: Error;
+    /**
+     * Not your camera, a link or file camera, or cameras are switched off.
+     */
+    404: Error;
+    /**
+     * live_unavailable.
+     */
+    503: Error;
+};
+
+export type StartCameraLiveViewError = StartCameraLiveViewErrors[keyof StartCameraLiveViewErrors];
+
+export type StartCameraLiveViewResponses = {
+    /**
+     * `{whepUrl, token, expiresAt}`. The camera must be sending video for the stream to play.
+     */
+    200: {
+        expiresAt?: string;
+        token?: string;
+        whepUrl?: string;
+    };
+};
+
+export type StartCameraLiveViewResponse = StartCameraLiveViewResponses[keyof StartCameraLiveViewResponses];
+
 export type CreateCameraPairingData = {
     body?: never;
     path: {
@@ -2110,7 +2274,7 @@ export type CreateCameraPairingErrors = {
      */
     402: Error;
     /**
-     * Not your camera, or phone cameras are off.
+     * Not your camera, or cameras are switched off.
      */
     404: Error;
 };
@@ -2147,7 +2311,7 @@ export type GetCameraStatusErrors = {
      */
     401: Error;
     /**
-     * Not your camera, or phone cameras are off.
+     * Not your camera, or cameras are switched off.
      */
     404: Error;
 };
@@ -2220,7 +2384,7 @@ export type RevokeCameraTokenErrors = {
      */
     402: Error;
     /**
-     * Not your camera, or phone cameras are off.
+     * Not your camera, or cameras are switched off.
      */
     404: Error;
     /**
@@ -2257,7 +2421,7 @@ export type RotateCameraTokenErrors = {
      */
     402: Error;
     /**
-     * Not your camera, or phone cameras are off.
+     * Not your camera, or cameras are switched off.
      */
     404: Error;
     /**
@@ -2303,6 +2467,14 @@ export type GetConfigResponses = {
      */
     200: {
         /**
+         * This environment's app address, no trailing slash.
+         */
+        appUrl?: string;
+        /**
+         * Present and true only where the app keeps this browser's camera on while the person moves between pages (the camera drawer).
+         */
+        cameraDrawerEnabled?: boolean;
+        /**
          * Present and true only where video files can be uploaded as a watch source.
          */
         fileSourcesEnabled?: boolean;
@@ -2312,9 +2484,33 @@ export type GetConfigResponses = {
         integrationsEnabled?: boolean;
         mailEnabled?: boolean;
         /**
-         * False while phone cameras are switched off.
+         * False while cameras are switched off.
          */
         phoneCameraEnabled?: boolean;
+        /**
+         * The website's origins: the ones CORS, the session hint and the camera hand-off accept.
+         */
+        siteOrigins?: Array<string>;
+        /**
+         * This environment's website address, no trailing slash.
+         */
+        siteUrl?: string;
+        /**
+         * Present and true only where Talk to Percia is a conversation.
+         */
+        talkChatEnabled?: boolean;
+        /**
+         * Present and true when Talk offers hands-free conversations.
+         */
+        talkHandsFreeEnabled?: boolean;
+        /**
+         * Present and true only where Talk to Percia has voice input.
+         */
+        talkMicEnabled?: boolean;
+        /**
+         * Present and true only where Percia can speak her replies.
+         */
+        talkSpeakEnabled?: boolean;
         turnstileSiteKey?: string;
     };
 };
@@ -3895,6 +4091,14 @@ export type GetPlanResponses = {
          */
         creditMinutes?: number;
         enforced?: boolean;
+        /**
+         * When the nearest of those event minutes expire: tell the person "expires <date>".
+         */
+        eventCreditExpiresAt?: string | null;
+        /**
+         * Event (hackathon) minutes left; they are used after the free minutes and the card bonus and before other credits.
+         */
+        eventCreditMinutes?: number;
         freeMinutes?: number;
         /**
          * The monthly free minutes left (at most freeMinutes). The one-time card bonus is bonusMinutesLeft: never add them.
@@ -3925,8 +4129,20 @@ export type GetPlanResponses = {
         limitsNote?: string;
         minutesUsedThisMonth?: number;
         monthToDate?: {
+            /**
+             * This month's minutes billed to the card.
+             */
+            billableMinutes?: number;
             cameraMinutes?: number;
             cents?: number;
+            /**
+             * This month's minutes covered by credits.
+             */
+            creditMinutes?: number;
+            /**
+             * This month's minutes covered by the monthly free minutes and the card bonus.
+             */
+            freeMinutes?: number;
         };
         /**
          * What to tell the person when canStartWatches is false or minutes are gone.
@@ -4456,7 +4672,7 @@ export type PutSiteContextErrors = {
      */
     413: Error;
     /**
-     * context_limit: an array is over its limit (32 cameras, 64 zones, 64 signals, 128 facts, 16 reference_images).
+     * context_limit: an array is over its limit (32 cameras, 64 zones, 20 named_zones, 64 signals, 128 facts, 16 reference_images).
      */
     422: Error;
 };
@@ -4621,6 +4837,43 @@ export type GetSiteTimelineResponses = {
 
 export type GetSiteTimelineResponse = GetSiteTimelineResponses[keyof GetSiteTimelineResponses];
 
+export type GetSiteZonesData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/sites/{id}/zones';
+};
+
+export type GetSiteZonesErrors = {
+    /**
+     * Not signed in.
+     */
+    401: Error;
+    /**
+     * Not found, or advanced features are not available on this deployment.
+     */
+    404: Error;
+};
+
+export type GetSiteZonesError = GetSiteZonesErrors[keyof GetSiteZonesErrors];
+
+export type GetSiteZonesResponses = {
+    /**
+     * `zones[]` of the site's context (`named_zones`; PUT /sites/{id}/context to define them). Each has `id`, `name`, `aliases`, `partOf`, `adjacent`, `cameras[{cameraId, points}]` (fractions of the picture, 0 to 1, top left origin) and `observability` `{state: "unvalidated", text: "defined, not validated"}`: a defined zone is not an observable zone. `revision` is null when the site has no context yet (then `zones` is empty).
+     */
+    200: {
+        revision?: number | null;
+        siteId: string;
+        zones: Array<{
+            [key: string]: unknown;
+        }>;
+    };
+};
+
+export type GetSiteZonesResponse = GetSiteZonesResponses[keyof GetSiteZonesResponses];
+
 export type GetStatusData = {
     body?: never;
     path?: never;
@@ -4674,6 +4927,415 @@ export type ReceiveStripeWebhookError = ReceiveStripeWebhookErrors[keyof Receive
 export type ReceiveStripeWebhookResponses = {
     /**
      * Event accepted.
+     */
+    200: unknown;
+};
+
+export type SendTalkMessageData = {
+    body: {
+        /**
+         * What the page already has: the open draft, the chosen camera and the browser's time zone.
+         */
+        context?: {
+            agentId?: string;
+            /**
+             * A draft's Start watching and Run a test buttons are on screen and untapped.
+             */
+            buttonsOpen?: boolean;
+            cameraId?: string;
+            draftId?: string;
+            /**
+             * The engine a tester chose for the open draft (checked on the server).
+             */
+            engine?: string;
+            link?: string;
+            /**
+             * The video link or uploaded file chosen on screen, kept by the page until another source is chosen.
+             */
+            sourceUrl?: string;
+            /**
+             * The person's own message asked to start, and the page starts a ready watch by itself after a countdown they can cancel (B58).
+             */
+            startAsked?: boolean;
+            things?: Array<{
+                id: string;
+                ignore?: Array<string>;
+                kind: 'event' | 'state';
+                text: string;
+            }>;
+            thingsName?: string;
+            timeZone?: string;
+            /**
+             * The "Your watch" panel is beside the chat, so a draft's buttons are there.
+             */
+            wide?: boolean;
+        };
+        /**
+         * Earlier texts of this conversation, oldest first. Only the last 12 are used; nothing is stored.
+         */
+        history?: Array<{
+            role: 'user' | 'assistant';
+            text: string;
+        }>;
+        /**
+         * What the person typed or said.
+         */
+        message: string;
+    };
+    path?: never;
+    query?: never;
+    url: '/talk/chat';
+};
+
+export type SendTalkMessageErrors = {
+    /**
+     * Invalid request, or a message over 1,000 characters.
+     */
+    400: Error;
+    /**
+     * Not signed in.
+     */
+    401: Error;
+    /**
+     * payment_required: the last payment failed and the 48-hour grace is over. Body: error.code payment_required, paymentState blocked, billingUrl. Reads still work. Tell the person to update their payment method on the Billing page; do not retry.
+     */
+    402: Error;
+    /**
+     * An API key or OAuth token (session only).
+     */
+    403: Error;
+    /**
+     * The chat is off.
+     */
+    404: Error;
+    /**
+     * rate_limited: too many messages.
+     */
+    429: Error;
+};
+
+export type SendTalkMessageError = SendTalkMessageErrors[keyof SendTalkMessageErrors];
+
+export type SendTalkMessageResponses = {
+    /**
+     * text/event-stream. Each `data:` line is JSON: `{t:"text",v}`, `{t:"tool",name}`, `{t:"card",card}`, `{t:"error",code,message}` or `{t:"done",tools,usage}`. Nothing is stored.
+     */
+    200: unknown;
+};
+
+export type ConfirmTalkActionData = {
+    body: {
+        /**
+         * The sealed action from a confirm card.
+         */
+        action: string;
+        /**
+         * Connected destinations for a new watch.
+         */
+        destinations?: Array<string>;
+        /**
+         * The engine the person chose in the chat or the panel for a new watch (testers only; the server checks).
+         */
+        engine?: string;
+        /**
+         * How the person confirmed: a tap (default), or the countdown after they asked to start.
+         */
+        via?: 'tap' | 'countdown';
+    };
+    path?: never;
+    query?: never;
+    url: '/talk/chat/confirm';
+};
+
+export type ConfirmTalkActionErrors = {
+    /**
+     * Not an action of this person.
+     */
+    400: Error;
+    /**
+     * Not signed in.
+     */
+    401: Error;
+    /**
+     * payment_required: the last payment failed and the 48-hour grace is over. Body: error.code payment_required, paymentState blocked, billingUrl. Reads still work. Tell the person to update their payment method on the Billing page; do not retry.
+     */
+    402: Error;
+    /**
+     * An API key or OAuth token (session only).
+     */
+    403: Error;
+    /**
+     * The chat is off.
+     */
+    404: Error;
+    /**
+     * Already used.
+     */
+    409: Error;
+    /**
+     * Older than ten minutes.
+     */
+    410: Error;
+    /**
+     * Too many requests.
+     */
+    429: Error;
+};
+
+export type ConfirmTalkActionError = ConfirmTalkActionErrors[keyof ConfirmTalkActionErrors];
+
+export type ConfirmTalkActionResponses = {
+    /**
+     * `ok`, `message`, `cards`, and `watchId`, `cameraId` or `testId` when there is one.
+     */
+    200: unknown;
+};
+
+export type EndTalkHandsfreeData = {
+    body: {
+        /**
+         * Times the person spoke over a reply.
+         */
+        bargeIns: number;
+        mutedSeconds: number;
+        outcome: 'ended' | 'silence' | 'max_length' | 'hidden' | 'left' | 'connect_failed' | 'stream_error' | 'mic_failed';
+        /**
+         * From POST /talk/handsfree/start.
+         */
+        sessionId: string;
+        /**
+         * Things the person said that were sent to the chat.
+         */
+        turns: number;
+    };
+    path?: never;
+    query?: never;
+    url: '/talk/handsfree/end';
+};
+
+export type EndTalkHandsfreeErrors = {
+    /**
+     * Invalid request.
+     */
+    400: Error;
+    /**
+     * Not signed in.
+     */
+    401: Error;
+    /**
+     * payment_required: the last payment failed and the 48-hour grace is over. Body: error.code payment_required, paymentState blocked, billingUrl. Reads still work. Tell the person to update their payment method on the Billing page; do not retry.
+     */
+    402: Error;
+    /**
+     * An API key or OAuth token (session only).
+     */
+    403: Error;
+    /**
+     * Hands-free is off.
+     */
+    404: Error;
+};
+
+export type EndTalkHandsfreeError = EndTalkHandsfreeErrors[keyof EndTalkHandsfreeErrors];
+
+export type EndTalkHandsfreeResponses = {
+    /**
+     * Counted.
+     */
+    204: void;
+};
+
+export type EndTalkHandsfreeResponse = EndTalkHandsfreeResponses[keyof EndTalkHandsfreeResponses];
+
+export type StartTalkHandsfreeData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/talk/handsfree/start';
+};
+
+export type StartTalkHandsfreeErrors = {
+    /**
+     * Not signed in.
+     */
+    401: Error;
+    /**
+     * payment_required: the last payment failed and the 48-hour grace is over. Body: error.code payment_required, paymentState blocked, billingUrl. Reads still work. Tell the person to update their payment method on the Billing page; do not retry.
+     */
+    402: Error;
+    /**
+     * An API key or OAuth token (session only).
+     */
+    403: Error;
+    /**
+     * Hands-free is off.
+     */
+    404: Error;
+    /**
+     * rate_limited: too many starts, or a spend cap is used up.
+     */
+    429: Error;
+    /**
+     * Speech is not available.
+     */
+    503: Error;
+};
+
+export type StartTalkHandsfreeError = StartTalkHandsfreeErrors[keyof StartTalkHandsfreeErrors];
+
+export type StartTalkHandsfreeResponses = {
+    /**
+     * `sessionId`, `token`, `url`, `speechModel`, turn silence settings, `maxSeconds`, `silenceSeconds`. The browser streams audio to AssemblyAI itself.
+     */
+    200: unknown;
+};
+
+export type EndTalkMicHoldData = {
+    body: {
+        /**
+         * From POST /talk/mic/token. Absent when the hold never got a token (microphone denied or missing).
+         */
+        holdId?: string;
+        outcome: 'ok' | 'no_speech' | 'max_length' | 'cancelled' | 'connect_failed' | 'stream_error' | 'mic_denied' | 'mic_missing';
+        /**
+         * How long the mic was held.
+         */
+        seconds: number;
+    };
+    path?: never;
+    query?: never;
+    url: '/talk/mic/end';
+};
+
+export type EndTalkMicHoldErrors = {
+    /**
+     * Invalid request.
+     */
+    400: Error;
+    /**
+     * Not signed in.
+     */
+    401: Error;
+    /**
+     * payment_required: the last payment failed and the 48-hour grace is over. Body: error.code payment_required, paymentState blocked, billingUrl. Reads still work. Tell the person to update their payment method on the Billing page; do not retry.
+     */
+    402: Error;
+    /**
+     * Voice input is off.
+     */
+    404: Error;
+};
+
+export type EndTalkMicHoldError = EndTalkMicHoldErrors[keyof EndTalkMicHoldErrors];
+
+export type EndTalkMicHoldResponses = {
+    /**
+     * Counted.
+     */
+    204: void;
+};
+
+export type EndTalkMicHoldResponse = EndTalkMicHoldResponses[keyof EndTalkMicHoldResponses];
+
+export type CreateTalkMicTokenData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/talk/mic/token';
+};
+
+export type CreateTalkMicTokenErrors = {
+    /**
+     * Not signed in.
+     */
+    401: Error;
+    /**
+     * payment_required: the last payment failed and the 48-hour grace is over. Body: error.code payment_required, paymentState blocked, billingUrl. Reads still work. Tell the person to update their payment method on the Billing page; do not retry.
+     */
+    402: Error;
+    /**
+     * An API key or OAuth token (session only).
+     */
+    403: Error;
+    /**
+     * Voice input is off.
+     */
+    404: Error;
+    /**
+     * rate_limited, or voice_limit: today's voice time is used up.
+     */
+    429: Error;
+    /**
+     * voice_unavailable.
+     */
+    503: Error;
+};
+
+export type CreateTalkMicTokenError = CreateTalkMicTokenErrors[keyof CreateTalkMicTokenErrors];
+
+export type CreateTalkMicTokenResponses = {
+    /**
+     * Open `url` with `token` and `speech_model` within 30 seconds; record at most `maxSeconds`. The browser sends the audio to AssemblyAI itself.
+     */
+    200: {
+        holdId?: string;
+        maxSeconds?: number;
+        speechModel?: string;
+        token?: string;
+        url?: string;
+    };
+};
+
+export type CreateTalkMicTokenResponse = CreateTalkMicTokenResponses[keyof CreateTalkMicTokenResponses];
+
+export type SpeakTalkReplyData = {
+    body: {
+        /**
+         * A sentence or two of a reply.
+         */
+        text: string;
+    };
+    path?: never;
+    query?: never;
+    url: '/talk/speak';
+};
+
+export type SpeakTalkReplyErrors = {
+    /**
+     * Over 600 characters.
+     */
+    400: Error;
+    /**
+     * Not signed in.
+     */
+    401: Error;
+    /**
+     * payment_required: the last payment failed and the 48-hour grace is over. Body: error.code payment_required, paymentState blocked, billingUrl. Reads still work. Tell the person to update their payment method on the Billing page; do not retry.
+     */
+    402: Error;
+    /**
+     * An API key or OAuth token (session only).
+     */
+    403: Error;
+    /**
+     * Spoken replies are off.
+     */
+    404: Error;
+    /**
+     * Today's spoken characters or the spend cap are used up.
+     */
+    429: Error;
+    /**
+     * Speech is not available.
+     */
+    503: Error;
+};
+
+export type SpeakTalkReplyError = SpeakTalkReplyErrors[keyof SpeakTalkReplyErrors];
+
+export type SpeakTalkReplyResponses = {
+    /**
+     * `audio/mpeg`.
      */
     200: unknown;
 };
@@ -5566,6 +6228,7 @@ export type CreateWatchData = {
         };
         agentId?: string;
         agentVersion?: number;
+        cameraOpensNext?: boolean;
         destinations?: Array<string>;
         draftId?: string;
         goal?: string;
@@ -5600,7 +6263,7 @@ export type CreateWatchErrors = {
      */
     402: Error;
     /**
-     * unsupported_not_acknowledged (Percia): part of the goal cannot be watched; the body has `draftId` and `unsupported`. Also draft_closed, draft_not_ready.
+     * unsupported_not_acknowledged (Percia): part of the goal cannot be watched; the body has `draftId` and `unsupported`. Also draft_closed, draft_not_ready. Web app sessions only: camera_offline (a create without startPaused on your phone, tablet or computer camera that is offline or never connected; API keys, MCP and OAuth apps are not refused).
      */
     409: Error;
     /**
@@ -5665,7 +6328,7 @@ export type CreateWatchResponses = {
             version?: number | null;
         } | null;
         /**
-         * Only on phone-camera watches.
+         * Only on watches of a Percia camera.
          */
         camera?: {
             id?: string;
@@ -5708,9 +6371,23 @@ export type CreateWatchResponses = {
         goal?: string;
         id?: string;
         /**
-         * Whether the pool is judging this watch (read-only, additive). `state`: judging (a judge call in the last 10 minutes), waiting_for_change (video arrives and the picture is still, so nothing is judged; a state goal is still looked at about every 5 minutes), no_video, paused (see `reason`), over_budget (the hourly judge limit skipped calls), judge_unavailable, starting (also: no frames yet, for up to 4 minutes after the pool started the watch; noVideoSince reads null then), not_running (no container reports) or unknown (core runtime). A confirmed no-alert is `judging` or `waiting_for_change` with a recent lastFrameAt: silence with state not_running or no_video means nothing was watched. `stalled` is true when video flows and a scheduled judge call is 15+ minutes overdue.
+         * Whether the pool is judging this watch (read-only, additive). `state`: judging (a judge call in the last 10 minutes), waiting_for_change (video arrives and the picture is still, so nothing is judged; a state goal is still looked at about every 5 minutes), no_video, paused (see `reason`), over_budget (the hourly judge limit skipped calls), judge_unavailable, starting (also: no frames yet, for up to 4 minutes after the pool started the watch; noVideoSince reads null then), not_running (no container reports), waiting_for_camera (the camera stopped, so the watch holds no engine; it restarts by itself), restarting (the camera is back, the engine is starting) or unknown (core runtime). A confirmed no-alert is `judging` or `waiting_for_change` with a recent lastFrameAt: silence with state not_running or no_video means nothing was watched. `stalled` is true when video flows and a scheduled judge call is 15+ minutes overdue.
          */
         judging?: {
+            /**
+             * Parts of the goal Percia could not check at the last report: one row per condition (or the whole watch), only while video flows and only once a gap has lasted 30 seconds or more. It clears at the next report after the gap ends. An empty list is NOT a promise that everything was checked (an older container does not say, and a short gap is not listed); a row is NOT an event and nothing here is sent as a webhook.
+             */
+            couldNotCheck?: Array<{
+                /**
+                 * The condition; null = the whole watch.
+                 */
+                conditionId?: string | null;
+                reason?: 'not_observable' | 'resolution_insufficient' | 'occluded' | 'low_light' | 'no_capability' | 'needs_audio' | 'needs_multi_camera' | 'budget_insufficient' | 'ambiguous_condition' | 'policy_refused' | 'degraded' | 'signal_stale' | 'not_supported_yet' | 'too_many_subjects' | 'other';
+                /**
+                 * When the gap began (the report time minus its age).
+                 */
+                since?: string;
+            }>;
             /**
              * Frames the current container has received.
              */
@@ -5736,7 +6413,7 @@ export type CreateWatchResponses = {
              */
             reportedAt?: string | null;
             stalled?: boolean;
-            state?: 'judging' | 'waiting_for_change' | 'no_video' | 'paused' | 'over_budget' | 'judge_unavailable' | 'starting' | 'not_running' | 'unknown';
+            state?: 'judging' | 'waiting_for_change' | 'no_video' | 'paused' | 'over_budget' | 'judge_unavailable' | 'starting' | 'not_running' | 'waiting_for_camera' | 'restarting' | 'unknown';
         };
         /**
          * Status of the newest event that is not pending. displayStatus comes from this, so a pending event does not hide a failed one.
@@ -5802,6 +6479,9 @@ export type CreateWatchResponses = {
         sourceUrl?: string;
         status?: 'active' | 'paused';
         syncError?: string | null;
+        /**
+         * When the watch's job was last written because the watch itself changed (the first write, an edit, a resume). The pool's 15-minute re-check does not move it. It is not a start time: use createdAt for that.
+         */
         syncedAt?: string | null;
         /**
          * Set while the watch is in a live test run: when it ends (30 minutes after PATCH {status: "active", testRun: true}). Its events are marked `test: true`, its webhooks carry `test: true`, and the watch is paused by itself at this time (pausedReason test_ended). PATCH {status: "active"} goes live with no restart; null otherwise.
@@ -5899,7 +6579,7 @@ export type GetWatchResponses = {
             version?: number | null;
         } | null;
         /**
-         * Only on phone-camera watches.
+         * Only on watches of a Percia camera.
          */
         camera?: {
             id?: string;
@@ -5934,9 +6614,23 @@ export type GetWatchResponses = {
         goal?: string;
         id?: string;
         /**
-         * Whether the pool is judging this watch (read-only, additive). `state`: judging (a judge call in the last 10 minutes), waiting_for_change (video arrives and the picture is still, so nothing is judged; a state goal is still looked at about every 5 minutes), no_video, paused (see `reason`), over_budget (the hourly judge limit skipped calls), judge_unavailable, starting (also: no frames yet, for up to 4 minutes after the pool started the watch; noVideoSince reads null then), not_running (no container reports) or unknown (core runtime). A confirmed no-alert is `judging` or `waiting_for_change` with a recent lastFrameAt: silence with state not_running or no_video means nothing was watched. `stalled` is true when video flows and a scheduled judge call is 15+ minutes overdue.
+         * Whether the pool is judging this watch (read-only, additive). `state`: judging (a judge call in the last 10 minutes), waiting_for_change (video arrives and the picture is still, so nothing is judged; a state goal is still looked at about every 5 minutes), no_video, paused (see `reason`), over_budget (the hourly judge limit skipped calls), judge_unavailable, starting (also: no frames yet, for up to 4 minutes after the pool started the watch; noVideoSince reads null then), not_running (no container reports), waiting_for_camera (the camera stopped, so the watch holds no engine; it restarts by itself), restarting (the camera is back, the engine is starting) or unknown (core runtime). A confirmed no-alert is `judging` or `waiting_for_change` with a recent lastFrameAt: silence with state not_running or no_video means nothing was watched. `stalled` is true when video flows and a scheduled judge call is 15+ minutes overdue.
          */
         judging?: {
+            /**
+             * Parts of the goal Percia could not check at the last report: one row per condition (or the whole watch), only while video flows and only once a gap has lasted 30 seconds or more. It clears at the next report after the gap ends. An empty list is NOT a promise that everything was checked (an older container does not say, and a short gap is not listed); a row is NOT an event and nothing here is sent as a webhook.
+             */
+            couldNotCheck?: Array<{
+                /**
+                 * The condition; null = the whole watch.
+                 */
+                conditionId?: string | null;
+                reason?: 'not_observable' | 'resolution_insufficient' | 'occluded' | 'low_light' | 'no_capability' | 'needs_audio' | 'needs_multi_camera' | 'budget_insufficient' | 'ambiguous_condition' | 'policy_refused' | 'degraded' | 'signal_stale' | 'not_supported_yet' | 'too_many_subjects' | 'other';
+                /**
+                 * When the gap began (the report time minus its age).
+                 */
+                since?: string;
+            }>;
             /**
              * Frames the current container has received.
              */
@@ -5962,7 +6656,7 @@ export type GetWatchResponses = {
              */
             reportedAt?: string | null;
             stalled?: boolean;
-            state?: 'judging' | 'waiting_for_change' | 'no_video' | 'paused' | 'over_budget' | 'judge_unavailable' | 'starting' | 'not_running' | 'unknown';
+            state?: 'judging' | 'waiting_for_change' | 'no_video' | 'paused' | 'over_budget' | 'judge_unavailable' | 'starting' | 'not_running' | 'waiting_for_camera' | 'restarting' | 'unknown';
         };
         /**
          * Status of the newest event that is not pending. displayStatus comes from this, so a pending event does not hide a failed one.
@@ -6028,6 +6722,9 @@ export type GetWatchResponses = {
         sourceUrl?: string;
         status?: 'active' | 'paused';
         syncError?: string | null;
+        /**
+         * When the watch's job was last written because the watch itself changed (the first write, an edit, a resume). The pool's 15-minute re-check does not move it. It is not a start time: use createdAt for that.
+         */
         syncedAt?: string | null;
         /**
          * Set while the watch is in a live test run: when it ends (30 minutes after PATCH {status: "active", testRun: true}). Its events are marked `test: true`, its webhooks carry `test: true`, and the watch is paused by itself at this time (pausedReason test_ended). PATCH {status: "active"} goes live with no restart; null otherwise.
@@ -6056,6 +6753,7 @@ export type UpdateWatchData = {
         };
         agentId?: string;
         agentVersion?: number | null;
+        cameraOpensNext?: boolean;
         goal?: string;
         media?: 'off' | 'keyframes';
         notify?: {
@@ -6095,7 +6793,7 @@ export type UpdateWatchErrors = {
      */
     404: Error;
     /**
-     * unsupported_not_acknowledged (part of a new goal cannot be watched), or draft_not_ready (a resume while Percia still has a question about the watch).
+     * unsupported_not_acknowledged (part of a new goal cannot be watched), or draft_not_ready (a resume while Percia still has a question about the watch). Web app sessions only: camera_offline (a resume on your phone, tablet or computer camera that is offline or never connected).
      */
     409: Error;
     /**
@@ -6170,6 +6868,10 @@ export type ListWatchActionsResponses = {
             createdAt?: string;
             id?: string;
             kind?: string;
+            /**
+             * One readable line (a count alert: the engine's own text).
+             */
+            line?: string;
             t?: number;
         }>;
         nextCursor?: string | null;
@@ -7031,7 +7733,7 @@ export type StartLiveViewError = StartLiveViewErrors[keyof StartLiveViewErrors];
 
 export type StartLiveViewResponses = {
     /**
-     * Phone camera: `{whepUrl, token, expiresAt}`. Other sources: `{latestKeyframe: eventId | null, latestKeyframeAt}`.
+     * Paired or push camera: `{whepUrl, token, expiresAt}`. Other sources: `{latestKeyframe: eventId | null, latestKeyframeAt}`.
      */
     200: {
         expiresAt?: string;

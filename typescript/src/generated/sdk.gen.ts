@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { AddDatasetClipFromEventData, AddDatasetClipFromEventErrors, AddDatasetClipFromEventResponses, AddDatasetClipFromLinkData, AddDatasetClipFromLinkErrors, AddDatasetClipFromLinkResponses, AddDatasetClipFromMissData, AddDatasetClipFromMissErrors, AddDatasetClipFromMissResponses, AnswerWatchDraftData, AnswerWatchDraftErrors, AnswerWatchDraftResponses, AskSiteData, AskSiteErrors, AskSiteResponses, BuildAgentData, BuildAgentErrors, BuildAgentResponses, ChatWithAgentData, ChatWithAgentErrors, ChatWithAgentResponses, CheckCameraPairingData, CheckCameraPairingErrors, CheckCameraPairingResponses, ClaimCameraDeviceData, ClaimCameraDeviceErrors, ClaimCameraDeviceResponses, ClearSiteMemoryData, ClearSiteMemoryErrors, ClearSiteMemoryResponses, CompleteUploadData, CompleteUploadErrors, CompleteUploadResponses, ConnectWithKeyData, ConnectWithKeyErrors, ConnectWithKeyResponses, ConnectWithTwilioData, ConnectWithTwilioErrors, ConnectWithTwilioResponses, ConnectWithUrlData, ConnectWithUrlErrors, ConnectWithUrlResponses, CreateAgentData, CreateAgentErrors, CreateAgentResponses, CreateApiKeyData, CreateApiKeyErrors, CreateApiKeyResponses, CreateCameraData, CreateCameraErrors, CreateCameraPairingData, CreateCameraPairingErrors, CreateCameraPairingResponses, CreateCameraResponses, CreateCamerasData, CreateCamerasErrors, CreateCamerasResponses, CreateCheckoutSessionData, CreateCheckoutSessionErrors, CreateCheckoutSessionResponses, CreateConnectLinkData, CreateConnectLinkErrors, CreateConnectLinkResponses, CreateHookData, CreateHookErrors, CreateHookResponses, CreateLinkCameraData, CreateLinkCameraErrors, CreateLinkCameraResponses, CreatePortalSessionData, CreatePortalSessionErrors, CreatePortalSessionResponses, CreateSiteData, CreateSiteErrors, CreateSiteResponses, CreateUploadLinkData, CreateUploadLinkErrors, CreateUploadLinkResponses, CreateWatchData, CreateWatchDraftData, CreateWatchDraftErrors, CreateWatchDraftResponses, CreateWatchErrors, CreateWatchResponses, DeleteAccountData, DeleteAccountErrors, DeleteAccountResponses, DeleteAgentData, DeleteAgentErrors, DeleteAgentResponses, DeleteApiKeyData, DeleteApiKeyErrors, DeleteApiKeyResponses, DeleteCameraData, DeleteCameraErrors, DeleteCameraResponses, DeleteDatasetClipData, DeleteDatasetClipErrors, DeleteDatasetClipResponses, DeleteDeviceData, DeleteDeviceErrors, DeleteDeviceResponses, DeleteHookData, DeleteHookErrors, DeleteHookResponses, DeleteIntegrationData, DeleteIntegrationErrors, DeleteIntegrationResponses, DeleteSiteData, DeleteSiteErrors, DeleteSiteResponses, DeleteTestCaseData, DeleteTestCaseErrors, DeleteTestCaseResponses, DeleteUploadData, DeleteUploadErrors, DeleteUploadResponses, DeleteWatchData, DeleteWatchErrors, DeleteWatchResponses, FinishCardReplaceData, FinishCardReplaceErrors, FinishCardReplaceResponses, FinishOAuthConnectData, FinishOAuthConnectErrors, GetAccountData, GetAccountErrors, GetAccountResponses, GetAgentData, GetAgentErrors, GetAgentResponses, GetAgentVersionData, GetAgentVersionErrors, GetAgentVersionResponses, GetAuthResourceData, GetAuthResourceErrors, GetAuthResourceResponses, GetCameraStatusData, GetCameraStatusErrors, GetCameraStatusResponses, GetCameraThumbnailData, GetCameraThumbnailErrors, GetCameraThumbnailResponses, GetCameraUsageData, GetCameraUsageErrors, GetCameraUsageResponses, GetCameraWhipUrlData, GetCameraWhipUrlErrors, GetCameraWhipUrlResponses, GetConfigData, GetConfigErrors, GetConfigResponses, GetConnectLinkData, GetConnectLinkErrors, GetConnectLinkResponses, GetCreditsData, GetCreditsErrors, GetCreditsResponses, GetDatasetClipThumbData, GetDatasetClipThumbErrors, GetDatasetClipThumbResponses, GetEventClipData, GetEventClipErrors, GetEventClipLinkData, GetEventClipLinkErrors, GetEventClipLinkResponses, GetEventClipResponses, GetEventKeyframeData, GetEventKeyframeErrors, GetEventKeyframeLinkData, GetEventKeyframeLinkErrors, GetEventKeyframeLinkResponses, GetEventKeyframeResponses, GetFileData, GetFileErrors, GetFileResponses, GetHealthData, GetHealthErrors, GetHealthResponses, GetMetricsData, GetMetricsErrors, GetMetricsResponses, GetOpenApiDocumentData, GetOpenApiDocumentErrors, GetOpenApiDocumentResponses, GetPlanData, GetPlanErrors, GetPlanResponses, GetQualityData, GetQualityErrors, GetQualityResponses, GetQualityTestsData, GetQualityTestsErrors, GetQualityTestsResponses, GetSampleEventData, GetSampleEventErrors, GetSampleEventResponses, GetSessionHintData, GetSessionHintErrors, GetSessionHintResponses, GetSignedEvidenceData, GetSignedEvidenceErrors, GetSignedEvidenceResponses, GetSignedImageData, GetSignedImageErrors, GetSignedImageResponses, GetSignInMethodsData, GetSignInMethodsErrors, GetSignInMethodsResponses, GetSiteContextData, GetSiteContextErrors, GetSiteContextResponses, GetSiteData, GetSiteErrors, GetSiteResponses, GetSiteTimelineData, GetSiteTimelineErrors, GetSiteTimelineResponses, GetStatusData, GetStatusErrors, GetStatusResponses, GetTestCaseImageData, GetTestCaseImageErrors, GetTestCaseImageLinkData, GetTestCaseImageLinkErrors, GetTestCaseImageLinkResponses, GetTestCaseImageResponses, GetTestClipData, GetTestClipErrors, GetTestClipResponses, GetTestRunData, GetTestRunErrors, GetTestRunResponses, GetUploadData, GetUploadErrors, GetUploadPlayUrlData, GetUploadPlayUrlErrors, GetUploadPlayUrlResponses, GetUploadResponses, GetUsageData, GetUsageErrors, GetUsageResponses, GetWatchData, GetWatchDraftData, GetWatchDraftErrors, GetWatchDraftResponses, GetWatchErrors, GetWatchQualityData, GetWatchQualityErrors, GetWatchQualityResponses, GetWatchResponses, GetWhoamiData, GetWhoamiErrors, GetWhoamiResponses, ListAccountEventsData, ListAccountEventsErrors, ListAccountEventsResponses, ListAgentMessagesData, ListAgentMessagesErrors, ListAgentMessagesResponses, ListAgentsData, ListAgentsErrors, ListAgentsResponses, ListAgentTestRunsData, ListAgentTestRunsErrors, ListAgentTestRunsResponses, ListAgentTestsData, ListAgentTestsErrors, ListAgentTestsResponses, ListApiKeysData, ListApiKeysErrors, ListApiKeysResponses, ListCamerasData, ListCamerasErrors, ListCamerasResponses, ListConnectedAppsData, ListConnectedAppsErrors, ListConnectedAppsResponses, ListDatasetClipsData, ListDatasetClipsErrors, ListDatasetClipsResponses, ListDeploymentsData, ListDeploymentsErrors, ListDeploymentsResponses, ListDevicesData, ListDevicesErrors, ListDevicesResponses, ListHooksData, ListHooksErrors, ListHooksResponses, ListIntegrationsData, ListIntegrationsErrors, ListIntegrationServicesData, ListIntegrationServicesErrors, ListIntegrationServicesResponses, ListIntegrationsResponses, ListNearMissesData, ListNearMissesErrors, ListNearMissesResponses, ListSitesData, ListSitesErrors, ListSitesResponses, ListTestRunsData, ListTestRunsErrors, ListTestRunsResponses, ListUploadsData, ListUploadsErrors, ListUploadsResponses, ListWatchActionsData, ListWatchActionsErrors, ListWatchActionsResponses, ListWatchesData, ListWatchesErrors, ListWatchesResponses, ListWatchEventsData, ListWatchEventsErrors, ListWatchEventsResponses, ListWatchIntegrationsData, ListWatchIntegrationsErrors, ListWatchIntegrationsResponses, ListWatchMissesData, ListWatchMissesErrors, ListWatchMissesResponses, PayInvoiceData, PayInvoiceErrors, PayInvoiceResponses, PostSignalsData, PostSignalsErrors, PostSignalsResponses, PublishAgentData, PublishAgentErrors, PublishAgentResponses, PutSiteContextData, PutSiteContextErrors, PutSiteContextResponses, ReceiveStripeWebhookData, ReceiveStripeWebhookErrors, ReceiveStripeWebhookResponses, ReceiveTelegramUpdateData, ReceiveTelegramUpdateErrors, ReceiveTelegramUpdateResponses, RedeemCreditCodeData, RedeemCreditCodeErrors, RedeemCreditCodeResponses, RegisterDeviceData, RegisterDeviceErrors, RegisterDeviceResponses, ReplaceCardData, ReplaceCardErrors, ReplaceCardResponses, ReportMissData, ReportMissErrors, ReportMissResponses, RevokeCameraTokenData, RevokeCameraTokenErrors, RevokeCameraTokenResponses, RevokeConnectedAppData, RevokeConnectedAppErrors, RevokeConnectedAppResponses, RotateCameraTokenData, RotateCameraTokenErrors, RotateCameraTokenResponses, RotateWatchSecretData, RotateWatchSecretErrors, RotateWatchSecretResponses, RunAgentTestsData, RunAgentTestsErrors, RunAgentTestsResponses, SendCameraHeartbeatData, SendCameraHeartbeatErrors, SendCameraHeartbeatResponses, SendEventFeedbackData, SendEventFeedbackErrors, SendEventFeedbackResponses, SetBillingCapData, SetBillingCapErrors, SetBillingCapResponses, SetWatchIntegrationsData, SetWatchIntegrationsErrors, SetWatchIntegrationsResponses, StartConnectData, StartConnectErrors, StartConnectResponses, StartLiveViewData, StartLiveViewErrors, StartLiveViewResponses, StartTestRunData, StartTestRunErrors, StartTestRunResponses, StartUploadData, StartUploadErrors, StartUploadResponses, StreamEventsData, StreamEventsErrors, StreamEventsResponses, SubmitAuthActionData, SubmitAuthActionErrors, SubmitAuthActionResponses, TestAgentActionData, TestAgentActionErrors, TestAgentActionResponses, TestHookData, TestHookErrors, TestHookResponses, TestIntegrationData, TestIntegrationErrors, TestIntegrationResponses, TestWatchDeliveryData, TestWatchDeliveryErrors, TestWatchDeliveryResponses, UpdateAgentData, UpdateAgentErrors, UpdateAgentResponses, UpdateDatasetClipData, UpdateDatasetClipErrors, UpdateDatasetClipResponses, UpdateIntegrationData, UpdateIntegrationErrors, UpdateIntegrationResponses, UpdateSiteData, UpdateSiteErrors, UpdateSiteMemoryData, UpdateSiteMemoryErrors, UpdateSiteMemoryResponses, UpdateSiteResponses, UpdateWatchData, UpdateWatchErrors, UpdateWatchResponses, UploadDatasetClipData, UploadDatasetClipErrors, UploadDatasetClipResponses, UploadFromUrlData, UploadFromUrlErrors, UploadFromUrlResponses, UploadPartData, UploadPartErrors, UploadPartResponses } from './types.gen';
+import type { AddDatasetClipFromEventData, AddDatasetClipFromEventErrors, AddDatasetClipFromEventResponses, AddDatasetClipFromLinkData, AddDatasetClipFromLinkErrors, AddDatasetClipFromLinkResponses, AddDatasetClipFromMissData, AddDatasetClipFromMissErrors, AddDatasetClipFromMissResponses, AnswerWatchDraftData, AnswerWatchDraftErrors, AnswerWatchDraftResponses, AskSiteData, AskSiteErrors, AskSiteResponses, BuildAgentData, BuildAgentErrors, BuildAgentResponses, ChatWithAgentData, ChatWithAgentErrors, ChatWithAgentResponses, CheckCameraPairingData, CheckCameraPairingErrors, CheckCameraPairingResponses, ClaimCameraDeviceData, ClaimCameraDeviceErrors, ClaimCameraDeviceResponses, ClearSiteMemoryData, ClearSiteMemoryErrors, ClearSiteMemoryResponses, CompleteUploadData, CompleteUploadErrors, CompleteUploadResponses, ConfirmTalkActionData, ConfirmTalkActionErrors, ConfirmTalkActionResponses, ConnectWithKeyData, ConnectWithKeyErrors, ConnectWithKeyResponses, ConnectWithTwilioData, ConnectWithTwilioErrors, ConnectWithTwilioResponses, ConnectWithUrlData, ConnectWithUrlErrors, ConnectWithUrlResponses, CreateAgentData, CreateAgentErrors, CreateAgentResponses, CreateApiKeyData, CreateApiKeyErrors, CreateApiKeyResponses, CreateCameraData, CreateCameraErrors, CreateCameraPairingData, CreateCameraPairingErrors, CreateCameraPairingResponses, CreateCameraResponses, CreateCamerasData, CreateCamerasErrors, CreateCamerasResponses, CreateCheckoutSessionData, CreateCheckoutSessionErrors, CreateCheckoutSessionResponses, CreateConnectLinkData, CreateConnectLinkErrors, CreateConnectLinkResponses, CreateHookData, CreateHookErrors, CreateHookResponses, CreateLinkCameraData, CreateLinkCameraErrors, CreateLinkCameraResponses, CreatePortalSessionData, CreatePortalSessionErrors, CreatePortalSessionResponses, CreateSiteData, CreateSiteErrors, CreateSiteResponses, CreateTalkMicTokenData, CreateTalkMicTokenErrors, CreateTalkMicTokenResponses, CreateUploadLinkData, CreateUploadLinkErrors, CreateUploadLinkResponses, CreateWatchData, CreateWatchDraftData, CreateWatchDraftErrors, CreateWatchDraftResponses, CreateWatchErrors, CreateWatchResponses, DeleteAccountData, DeleteAccountErrors, DeleteAccountResponses, DeleteAgentData, DeleteAgentErrors, DeleteAgentResponses, DeleteApiKeyData, DeleteApiKeyErrors, DeleteApiKeyResponses, DeleteCameraData, DeleteCameraErrors, DeleteCameraResponses, DeleteDatasetClipData, DeleteDatasetClipErrors, DeleteDatasetClipResponses, DeleteDeviceData, DeleteDeviceErrors, DeleteDeviceResponses, DeleteHookData, DeleteHookErrors, DeleteHookResponses, DeleteIntegrationData, DeleteIntegrationErrors, DeleteIntegrationResponses, DeleteSiteData, DeleteSiteErrors, DeleteSiteResponses, DeleteTestCaseData, DeleteTestCaseErrors, DeleteTestCaseResponses, DeleteUploadData, DeleteUploadErrors, DeleteUploadResponses, DeleteWatchData, DeleteWatchErrors, DeleteWatchResponses, EndTalkHandsfreeData, EndTalkHandsfreeErrors, EndTalkHandsfreeResponses, EndTalkMicHoldData, EndTalkMicHoldErrors, EndTalkMicHoldResponses, FinishCardReplaceData, FinishCardReplaceErrors, FinishCardReplaceResponses, FinishOAuthConnectData, FinishOAuthConnectErrors, GetAccountData, GetAccountErrors, GetAccountResponses, GetAgentData, GetAgentErrors, GetAgentResponses, GetAgentVersionData, GetAgentVersionErrors, GetAgentVersionResponses, GetAuthResourceData, GetAuthResourceErrors, GetAuthResourceResponses, GetCameraStatusData, GetCameraStatusErrors, GetCameraStatusResponses, GetCameraThumbnailData, GetCameraThumbnailErrors, GetCameraThumbnailResponses, GetCameraUsageData, GetCameraUsageErrors, GetCameraUsageResponses, GetCameraWhipUrlData, GetCameraWhipUrlErrors, GetCameraWhipUrlResponses, GetConfigData, GetConfigErrors, GetConfigResponses, GetConnectLinkData, GetConnectLinkErrors, GetConnectLinkResponses, GetCreditsData, GetCreditsErrors, GetCreditsResponses, GetDatasetClipThumbData, GetDatasetClipThumbErrors, GetDatasetClipThumbResponses, GetEventClipData, GetEventClipErrors, GetEventClipLinkData, GetEventClipLinkErrors, GetEventClipLinkResponses, GetEventClipResponses, GetEventKeyframeData, GetEventKeyframeErrors, GetEventKeyframeLinkData, GetEventKeyframeLinkErrors, GetEventKeyframeLinkResponses, GetEventKeyframeResponses, GetFileData, GetFileErrors, GetFileResponses, GetHealthData, GetHealthErrors, GetHealthResponses, GetMetricsData, GetMetricsErrors, GetMetricsResponses, GetOpenApiDocumentData, GetOpenApiDocumentErrors, GetOpenApiDocumentResponses, GetPlanData, GetPlanErrors, GetPlanResponses, GetQualityData, GetQualityErrors, GetQualityResponses, GetQualityTestsData, GetQualityTestsErrors, GetQualityTestsResponses, GetSampleEventData, GetSampleEventErrors, GetSampleEventResponses, GetSessionHintData, GetSessionHintErrors, GetSessionHintResponses, GetSignedEvidenceData, GetSignedEvidenceErrors, GetSignedEvidenceResponses, GetSignedImageData, GetSignedImageErrors, GetSignedImageResponses, GetSignInMethodsData, GetSignInMethodsErrors, GetSignInMethodsResponses, GetSiteContextData, GetSiteContextErrors, GetSiteContextResponses, GetSiteData, GetSiteErrors, GetSiteResponses, GetSiteTimelineData, GetSiteTimelineErrors, GetSiteTimelineResponses, GetSiteZonesData, GetSiteZonesErrors, GetSiteZonesResponses, GetStatusData, GetStatusErrors, GetStatusResponses, GetTestCaseImageData, GetTestCaseImageErrors, GetTestCaseImageLinkData, GetTestCaseImageLinkErrors, GetTestCaseImageLinkResponses, GetTestCaseImageResponses, GetTestClipData, GetTestClipErrors, GetTestClipResponses, GetTestRunData, GetTestRunErrors, GetTestRunResponses, GetUploadData, GetUploadErrors, GetUploadPlayUrlData, GetUploadPlayUrlErrors, GetUploadPlayUrlResponses, GetUploadResponses, GetUsageData, GetUsageErrors, GetUsageResponses, GetWatchData, GetWatchDraftData, GetWatchDraftErrors, GetWatchDraftResponses, GetWatchErrors, GetWatchQualityData, GetWatchQualityErrors, GetWatchQualityResponses, GetWatchResponses, GetWhoamiData, GetWhoamiErrors, GetWhoamiResponses, ListAccountEventsData, ListAccountEventsErrors, ListAccountEventsResponses, ListAgentMessagesData, ListAgentMessagesErrors, ListAgentMessagesResponses, ListAgentsData, ListAgentsErrors, ListAgentsResponses, ListAgentTestRunsData, ListAgentTestRunsErrors, ListAgentTestRunsResponses, ListAgentTestsData, ListAgentTestsErrors, ListAgentTestsResponses, ListApiKeysData, ListApiKeysErrors, ListApiKeysResponses, ListCamerasData, ListCamerasErrors, ListCamerasResponses, ListConnectedAppsData, ListConnectedAppsErrors, ListConnectedAppsResponses, ListDatasetClipsData, ListDatasetClipsErrors, ListDatasetClipsResponses, ListDeploymentsData, ListDeploymentsErrors, ListDeploymentsResponses, ListDevicesData, ListDevicesErrors, ListDevicesResponses, ListHooksData, ListHooksErrors, ListHooksResponses, ListIntegrationsData, ListIntegrationsErrors, ListIntegrationServicesData, ListIntegrationServicesErrors, ListIntegrationServicesResponses, ListIntegrationsResponses, ListNearMissesData, ListNearMissesErrors, ListNearMissesResponses, ListSitesData, ListSitesErrors, ListSitesResponses, ListTestRunsData, ListTestRunsErrors, ListTestRunsResponses, ListUploadsData, ListUploadsErrors, ListUploadsResponses, ListWatchActionsData, ListWatchActionsErrors, ListWatchActionsResponses, ListWatchesData, ListWatchesErrors, ListWatchesResponses, ListWatchEventsData, ListWatchEventsErrors, ListWatchEventsResponses, ListWatchIntegrationsData, ListWatchIntegrationsErrors, ListWatchIntegrationsResponses, ListWatchMissesData, ListWatchMissesErrors, ListWatchMissesResponses, PayInvoiceData, PayInvoiceErrors, PayInvoiceResponses, PostSignalsData, PostSignalsErrors, PostSignalsResponses, PublishAgentData, PublishAgentErrors, PublishAgentResponses, PutSiteContextData, PutSiteContextErrors, PutSiteContextResponses, ReceiveStripeWebhookData, ReceiveStripeWebhookErrors, ReceiveStripeWebhookResponses, ReceiveTelegramUpdateData, ReceiveTelegramUpdateErrors, ReceiveTelegramUpdateResponses, RedeemCreditCodeData, RedeemCreditCodeErrors, RedeemCreditCodeResponses, RegisterDeviceData, RegisterDeviceErrors, RegisterDeviceResponses, RenameCameraData, RenameCameraErrors, RenameCameraResponses, ReplaceCardData, ReplaceCardErrors, ReplaceCardResponses, ReportCameraStoppedData, ReportCameraStoppedErrors, ReportCameraStoppedResponses, ReportMissData, ReportMissErrors, ReportMissResponses, RevokeCameraSiteSessionData, RevokeCameraSiteSessionErrors, RevokeCameraSiteSessionResponses, RevokeCameraTokenData, RevokeCameraTokenErrors, RevokeCameraTokenResponses, RevokeConnectedAppData, RevokeConnectedAppErrors, RevokeConnectedAppResponses, RotateCameraTokenData, RotateCameraTokenErrors, RotateCameraTokenResponses, RotateWatchSecretData, RotateWatchSecretErrors, RotateWatchSecretResponses, RunAgentTestsData, RunAgentTestsErrors, RunAgentTestsResponses, SendCameraHeartbeatData, SendCameraHeartbeatErrors, SendCameraHeartbeatResponses, SendEventFeedbackData, SendEventFeedbackErrors, SendEventFeedbackResponses, SendTalkMessageData, SendTalkMessageErrors, SendTalkMessageResponses, SetBillingCapData, SetBillingCapErrors, SetBillingCapResponses, SetWatchIntegrationsData, SetWatchIntegrationsErrors, SetWatchIntegrationsResponses, SpeakTalkReplyData, SpeakTalkReplyErrors, SpeakTalkReplyResponses, StartCameraLiveViewData, StartCameraLiveViewErrors, StartCameraLiveViewResponses, StartConnectData, StartConnectErrors, StartConnectResponses, StartLiveViewData, StartLiveViewErrors, StartLiveViewResponses, StartTalkHandsfreeData, StartTalkHandsfreeErrors, StartTalkHandsfreeResponses, StartTestRunData, StartTestRunErrors, StartTestRunResponses, StartUploadData, StartUploadErrors, StartUploadResponses, StreamEventsData, StreamEventsErrors, StreamEventsResponses, SubmitAuthActionData, SubmitAuthActionErrors, SubmitAuthActionResponses, TestAgentActionData, TestAgentActionErrors, TestAgentActionResponses, TestHookData, TestHookErrors, TestHookResponses, TestIntegrationData, TestIntegrationErrors, TestIntegrationResponses, TestWatchDeliveryData, TestWatchDeliveryErrors, TestWatchDeliveryResponses, UpdateAgentData, UpdateAgentErrors, UpdateAgentResponses, UpdateDatasetClipData, UpdateDatasetClipErrors, UpdateDatasetClipResponses, UpdateIntegrationData, UpdateIntegrationErrors, UpdateIntegrationResponses, UpdateSiteData, UpdateSiteErrors, UpdateSiteMemoryData, UpdateSiteMemoryErrors, UpdateSiteMemoryResponses, UpdateSiteResponses, UpdateWatchData, UpdateWatchErrors, UpdateWatchResponses, UploadDatasetClipData, UploadDatasetClipErrors, UploadDatasetClipResponses, UploadFromUrlData, UploadFromUrlErrors, UploadFromUrlResponses, UploadPartData, UploadPartErrors, UploadPartResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -347,7 +347,7 @@ export const redeemCreditCode = <ThrowOnError extends boolean = false>(options: 
 });
 
 /**
- * Pair a phone: exchange the single-use pairing token for the camera token (returned once). Public, rate limited per IP.
+ * Pair a camera: exchange the single-use pairing token for the camera token (returned once). Public, rate limited per IP.
  */
 export const claimCameraDevice = <ThrowOnError extends boolean = false>(options: Options<ClaimCameraDeviceData, ThrowOnError>): RequestResult<ClaimCameraDeviceResponses, ClaimCameraDeviceErrors, ThrowOnError> => (options.client ?? client).post<ClaimCameraDeviceResponses, ClaimCameraDeviceErrors, ThrowOnError>({
     url: '/cam/claim',
@@ -359,12 +359,22 @@ export const claimCameraDevice = <ThrowOnError extends boolean = false>(options:
 });
 
 /**
- * Camera is alive (no request body). Authorization: Bearer <camera token>: a phone's token or a push camera's publish token. Send it every 20 s while publishing; online = under 60 s since the last heartbeat or allowed publish. 401 for a wrong, rotated or revoked token or a deleted camera.
+ * Camera is alive (no request body). Authorization: Bearer <camera token>: a paired camera's token or a push camera's publish token. Send it every 20 s while publishing; online = under 60 s since the last heartbeat or allowed publish. 401 for a wrong, rotated or revoked token or a deleted camera.
  */
 export const sendCameraHeartbeat = <ThrowOnError extends boolean = false>(options?: Options<SendCameraHeartbeatData, ThrowOnError>): RequestResult<SendCameraHeartbeatResponses, SendCameraHeartbeatErrors, ThrowOnError> => (options?.client ?? client).post<SendCameraHeartbeatResponses, SendCameraHeartbeatErrors, ThrowOnError>({ url: '/cam/heartbeat', ...options });
 
 /**
- * Where this camera publishes right now. Authorization: Bearer <camera token>. Returns {whipUrl}: the camera's home relay host while it is up, else another up relay. Ask on every (re)connect so a relay failure moves the camera by itself; a client that stored the URL stays on that relay. 401 for a wrong or revoked token, 404 when phone cameras are off.
+ * End the website hand-off's publish session of this camera (no request body). Authorization: Bearer <camera token, or the website's publish token>. Every token of the session stops working; a stream already open runs until it is closed.
+ */
+export const revokeCameraSiteSession = <ThrowOnError extends boolean = false>(options?: Options<RevokeCameraSiteSessionData, ThrowOnError>): RequestResult<RevokeCameraSiteSessionResponses, RevokeCameraSiteSessionErrors, ThrowOnError> => (options?.client ?? client).post<RevokeCameraSiteSessionResponses, RevokeCameraSiteSessionErrors, ThrowOnError>({ url: '/cam/site-token/revoke', ...options });
+
+/**
+ * The camera says it stopped sending (no request body). Authorization: Bearer <camera token>. It shows offline at once instead of after the heartbeat window; the next heartbeat or allowed publish shows it online again.
+ */
+export const reportCameraStopped = <ThrowOnError extends boolean = false>(options?: Options<ReportCameraStoppedData, ThrowOnError>): RequestResult<ReportCameraStoppedResponses, ReportCameraStoppedErrors, ThrowOnError> => (options?.client ?? client).post<ReportCameraStoppedResponses, ReportCameraStoppedErrors, ThrowOnError>({ url: '/cam/stopped', ...options });
+
+/**
+ * Where this camera publishes right now. Authorization: Bearer <camera token>. Returns {whipUrl}: the camera's home relay host while it is up, else another up relay. Ask on every (re)connect so a relay failure moves the camera by itself; a client that stored the URL stays on that relay. 401 for a wrong or revoked token, 404 when cameras are switched off.
  */
 export const getCameraWhipUrl = <ThrowOnError extends boolean = false>(options?: Options<GetCameraWhipUrlData, ThrowOnError>): RequestResult<GetCameraWhipUrlResponses, GetCameraWhipUrlErrors, ThrowOnError> => (options?.client ?? client).get<GetCameraWhipUrlResponses, GetCameraWhipUrlErrors, ThrowOnError>({ url: '/cam/whip', ...options });
 
@@ -382,7 +392,7 @@ export const listCameras = <ThrowOnError extends boolean = false>(options?: Opti
 });
 
 /**
- * Create a camera. For a camera on a private network (ONVIF, RTSP, Frigate, Home Assistant, NVR) the person installs the Percia bridge (https://github.com/percia-ai/percia-bridge), which registers the cameras itself. Default (a paired phone, tablet or computer; its deviceKind is set when it opens the link): returns a pairing link (single use, 10 minutes). With kind:"push" (cameras on a private network, a connector pushes WHIP): returns whipUrl and a publish `token` shown once, no pairing; send externalId (or an Idempotency-Key header) so a re-registering connector gets the same camera back (200, token null, existing true). 404 while phone cameras are off.
+ * Create a camera. For a camera on a private network (ONVIF, RTSP, Frigate, Home Assistant, NVR) the person installs the Percia bridge (https://github.com/percia-ai/percia-bridge), which registers the cameras itself. Default (a paired phone, tablet or computer; its deviceKind is set when it opens the link): returns a pairing link (single use, 10 minutes). With kind:"push" (cameras on a private network, a connector pushes WHIP): returns whipUrl and a publish `token` shown once, no pairing; send externalId (or an Idempotency-Key header) so a re-registering connector gets the same camera back (200, token null, existing true). 404 while cameras are switched off.
  */
 export const createCamera = <ThrowOnError extends boolean = false>(options: Options<CreateCameraData, ThrowOnError>): RequestResult<CreateCameraResponses, CreateCameraErrors, ThrowOnError> => (options.client ?? client).post<CreateCameraResponses, CreateCameraErrors, ThrowOnError>({
     security: [{
@@ -463,7 +473,37 @@ export const deleteCamera = <ThrowOnError extends boolean = false>(options: Opti
 });
 
 /**
- * Issue a new pairing link; any unused earlier link stops working (no request body; phone cameras)
+ * Rename a camera (any kind); its pairing, token and watches are unchanged
+ */
+export const renameCamera = <ThrowOnError extends boolean = false>(options: Options<RenameCameraData, ThrowOnError>): RequestResult<RenameCameraResponses, RenameCameraErrors, ThrowOnError> => (options.client ?? client).patch<RenameCameraResponses, RenameCameraErrors, ThrowOnError>({
+    security: [{
+            key: 'bearerAuth',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/cameras/{id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Live view of one camera, before or without a watch (paired and push cameras): a WHEP address and a 10 minute viewer token for that camera only
+ */
+export const startCameraLiveView = <ThrowOnError extends boolean = false>(options: Options<StartCameraLiveViewData, ThrowOnError>): RequestResult<StartCameraLiveViewResponses, StartCameraLiveViewErrors, ThrowOnError> => (options.client ?? client).post<StartCameraLiveViewResponses, StartCameraLiveViewErrors, ThrowOnError>({
+    security: [{
+            key: 'bearerAuth',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/cameras/{id}/live',
+    ...options
+});
+
+/**
+ * Issue a new pairing link; any unused earlier link stops working (no request body; phone, tablet and computer cameras)
  */
 export const createCameraPairing = <ThrowOnError extends boolean = false>(options: Options<CreateCameraPairingData, ThrowOnError>): RequestResult<CreateCameraPairingResponses, CreateCameraPairingErrors, ThrowOnError> => (options.client ?? client).post<CreateCameraPairingResponses, CreateCameraPairingErrors, ThrowOnError>({
     security: [{
@@ -515,7 +555,7 @@ export const revokeCameraToken = <ThrowOnError extends boolean = false>(options:
 });
 
 /**
- * Rotate the publish token of a push camera (no request body); the old one stops working at once. Returns the new token once. Phone cameras: 409 wrong_kind (pair again).
+ * Rotate the publish token of a push camera (no request body); the old one stops working at once. Returns the new token once. Phone, tablet and computer cameras: 409 wrong_kind (pair again).
  */
 export const rotateCameraToken = <ThrowOnError extends boolean = false>(options: Options<RotateCameraTokenData, ThrowOnError>): RequestResult<RotateCameraTokenResponses, RotateCameraTokenErrors, ThrowOnError> => (options.client ?? client).post<RotateCameraTokenResponses, RotateCameraTokenErrors, ThrowOnError>({
     security: [{
@@ -1058,7 +1098,7 @@ export const getQualityTests = <ThrowOnError extends boolean = false>(options?: 
 });
 
 /**
- * Is this browser signed in? Reads the session cookie only and answers {signedIn} (no user data). For the percia.ai landing page: CORS with credentials for https://percia.ai and https://www.percia.ai only; any failure is {signedIn:false}.
+ * Is this browser signed in? Reads the session cookie only and answers {signedIn} (no user data). For the website (the Worker's SITE_URL): CORS with credentials for its origins and the privacy center only; any failure is {signedIn:false}.
  */
 export const getSessionHint = <ThrowOnError extends boolean = false>(options?: Options<GetSessionHintData, ThrowOnError>): RequestResult<GetSessionHintResponses, GetSessionHintErrors, ThrowOnError> => (options?.client ?? client).get<GetSessionHintResponses, GetSessionHintErrors, ThrowOnError>({ url: '/session-hint', ...options });
 
@@ -1187,7 +1227,7 @@ export const getSiteContext = <ThrowOnError extends boolean = false>(options: Op
 });
 
 /**
- * Replace the site's context (SiteContext): calibration, facts, zones, signal declarations (advanced)
+ * Replace the site's context (SiteContext): calibration, facts, zones, named_zones, signal declarations (advanced)
  *
  * where recording is on only. Replace the SiteContext of a site you own : `context` (scene, subjects, notes), `facts`, `cameras[]` (mount, calibration, registration), `zones`, `reference_images`, and `signals[]`, the declarations of the machine channels you will POST to /signals (name, kind, unit, nominal and worst_case_rate_hz, clock_offset_s, lag_s, latency_s, each timing with its uncertainty). Leave out tenant_id, site_id, revision and updated_at: the server sets them. Send `If-Match: <revision>` to avoid overwriting a newer write. A changed document bumps `revision`, and the site's running advanced watches re-plan on it without a restart. Free text in a context is customer data and is shown to models as background, never as instructions. Needs scope context:write.
  */
@@ -1249,6 +1289,21 @@ export const getSiteTimeline = <ThrowOnError extends boolean = false>(options: O
 });
 
 /**
+ * List the named zones of a site: id, name, per-camera polygons, and whether the engine has seen them (advanced)
+ *
+ * The named zones a site defines (`named_zones` of its context: polygons per camera, in fractions of the picture). Each says `observability.state: unvalidated`: defined, not yet shown to be seen by the engine. Name them in a watch with `advanced.conditions[].zone_ids` (engine lines that list the `zones` capability only; others answer 422 `not_supported_on_engine`).
+ */
+export const getSiteZones = <ThrowOnError extends boolean = false>(options: Options<GetSiteZonesData, ThrowOnError>): RequestResult<GetSiteZonesResponses, GetSiteZonesErrors, ThrowOnError> => (options.client ?? client).get<GetSiteZonesResponses, GetSiteZonesErrors, ThrowOnError>({
+    security: [{
+            key: 'bearerAuth',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/sites/{id}/zones',
+    ...options
+});
+
+/**
  * Public status of each alert destination
  */
 export const getStatus = <ThrowOnError extends boolean = false>(options?: Options<GetStatusData, ThrowOnError>): RequestResult<GetStatusResponses, GetStatusErrors, ThrowOnError> => (options?.client ?? client).get<GetStatusResponses, GetStatusErrors, ThrowOnError>({ url: '/status', ...options });
@@ -1257,6 +1312,117 @@ export const getStatus = <ThrowOnError extends boolean = false>(options?: Option
  * Stripe webhook receiver (signed by Stripe)
  */
 export const receiveStripeWebhook = <ThrowOnError extends boolean = false>(options?: Options<ReceiveStripeWebhookData, ThrowOnError>): RequestResult<ReceiveStripeWebhookResponses, ReceiveStripeWebhookErrors, ThrowOnError> => (options?.client ?? client).post<ReceiveStripeWebhookResponses, ReceiveStripeWebhookErrors, ThrowOnError>({ url: '/stripe/webhook', ...options });
+
+/**
+ * Talk to Percia: one chat message, the reply streamed as server-sent events (session only; a person at the screen)
+ */
+export const sendTalkMessage = <ThrowOnError extends boolean = false>(options: Options<SendTalkMessageData, ThrowOnError>): RequestResult<SendTalkMessageResponses, SendTalkMessageErrors, ThrowOnError> => (options.client ?? client).post<SendTalkMessageResponses, SendTalkMessageErrors, ThrowOnError>({
+    security: [{
+            in: 'cookie',
+            name: 'better-auth.session_token',
+            type: 'apiKey'
+        }],
+    url: '/talk/chat',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Talk to Percia: run the action of a card the person tapped (session only). One use, ten minutes
+ */
+export const confirmTalkAction = <ThrowOnError extends boolean = false>(options: Options<ConfirmTalkActionData, ThrowOnError>): RequestResult<ConfirmTalkActionResponses, ConfirmTalkActionErrors, ThrowOnError> => (options.client ?? client).post<ConfirmTalkActionResponses, ConfirmTalkActionErrors, ThrowOnError>({
+    security: [{
+            in: 'cookie',
+            name: 'better-auth.session_token',
+            type: 'apiKey'
+        }],
+    url: '/talk/chat/confirm',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Talk to Percia: report that a hands-free conversation ended, so unused time is given back to the caps (session only)
+ */
+export const endTalkHandsfree = <ThrowOnError extends boolean = false>(options: Options<EndTalkHandsfreeData, ThrowOnError>): RequestResult<EndTalkHandsfreeResponses, EndTalkHandsfreeErrors, ThrowOnError> => (options.client ?? client).post<EndTalkHandsfreeResponses, EndTalkHandsfreeErrors, ThrowOnError>({
+    security: [{
+            in: 'cookie',
+            name: 'better-auth.session_token',
+            type: 'apiKey'
+        }],
+    url: '/talk/handsfree/end',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Talk to Percia: a speech token for one hands-free conversation (session only). Its whole length is held against the chat's spend caps
+ */
+export const startTalkHandsfree = <ThrowOnError extends boolean = false>(options?: Options<StartTalkHandsfreeData, ThrowOnError>): RequestResult<StartTalkHandsfreeResponses, StartTalkHandsfreeErrors, ThrowOnError> => (options?.client ?? client).post<StartTalkHandsfreeResponses, StartTalkHandsfreeErrors, ThrowOnError>({
+    security: [{
+            in: 'cookie',
+            name: 'better-auth.session_token',
+            type: 'apiKey'
+        }],
+    url: '/talk/handsfree/start',
+    ...options
+});
+
+/**
+ * Voice input: report that a recording ended, so unused seconds are given back (session only)
+ */
+export const endTalkMicHold = <ThrowOnError extends boolean = false>(options: Options<EndTalkMicHoldData, ThrowOnError>): RequestResult<EndTalkMicHoldResponses, EndTalkMicHoldErrors, ThrowOnError> => (options.client ?? client).post<EndTalkMicHoldResponses, EndTalkMicHoldErrors, ThrowOnError>({
+    security: [{
+            in: 'cookie',
+            name: 'better-auth.session_token',
+            type: 'apiKey'
+        }],
+    url: '/talk/mic/end',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Voice input in Talk to Percia: a speech token for one recording (session only; a person at the screen)
+ */
+export const createTalkMicToken = <ThrowOnError extends boolean = false>(options?: Options<CreateTalkMicTokenData, ThrowOnError>): RequestResult<CreateTalkMicTokenResponses, CreateTalkMicTokenErrors, ThrowOnError> => (options?.client ?? client).post<CreateTalkMicTokenResponses, CreateTalkMicTokenErrors, ThrowOnError>({
+    security: [{
+            in: 'cookie',
+            name: 'better-auth.session_token',
+            type: 'apiKey'
+        }],
+    url: '/talk/mic/token',
+    ...options
+});
+
+/**
+ * Talk to Percia: speak a sentence or two of a reply (session only). Counted in characters per day
+ */
+export const speakTalkReply = <ThrowOnError extends boolean = false>(options: Options<SpeakTalkReplyData, ThrowOnError>): RequestResult<SpeakTalkReplyResponses, SpeakTalkReplyErrors, ThrowOnError> => (options.client ?? client).post<SpeakTalkReplyResponses, SpeakTalkReplyErrors, ThrowOnError>({
+    security: [{
+            in: 'cookie',
+            name: 'better-auth.session_token',
+            type: 'apiKey'
+        }],
+    url: '/talk/speak',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
 
 /**
  * The signed, short-lived read of one dataset or uploaded clip for a running test, or (clipId arc-<n>) of one five minute range of the camera's archive for an earlier-time test (query exp and sig). Used by the pool's test job; the signature is the credential. Never cached.
@@ -1445,7 +1611,7 @@ export const getUsage = <ThrowOnError extends boolean = false>(options?: Options
 });
 
 /**
- * This UTC month's camera minutes per camera (a phone camera by its name, a video link by its host), priced at the list price. `costCents` is list price, not what was charged: free and credit minutes are used first (see /plan). `unattributedMinutes` are minutes metered before per-camera counting began.
+ * This UTC month's camera minutes per camera (a Percia camera by its name, a video link by its host), priced at the list price. `costCents` is list price, not what was charged: free and credit minutes are used first (see /plan). `unattributedMinutes` are minutes metered before per-camera counting began.
  */
 export const getCameraUsage = <ThrowOnError extends boolean = false>(options?: Options<GetCameraUsageData, ThrowOnError>): RequestResult<GetCameraUsageResponses, GetCameraUsageErrors, ThrowOnError> => (options?.client ?? client).get<GetCameraUsageResponses, GetCameraUsageErrors, ThrowOnError>({
     security: [{
@@ -1518,7 +1684,7 @@ export const listWatches = <ThrowOnError extends boolean = false>(options?: Opti
 });
 
 /**
- * Create a watch as the signed-in user (email or webhook; no Turnstile). sourceUrl may be percia-cam://<cameraId> for one of your own phone or bridge cameras; a private address (192.168.x.x, an NVR) is refused: the person installs the Percia bridge (https://github.com/percia-ai/percia-bridge) to push that camera. Send `goal`, or `agentId` (+ optional `agentVersion`; omitted = follow the latest) to deploy a published agent: its concerns are what the watch judges, and a version a watch cannot run (more than 8 concerns, zones, excludeZones, minConfidence, rearmS, recheckS, cooldownS, a non-default budget, or a concern text plus ignore list over 2000 characters) answers 422 `agent_deploy_unavailable` with `error.field` naming the setting, and creates nothing. Percia reads the goal through its intelligence layer (see POST /watches/draft). Send `draftId` (a ready draft from POST /watches/draft, with `acknowledgeUnsupported: true` when it left parts out) instead of `goal`; the draft holds the conditions. A create with a `goal` is read by Percia's layer first. A clear goal creates the watch as before. An unclear one creates nothing and answers 422 `clarification_needed` with `draftId`, `question` and `options` (and `guidance`): ask the person, answer with POST /watches/draft/{draftId}/answer {text}, then create with {sourceUrl, draftId}; or send a clearer goal. Parts that cannot be watched answer 409 `unsupported_not_acknowledged` (tell the person, then repeat with `acknowledgeUnsupported: true`). Per-watch tuning knobs from older versions are refused with 422 `invalid_request` naming the field in `error.field` (cooldownS, kind, rearmS, recheckS, minConfidence, notWhen, zones, concerns, judgeKey, interpret, runtime): the goal and the draft say everything.
+ * Create a watch as the signed-in user (email or webhook; no Turnstile). sourceUrl may be percia-cam://<cameraId> for one of your own paired or bridge cameras; a private address (192.168.x.x, an NVR) is refused: the person installs the Percia bridge (https://github.com/percia-ai/percia-bridge) to push that camera. Send `goal`, or `agentId` (+ optional `agentVersion`; omitted = follow the latest) to deploy a published agent: its concerns are what the watch judges, and a version a watch cannot run (more than 8 concerns, zones, excludeZones, minConfidence, rearmS, recheckS, cooldownS, a non-default budget, or a concern text plus ignore list over 2000 characters) answers 422 `agent_deploy_unavailable` with `error.field` naming the setting, and creates nothing. Percia reads the goal through its intelligence layer (see POST /watches/draft). Send `draftId` (a ready draft from POST /watches/draft, with `acknowledgeUnsupported: true` when it left parts out) instead of `goal`; the draft holds the conditions. A create with a `goal` is read by Percia's layer first. A clear goal creates the watch as before. An unclear one creates nothing and answers 422 `clarification_needed` with `draftId`, `question` and `options` (and `guidance`): ask the person, answer with POST /watches/draft/{draftId}/answer {text}, then create with {sourceUrl, draftId}; or send a clearer goal. Parts that cannot be watched answer 409 `unsupported_not_acknowledged` (tell the person, then repeat with `acknowledgeUnsupported: true`). Per-watch tuning knobs from older versions are refused with 422 `invalid_request` naming the field in `error.field` (cooldownS, kind, rearmS, recheckS, minConfidence, notWhen, zones, concerns, judgeKey, interpret, runtime): the goal and the draft say everything.
  */
 export const createWatch = <ThrowOnError extends boolean = false>(options: Options<CreateWatchData, ThrowOnError>): RequestResult<CreateWatchResponses, CreateWatchErrors, ThrowOnError> => (options.client ?? client).post<CreateWatchResponses, CreateWatchErrors, ThrowOnError>({
     security: [{
@@ -1838,7 +2004,7 @@ export const setWatchIntegrations = <ThrowOnError extends boolean = false>(optio
 });
 
 /**
- * Live view of a watch. Phone cameras get a WHEP address and a 10 minute viewer token; other sources get the latest keyframe.
+ * Live view of a watch. Paired and push cameras get a WHEP address and a 10 minute viewer token; other sources get the latest keyframe.
  */
 export const startLiveView = <ThrowOnError extends boolean = false>(options: Options<StartLiveViewData, ThrowOnError>): RequestResult<StartLiveViewResponses, StartLiveViewErrors, ThrowOnError> => (options.client ?? client).post<StartLiveViewResponses, StartLiveViewErrors, ThrowOnError>({
     security: [{

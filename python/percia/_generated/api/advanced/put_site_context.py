@@ -104,7 +104,8 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: PutSiteContextBody,
 ) -> Response[Union[Error, PutSiteContextResponse200]]:
-    """Replace the site's context (SiteContext): calibration, facts, zones, signal declarations (advanced)
+    """Replace the site's context (SiteContext): calibration, facts, zones, named_zones, signal
+    declarations (advanced)
 
      where recording is on only. Replace the SiteContext of a site you own : `context` (scene, subjects,
     notes), `facts`, `cameras[]` (mount, calibration, registration), `zones`, `reference_images`, and
@@ -147,7 +148,8 @@ def sync(
     client: AuthenticatedClient,
     body: PutSiteContextBody,
 ) -> Optional[Union[Error, PutSiteContextResponse200]]:
-    """Replace the site's context (SiteContext): calibration, facts, zones, signal declarations (advanced)
+    """Replace the site's context (SiteContext): calibration, facts, zones, named_zones, signal
+    declarations (advanced)
 
      where recording is on only. Replace the SiteContext of a site you own : `context` (scene, subjects,
     notes), `facts`, `cameras[]` (mount, calibration, registration), `zones`, `reference_images`, and
@@ -185,7 +187,8 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: PutSiteContextBody,
 ) -> Response[Union[Error, PutSiteContextResponse200]]:
-    """Replace the site's context (SiteContext): calibration, facts, zones, signal declarations (advanced)
+    """Replace the site's context (SiteContext): calibration, facts, zones, named_zones, signal
+    declarations (advanced)
 
      where recording is on only. Replace the SiteContext of a site you own : `context` (scene, subjects,
     notes), `facts`, `cameras[]` (mount, calibration, registration), `zones`, `reference_images`, and
@@ -226,7 +229,8 @@ async def asyncio(
     client: AuthenticatedClient,
     body: PutSiteContextBody,
 ) -> Optional[Union[Error, PutSiteContextResponse200]]:
-    """Replace the site's context (SiteContext): calibration, facts, zones, signal declarations (advanced)
+    """Replace the site's context (SiteContext): calibration, facts, zones, named_zones, signal
+    declarations (advanced)
 
      where recording is on only. Replace the SiteContext of a site you own : `context` (scene, subjects,
     notes), `facts`, `cameras[]` (mount, calibration, registration), `zones`, `reference_images`, and

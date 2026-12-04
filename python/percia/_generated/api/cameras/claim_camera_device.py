@@ -75,7 +75,7 @@ def sync_detailed(
     client: Union[AuthenticatedClient, Client],
     body: ClaimCameraDeviceBody,
 ) -> Response[Union[ClaimCameraDeviceResponse200, Error]]:
-    """Pair a phone: exchange the single-use pairing token for the camera token (returned once). Public,
+    """Pair a camera: exchange the single-use pairing token for the camera token (returned once). Public,
     rate limited per IP.
 
     Args:
@@ -105,7 +105,7 @@ def sync(
     client: Union[AuthenticatedClient, Client],
     body: ClaimCameraDeviceBody,
 ) -> Optional[Union[ClaimCameraDeviceResponse200, Error]]:
-    """Pair a phone: exchange the single-use pairing token for the camera token (returned once). Public,
+    """Pair a camera: exchange the single-use pairing token for the camera token (returned once). Public,
     rate limited per IP.
 
     Args:
@@ -130,7 +130,7 @@ async def asyncio_detailed(
     client: Union[AuthenticatedClient, Client],
     body: ClaimCameraDeviceBody,
 ) -> Response[Union[ClaimCameraDeviceResponse200, Error]]:
-    """Pair a phone: exchange the single-use pairing token for the camera token (returned once). Public,
+    """Pair a camera: exchange the single-use pairing token for the camera token (returned once). Public,
     rate limited per IP.
 
     Args:
@@ -158,7 +158,7 @@ async def asyncio(
     client: Union[AuthenticatedClient, Client],
     body: ClaimCameraDeviceBody,
 ) -> Optional[Union[ClaimCameraDeviceResponse200, Error]]:
-    """Pair a phone: exchange the single-use pairing token for the camera token (returned once). Public,
+    """Pair a camera: exchange the single-use pairing token for the camera token (returned once). Public,
     rate limited per IP.
 
     Args:

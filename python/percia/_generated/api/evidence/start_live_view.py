@@ -73,8 +73,8 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Union[Error, StartLiveViewResponse200]]:
-    """Live view of a watch. Phone cameras get a WHEP address and a 10 minute viewer token; other sources
-    get the latest keyframe.
+    """Live view of a watch. Paired and push cameras get a WHEP address and a 10 minute viewer token; other
+    sources get the latest keyframe.
 
     Args:
         id (str):
@@ -103,8 +103,8 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> Optional[Union[Error, StartLiveViewResponse200]]:
-    """Live view of a watch. Phone cameras get a WHEP address and a 10 minute viewer token; other sources
-    get the latest keyframe.
+    """Live view of a watch. Paired and push cameras get a WHEP address and a 10 minute viewer token; other
+    sources get the latest keyframe.
 
     Args:
         id (str):
@@ -128,8 +128,8 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Union[Error, StartLiveViewResponse200]]:
-    """Live view of a watch. Phone cameras get a WHEP address and a 10 minute viewer token; other sources
-    get the latest keyframe.
+    """Live view of a watch. Paired and push cameras get a WHEP address and a 10 minute viewer token; other
+    sources get the latest keyframe.
 
     Args:
         id (str):
@@ -156,8 +156,8 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> Optional[Union[Error, StartLiveViewResponse200]]:
-    """Live view of a watch. Phone cameras get a WHEP address and a 10 minute viewer token; other sources
-    get the latest keyframe.
+    """Live view of a watch. Paired and push cameras get a WHEP address and a 10 minute viewer token; other
+    sources get the latest keyframe.
 
     Args:
         id (str):
