@@ -2,6 +2,10 @@
 
 Per-package changelogs: [typescript](typescript/CHANGELOG.md), [cli](cli/CHANGELOG.md), [python](python/CHANGELOG.md).
 
+## 0.5.0 (2026-12-05)
+
+- Synced with the live API document of 2026-12-05 (171 operations): Live (Beta) sessions on your own cameras: `startLiveSession` (`POST /live/sessions`), `listLiveSessions`, `getLiveSession`, `listLiveSessionEvents`, `askLiveSession` (ask what the camera sees now) and `stopLiveSession`. New error codes: `live_busy`, `live_limit`, `live_starting`, `live_disabled`, `camera_not_found`, `session_ended`. Additive: no operation removed or renamed.
+
 ## 0.4.0 (2026-12-05)
 
 - Synced with the live API document of 2026-12-05 (165 operations): new reads on your own watches (any account, `watches:read`): `getWatchState`, `getWatchStatistics`, `getWatchGaps`, `getWatchCapabilities`, `getWatchEpisode`, `getWatchProofs` and `getEventProof` (`GET /watches/{id}/state` and siblings). A watch whose engine does not report a kind answers `available: false` with a `reason`. Additive: no operation removed or renamed.

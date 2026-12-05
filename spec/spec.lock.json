@@ -1,10 +1,10 @@
 {
   "source": "https://playground.percia.ai/api/openapi.json",
   "checkUrl": "https://playground.percia.ai/api/openapi.json",
-  "sha256": "a6cdc1a40e4a6901e25a5bbcc6fd70b772b051ce2cb8a5e57fd9c5a64988412c",
+  "sha256": "d09fe4450efb38b5b32f264dbc744687dcf11f070ee773bf5570eb94c836f051",
   "openapi": "3.1.0",
   "title": "Percia API",
   "version": "1.0.0",
-  "operations": 165,
+  "operations": 171,
   "schemas": 20
 }

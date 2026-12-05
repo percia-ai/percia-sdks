@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0 (2026-12-05)
+
+- No CLI changes; version moves with `@percia/sdk` 0.5.0 (171 operations: Live (Beta) sessions). Built against `@percia/sdk` 0.5.0.
+
 ## 0.4.0 (2026-12-05)
 
 - No CLI changes; version moves with `@percia/sdk` 0.4.0 (165 operations: live read routes on your own watches). Built against `@percia/sdk` 0.4.0.

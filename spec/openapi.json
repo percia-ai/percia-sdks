@@ -741,6 +741,12 @@
                   "ask_unavailable",
                   "judge_unavailable",
                   "live_unavailable",
+                  "live_busy",
+                  "live_limit",
+                  "live_starting",
+                  "live_disabled",
+                  "camera_not_found",
+                  "session_ended",
                   "camera_offline",
                   "plan_limit",
                   "key_invalid",
@@ -9063,6 +9069,1020 @@
           "identity"
         ],
         "x-percia-destructive": true
+      }
+    },
+    "/live/sessions": {
+      "get": {
+        "operationId": "listLiveSessions",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "sessions": {
+                      "items": {
+                        "properties": {
+                          "alertClips": {
+                            "description": "Whether an alert carries a 4 second clip as well as a picture.",
+                            "type": "boolean"
+                          },
+                          "alerts": {
+                            "description": "Alerts so far (open sessions).",
+                            "properties": {
+                              "count": {
+                                "type": "integer"
+                              },
+                              "lastAt": {
+                                "format": "date-time",
+                                "type": "string"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "billedMinutes": {
+                            "description": "Always 0 while Live is free in the Beta.",
+                            "type": "integer"
+                          },
+                          "capabilities": {
+                            "items": {
+                              "type": "string"
+                            },
+                            "type": "array"
+                          },
+                          "caps": {
+                            "properties": {
+                              "idleTimeoutS": {
+                                "type": "integer"
+                              },
+                              "maxDurationS": {
+                                "type": "integer"
+                              },
+                              "maxSpendUsd": {
+                                "type": "number"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "endedReason": {
+                            "description": "Why it ended, once it did.",
+                            "enum": [
+                              "max_duration",
+                              "max_spend",
+                              "idle",
+                              "user",
+                              "start_failed",
+                              "unavailable"
+                            ]
+                          },
+                          "secondsOpen": {
+                            "type": "integer"
+                          },
+                          "sessionId": {
+                            "type": "string"
+                          },
+                          "sourceKind": {
+                            "description": "Always `camera` through the API.",
+                            "enum": [
+                              "camera"
+                            ]
+                          },
+                          "spendUsd": {
+                            "description": "What the session cost so far (answers and alert checks), at most `caps.maxSpendUsd`.",
+                            "type": "number"
+                          },
+                          "startedAt": {
+                            "format": "date-time",
+                            "type": "string"
+                          },
+                          "status": {
+                            "enum": [
+                              "open",
+                              "ended"
+                            ]
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "`{sessions: [Session]}`."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No key, or a key that is not valid."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`insufficient_scope`: the key lacks `watches:write` (start, ask, stop) or `watches:read` (reads)."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`not_found`: no such session of yours (another account's session answers the same)."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "watches:read"
+            ]
+          }
+        ],
+        "summary": "Your recent Live sessions, newest first.",
+        "tags": [
+          "live"
+        ],
+        "x-percia-scopes": [
+          "watches:read"
+        ]
+      },
+      "post": {
+        "operationId": "startLiveSession",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "alertWhen": "a person is at the front door",
+                "source": {
+                  "cameraId": "cam_8f3k2"
+                }
+              },
+              "schema": {
+                "properties": {
+                  "alertWhen": {
+                    "description": "\"Tell me when ...\": the alert condition the session watches for while it is open.",
+                    "maxLength": 500,
+                    "type": "string"
+                  },
+                  "source": {
+                    "properties": {
+                      "cameraId": {
+                        "description": "A paired, push or link camera you own, online.",
+                        "maxLength": 64,
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "cameraId"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "source"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "alertClips": true,
+                  "capabilities": [
+                    "qna",
+                    "proactive_alert"
+                  ],
+                  "caps": {
+                    "idleTimeoutS": 120,
+                    "maxDurationS": 600,
+                    "maxSpendUsd": 10
+                  },
+                  "engine": "preview-211-live",
+                  "goal": "a person is at the front door",
+                  "sessionId": "ls_5b1e9c0f3a7d4e2c8a6b0d9e1f2a3c4d",
+                  "sourceKind": "camera",
+                  "startedAt": "2026-12-05T10:00:00.000Z",
+                  "state": "open",
+                  "status": "open"
+                },
+                "schema": {
+                  "properties": {
+                    "alertClips": {
+                      "description": "Whether an alert carries a 4 second clip as well as a picture.",
+                      "type": "boolean"
+                    },
+                    "alerts": {
+                      "description": "Alerts so far (open sessions).",
+                      "properties": {
+                        "count": {
+                          "type": "integer"
+                        },
+                        "lastAt": {
+                          "format": "date-time",
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "billedMinutes": {
+                      "description": "Always 0 while Live is free in the Beta.",
+                      "type": "integer"
+                    },
+                    "capabilities": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "caps": {
+                      "properties": {
+                        "idleTimeoutS": {
+                          "type": "integer"
+                        },
+                        "maxDurationS": {
+                          "type": "integer"
+                        },
+                        "maxSpendUsd": {
+                          "type": "number"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "endedReason": {
+                      "description": "Why it ended, once it did.",
+                      "enum": [
+                        "max_duration",
+                        "max_spend",
+                        "idle",
+                        "user",
+                        "start_failed",
+                        "unavailable"
+                      ]
+                    },
+                    "secondsOpen": {
+                      "type": "integer"
+                    },
+                    "sessionId": {
+                      "type": "string"
+                    },
+                    "sourceKind": {
+                      "description": "Always `camera` through the API.",
+                      "enum": [
+                        "camera"
+                      ]
+                    },
+                    "spendUsd": {
+                      "description": "What the session cost so far (answers and alert checks), at most `caps.maxSpendUsd`.",
+                      "type": "number"
+                    },
+                    "startedAt": {
+                      "format": "date-time",
+                      "type": "string"
+                    },
+                    "status": {
+                      "enum": [
+                        "open",
+                        "ended"
+                      ]
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Started: `{sessionId, status: \"open\", caps, capabilities, alertClips, startedAt, ...}`."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`invalid_request`: no `source.cameraId`, or a source other than a camera."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No key, or a key that is not valid."
+          },
+          "402": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "payment_required: the last payment failed and the 48-hour grace is over. Body: error.code payment_required, paymentState blocked, billingUrl. Reads still work. Tell the person to update their payment method on the Billing page; do not retry."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`insufficient_scope`: the key lacks `watches:write` (start, ask, stop) or `watches:read` (reads)."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "camera_not_found",
+                    "message": "No such camera of yours."
+                  },
+                  "message": "No such camera of yours."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`camera_not_found`: not a camera of yours."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`camera_offline`: the camera is not sending video."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "live_limit",
+                    "message": "5 Live sessions are open already. Stop one first.",
+                    "which": "open_sessions"
+                  },
+                  "message": "5 Live sessions are open already. Stop one first.",
+                  "which": "open_sessions"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`live_limit` (`which`: open_sessions = 5 open sessions, daily_spend = USD 50 a day) or `live_busy` (every Live slot is taken, try again in a minute; Retry-After)."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`live_disabled` (Live is switched off for now) or `live_unavailable` (not available on your engine line, or the engine did not start)."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "watches:write"
+            ]
+          }
+        ],
+        "summary": "Start a Live (Beta) session on one of your cameras: ask it questions and get alerts. Caps for every account: a session lasts at most 600 s and USD 10 (the engine currently ends a session at USD 5.00, so read `endedReason` and `spendUsd`), ends after 120 s without a question or poll, USD 50 a day per account; 5 open sessions per account, 20 open in all. Free during the Beta: `billedMinutes` is 0. Cameras only in this version (paired, push or link cameras that are online); the browser-frames source (\"this device's camera\") stays in the app. `alertWhen` is the alert condition (\"tell me when ...\"). The session starts in the background: an ask in the first 90 seconds can answer 503 `live_starting`. Stop it with POST /live/sessions/{id}/stop.",
+        "tags": [
+          "live"
+        ],
+        "x-percia-scopes": [
+          "watches:write"
+        ]
+      }
+    },
+    "/live/sessions/{id}": {
+      "get": {
+        "operationId": "getLiveSession",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "alertClips": true,
+                  "alerts": {
+                    "count": 0
+                  },
+                  "billedMinutes": 0,
+                  "capabilities": [
+                    "qna",
+                    "proactive_alert"
+                  ],
+                  "caps": {
+                    "idleTimeoutS": 120,
+                    "maxDurationS": 600,
+                    "maxSpendUsd": 10
+                  },
+                  "secondsOpen": 42,
+                  "sessionId": "ls_5b1e9c0f3a7d4e2c8a6b0d9e1f2a3c4d",
+                  "sourceKind": "camera",
+                  "spendUsd": 0.0123,
+                  "startedAt": "2026-12-05T10:00:00.000Z",
+                  "state": "open",
+                  "status": "open"
+                },
+                "schema": {
+                  "properties": {
+                    "alertClips": {
+                      "description": "Whether an alert carries a 4 second clip as well as a picture.",
+                      "type": "boolean"
+                    },
+                    "alerts": {
+                      "description": "Alerts so far (open sessions).",
+                      "properties": {
+                        "count": {
+                          "type": "integer"
+                        },
+                        "lastAt": {
+                          "format": "date-time",
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "billedMinutes": {
+                      "description": "Always 0 while Live is free in the Beta.",
+                      "type": "integer"
+                    },
+                    "capabilities": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "caps": {
+                      "properties": {
+                        "idleTimeoutS": {
+                          "type": "integer"
+                        },
+                        "maxDurationS": {
+                          "type": "integer"
+                        },
+                        "maxSpendUsd": {
+                          "type": "number"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "endedReason": {
+                      "description": "Why it ended, once it did.",
+                      "enum": [
+                        "max_duration",
+                        "max_spend",
+                        "idle",
+                        "user",
+                        "start_failed",
+                        "unavailable"
+                      ]
+                    },
+                    "secondsOpen": {
+                      "type": "integer"
+                    },
+                    "sessionId": {
+                      "type": "string"
+                    },
+                    "sourceKind": {
+                      "description": "Always `camera` through the API.",
+                      "enum": [
+                        "camera"
+                      ]
+                    },
+                    "spendUsd": {
+                      "description": "What the session cost so far (answers and alert checks), at most `caps.maxSpendUsd`.",
+                      "type": "number"
+                    },
+                    "startedAt": {
+                      "format": "date-time",
+                      "type": "string"
+                    },
+                    "status": {
+                      "enum": [
+                        "open",
+                        "ended"
+                      ]
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The session."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No key, or a key that is not valid."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`insufficient_scope`: the key lacks `watches:write` (start, ask, stop) or `watches:read` (reads)."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`not_found`: no such session of yours (another account's session answers the same)."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "watches:read"
+            ]
+          }
+        ],
+        "summary": "One Live session: `status`, `caps`, `spendUsd`, `billedMinutes` and, once it ended, `endedReason`. Reads still work while Live is switched off.",
+        "tags": [
+          "live"
+        ],
+        "x-percia-scopes": [
+          "watches:read"
+        ]
+      }
+    },
+    "/live/sessions/{id}/ask": {
+      "post": {
+        "operationId": "askLiveSession",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "question": "How many people are in the room?"
+              },
+              "schema": {
+                "properties": {
+                  "question": {
+                    "description": "What to ask about what the camera sees now (1 to 500 characters).",
+                    "maxLength": 500,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "question"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "answer": "Two people are sitting at the table.",
+                  "costUsd": 0.0123,
+                  "keyframeId": "kf_91ab",
+                  "keyframeUrl": "https://app.example.com/api/live/evidence/kf_91ab?s=ls_5b1e9c0f3a7d4e2c8a6b0d9e1f2a3c4d&exp=1796465400&sig=..."
+                },
+                "schema": {
+                  "properties": {
+                    "answer": {
+                      "type": "string"
+                    },
+                    "costUsd": {
+                      "description": "The session's spend so far.",
+                      "type": "number"
+                    },
+                    "keyframeId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "keyframeUrl": {
+                      "description": "Signed link, ten minutes.",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "`{answer, keyframeId, keyframeUrl, costUsd}`."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`invalid_request`: a question of 1 to 500 characters is needed."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No key, or a key that is not valid."
+          },
+          "402": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "payment_required: the last payment failed and the 48-hour grace is over. Body: error.code payment_required, paymentState blocked, billingUrl. Reads still work. Tell the person to update their payment method on the Billing page; do not retry."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`insufficient_scope`: the key lacks `watches:write` (start, ask, stop) or `watches:read` (reads)."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`not_found`: no such session of yours (another account's session answers the same)."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`session_ended` (`endedReason`): the session is over; start a new one."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`live_limit` (`which`: daily_spend or session_spend)."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": {
+                    "code": "live_starting",
+                    "message": "Live is still starting. Try again in a few seconds."
+                  },
+                  "message": "Live is still starting. Try again in a few seconds."
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`live_starting`: the session is still starting (first 90 seconds), try again in a few seconds; `live_disabled`; or `live_unavailable`."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "watches:write"
+            ]
+          }
+        ],
+        "summary": "Ask a question about what the camera sees now. Answers in a few seconds with the picture it looked at. Counts as activity.",
+        "tags": [
+          "live"
+        ],
+        "x-percia-scopes": [
+          "watches:write"
+        ]
+      }
+    },
+    "/live/sessions/{id}/events": {
+      "get": {
+        "operationId": "listLiveSessionEvents",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The `seq` of the last event you saw; 0 or absent = from the start.",
+            "in": "query",
+            "name": "after",
+            "required": false,
+            "schema": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "events": [
+                    {
+                      "at": "2026-12-05T10:00:50.000Z",
+                      "clipUrl": null,
+                      "keyframeUrl": "https://app.example.com/api/live/evidence/kf_91ab?s=ls_5b1e9c0f3a7d4e2c8a6b0d9e1f2a3c4d&exp=1796465400&sig=...",
+                      "seq": 1,
+                      "text": "Two people are sitting at the table.",
+                      "type": "live.answer"
+                    },
+                    {
+                      "at": "2026-12-05T10:02:10.000Z",
+                      "clipUrl": "https://app.example.com/api/live/evidence/clip_92cd?s=ls_5b1e9c0f3a7d4e2c8a6b0d9e1f2a3c4d&exp=1796465400&sig=...",
+                      "conditionId": "c1",
+                      "keyframeUrl": "https://app.example.com/api/live/evidence/kf_92cd?s=ls_5b1e9c0f3a7d4e2c8a6b0d9e1f2a3c4d&exp=1796465400&sig=...",
+                      "seq": 2,
+                      "text": "A person is at the front door.",
+                      "type": "live.alert"
+                    }
+                  ]
+                },
+                "schema": {
+                  "properties": {
+                    "events": {
+                      "items": {
+                        "properties": {
+                          "at": {
+                            "format": "date-time",
+                            "type": "string"
+                          },
+                          "clipUrl": {
+                            "description": "A signed link to the 4 second alert clip (MP4, byte ranges), valid ten minutes.",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "conditionId": {
+                            "type": "string"
+                          },
+                          "keyframeUrl": {
+                            "description": "A signed link to the picture (JPEG), valid ten minutes; no credential needed.",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "seq": {
+                            "description": "Pass the last one you saw as `after`.",
+                            "type": "integer"
+                          },
+                          "text": {
+                            "description": "The answer, the alert text or the reason the session ended.",
+                            "type": "string"
+                          },
+                          "type": {
+                            "enum": [
+                              "live.answer",
+                              "live.item",
+                              "live.alert",
+                              "live.budget_warning",
+                              "live.ended"
+                            ]
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "`{events: [Event]}`, in order."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No key, or a key that is not valid."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`insufficient_scope`: the key lacks `watches:write` (start, ask, stop) or `watches:read` (reads)."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`not_found`: no such session of yours (another account's session answers the same)."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "watches:read"
+            ]
+          }
+        ],
+        "summary": "What happened in a session after `after` (0 = from the start): answers, alerts with a keyframe and clip link, and `live.ended`. Poll every 2 seconds while open; each poll counts as activity for the idle timeout. After the end it answers one `live.ended` event.",
+        "tags": [
+          "live"
+        ],
+        "x-percia-scopes": [
+          "watches:read"
+        ]
+      }
+    },
+    "/live/sessions/{id}/stop": {
+      "post": {
+        "operationId": "stopLiveSession",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "billedMinutes": 0,
+                  "ended": true,
+                  "spendUsd": 0.0123
+                },
+                "schema": {
+                  "properties": {
+                    "billedMinutes": {
+                      "type": "integer"
+                    },
+                    "ended": {
+                      "type": "boolean"
+                    },
+                    "spendUsd": {
+                      "type": "number"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "`{ended: true, billedMinutes, spendUsd}`."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No key, or a key that is not valid."
+          },
+          "402": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "payment_required: the last payment failed and the 48-hour grace is over. Body: error.code payment_required, paymentState blocked, billingUrl. Reads still work. Tell the person to update their payment method on the Billing page; do not retry."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`insufficient_scope`: the key lacks `watches:write` (start, ask, stop) or `watches:read` (reads)."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "`not_found`: no such session of yours (another account's session answers the same)."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "watches:write"
+            ]
+          }
+        ],
+        "summary": "Stop a session now. Safe to repeat. Always stop a session you are done with: it frees the account's open-session slot.",
+        "tags": [
+          "live"
+        ],
+        "x-percia-scopes": [
+          "watches:write"
+        ]
       }
     },
     "/me": {
@@ -19983,6 +21003,10 @@
     {
       "description": "Alert destinations (Slack, Discord, Telegram, Home Assistant, IFTTT, webhooks) and the rules that attach them to watches.",
       "name": "integrations"
+    },
+    {
+      "description": "Live (Beta): a short session on one of your cameras. Start it, ask what the camera sees now, get alerts with a picture and a clip, stop it. Cameras only; the browser-frames source is app-only.",
+      "name": "live"
     }
   ]
 }
