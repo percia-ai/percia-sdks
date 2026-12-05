@@ -1,5 +1,7 @@
 # @percia/sdk
 
+Docs: <https://percia.ai/docs>
+
 TypeScript SDK for the [Percia](https://percia.ai) API. Typed, fetch-only (Node 20+, Cloudflare Workers, Deno, Bun, browsers), ESM and CJS.
 
 Install: `npm install @percia/sdk` (<https://www.npmjs.com/package/@percia/sdk>).

@@ -1,5 +1,7 @@
 # Webhook receiver: Cloudflare Worker
 
+Webhook docs: <https://percia.ai/docs/webhooks>
+
 Web Crypto only (`crypto.subtle`), so the same code runs on Workers, Deno, Bun and other edge runtimes. HMAC is checked with `crypto.subtle.verify`, which is constant time.
 
 ```bash

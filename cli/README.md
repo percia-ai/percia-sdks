@@ -1,5 +1,7 @@
 # @percia/cli
 
+Docs: <https://percia.ai/docs>
+
 The `percia` command line, built on [`@percia/sdk`](../typescript). Node 20+.
 
 Install: `npm install -g @percia/cli` (<https://www.npmjs.com/package/@percia/cli>).

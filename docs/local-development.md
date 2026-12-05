@@ -1,5 +1,7 @@
 # Receive webhooks without a public URL (`percia listen`)
 
+Webhook docs: <https://percia.ai/docs/webhooks>
+
 Percia delivers a webhook by calling a **public https** address from its servers; it refuses private, loopback and link-local targets. A server on your laptop or in CI cannot receive real deliveries, and a tunnel (ngrok, cloudflared) is one more thing to run.
 
 `percia listen` removes the tunnel for development and tests. It follows the **developer event feed**, `GET /api/events/stream` (Server-Sent Events, authenticated with the API key you already have), and POSTs every event to a local URL, **signed like a real delivery**. Your receiver verifies it with the code you will run in production.

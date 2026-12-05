@@ -1,5 +1,7 @@
 # Webhook receiver: Go (standard library)
 
+Webhook docs: <https://percia.ai/docs/webhooks>
+
 ```bash
 PERCIA_WEBHOOK_SECRET=whsec_... go run .     # :3000/hooks/percia
 go test ./...                                 # offline: 23 tests (20 shared vectors in testdata/vectors.json)

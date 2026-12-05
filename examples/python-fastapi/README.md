@@ -1,5 +1,7 @@
 # Webhook receiver: Python + FastAPI
 
+Webhook docs: <https://percia.ai/docs/webhooks>
+
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 PERCIA_WEBHOOK_SECRET=whsec_... .venv/bin/uvicorn main:app --port 3000

@@ -7,6 +7,8 @@
 
 # percia-sdks
 
+Docs: <https://percia.ai/docs>
+
 Official SDKs, CLI and OpenAPI spec for the [Percia](https://www.percia.ai) API. Percia 1.0 watches cameras (a phone, a tablet, a computer or any video URL) for a goal you write in plain language and tells you when it is met.
 
 Everything here is generated from one OpenAPI document (`spec/openapi.json`, the same one served at <https://playground.percia.ai/api/openapi.json>) plus a small hand-written layer per language.
@@ -34,7 +36,8 @@ Packages: [`@percia/sdk`](https://www.npmjs.com/package/@percia/sdk) · [`@perci
 ## Links
 
 - Website: <https://www.percia.ai>
-- API docs: <https://playground.percia.ai/docs/>
+- Docs: <https://percia.ai/docs>
+- Quickstart: <https://percia.ai/docs/quickstart> · API reference: <https://percia.ai/docs/api> · SDKs: <https://percia.ai/docs/sdks>
 - Using Percia from a coding agent: <https://playground.percia.ai/coding-agents>
 - OpenAPI document: <https://playground.percia.ai/api/openapi.json>
 - LLM-readable summary: <https://playground.percia.ai/llms.txt>

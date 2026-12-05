@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Email **support@velvee.ai** with the subject "Security: percia-sdks". Please include what you found, the affected package and version, and steps to reproduce. Do not open a public issue for a vulnerability.
+Email **support@percia.ai** with the subject "Security: percia-sdks". Please include what you found, the affected package and version, and steps to reproduce. Do not open a public issue for a vulnerability.
 
 We aim to acknowledge a report within 3 business days and will keep you updated until it is resolved.
 
