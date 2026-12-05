@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Synced with the live API document of 2026-12-05 (165 operations): new reads on your own watches (any account, `watches:read`): `getWatchState`, `getWatchStatistics`, `getWatchGaps`, `getWatchCapabilities`, `getWatchEpisode`, `getWatchProofs` and `getEventProof` (`GET /watches/{id}/state` and siblings). A watch whose engine does not report a kind answers `available: false` with a `reason`. Generated only; no release is cut by this change.
+
 ## 0.3.6 (2026-12-04)
 
 - `client.watches.create(body, engine="preview-211")` (sync and async) sends the optional `engine` field; `percia.engine_of(watch)` returns `EngineInfo(line, running, release)`. README: "Choosing an engine".

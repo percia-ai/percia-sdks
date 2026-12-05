@@ -294,6 +294,7 @@ from .get_credits_response_200_grants_item import GetCreditsResponse200GrantsIte
 from .get_credits_response_200_redemptions_item import (
     GetCreditsResponse200RedemptionsItem,
 )
+from .get_event_proof_response_200 import GetEventProofResponse200
 from .get_health_response_200 import GetHealthResponse200
 from .get_metrics_days import GetMetricsDays
 from .get_metrics_response_200 import GetMetricsResponse200
@@ -363,7 +364,11 @@ from .get_upload_response_200_status import GetUploadResponse200Status
 from .get_usage_response_200 import GetUsageResponse200
 from .get_usage_response_200_rows_item import GetUsageResponse200RowsItem
 from .get_usage_response_200_totals import GetUsageResponse200Totals
+from .get_watch_capabilities_response_200 import GetWatchCapabilitiesResponse200
 from .get_watch_draft_response_200 import GetWatchDraftResponse200
+from .get_watch_episode_response_200 import GetWatchEpisodeResponse200
+from .get_watch_gaps_response_200 import GetWatchGapsResponse200
+from .get_watch_proofs_response_200 import GetWatchProofsResponse200
 from .get_watch_quality_response_200 import GetWatchQualityResponse200
 from .get_watch_response_200 import GetWatchResponse200
 from .get_watch_response_200_advanced import GetWatchResponse200Advanced
@@ -410,6 +415,8 @@ from .get_watch_response_200_runtime import GetWatchResponse200Runtime
 from .get_watch_response_200_site_type_0 import GetWatchResponse200SiteType0
 from .get_watch_response_200_source_type import GetWatchResponse200SourceType
 from .get_watch_response_200_status import GetWatchResponse200Status
+from .get_watch_state_response_200 import GetWatchStateResponse200
+from .get_watch_statistics_response_200 import GetWatchStatisticsResponse200
 from .get_whoami_response_200 import GetWhoamiResponse200
 from .get_whoami_response_200_credential import GetWhoamiResponse200Credential
 from .hook import Hook
@@ -985,6 +992,7 @@ __all__ = (
     "GetCreditsResponse200",
     "GetCreditsResponse200GrantsItem",
     "GetCreditsResponse200RedemptionsItem",
+    "GetEventProofResponse200",
     "GetHealthResponse200",
     "GetMetricsDays",
     "GetMetricsResponse200",
@@ -1036,7 +1044,11 @@ __all__ = (
     "GetUsageResponse200",
     "GetUsageResponse200RowsItem",
     "GetUsageResponse200Totals",
+    "GetWatchCapabilitiesResponse200",
     "GetWatchDraftResponse200",
+    "GetWatchEpisodeResponse200",
+    "GetWatchGapsResponse200",
+    "GetWatchProofsResponse200",
     "GetWatchQualityResponse200",
     "GetWatchResponse200",
     "GetWatchResponse200Advanced",
@@ -1063,6 +1075,8 @@ __all__ = (
     "GetWatchResponse200SiteType0",
     "GetWatchResponse200SourceType",
     "GetWatchResponse200Status",
+    "GetWatchStateResponse200",
+    "GetWatchStatisticsResponse200",
     "GetWhoamiResponse200",
     "GetWhoamiResponse200Credential",
     "Hook",

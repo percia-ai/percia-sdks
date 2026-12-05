@@ -665,6 +665,10 @@ export type Watch = {
         reportedAt?: string | null;
         stalled?: boolean;
         state?: 'judging' | 'waiting_for_change' | 'no_video' | 'paused' | 'over_budget' | 'judge_unavailable' | 'starting' | 'not_running' | 'waiting_for_camera' | 'restarting' | 'unknown';
+        /**
+         * Only while state is starting: a sentence for people, "Starting. This usually takes under a minute.", or after about 2 minutes "Still starting. Busy right now, this can take a couple of minutes."
+         */
+        text?: string;
     };
     /**
      * Status of the newest event that is not pending. displayStatus comes from this, so a pending event does not hide a failed one.
@@ -6414,6 +6418,10 @@ export type CreateWatchResponses = {
             reportedAt?: string | null;
             stalled?: boolean;
             state?: 'judging' | 'waiting_for_change' | 'no_video' | 'paused' | 'over_budget' | 'judge_unavailable' | 'starting' | 'not_running' | 'waiting_for_camera' | 'restarting' | 'unknown';
+            /**
+             * Only while state is starting: a sentence for people, "Starting. This usually takes under a minute.", or after about 2 minutes "Still starting. Busy right now, this can take a couple of minutes."
+             */
+            text?: string;
         };
         /**
          * Status of the newest event that is not pending. displayStatus comes from this, so a pending event does not hide a failed one.
@@ -6657,6 +6665,10 @@ export type GetWatchResponses = {
             reportedAt?: string | null;
             stalled?: boolean;
             state?: 'judging' | 'waiting_for_change' | 'no_video' | 'paused' | 'over_budget' | 'judge_unavailable' | 'starting' | 'not_running' | 'waiting_for_camera' | 'restarting' | 'unknown';
+            /**
+             * Only while state is starting: a sentence for people, "Starting. This usually takes under a minute.", or after about 2 minutes "Still starting. Busy right now, this can take a couple of minutes."
+             */
+            text?: string;
         };
         /**
          * Status of the newest event that is not pending. displayStatus comes from this, so a pending event does not hide a failed one.
@@ -6879,6 +6891,39 @@ export type ListWatchActionsResponses = {
 };
 
 export type ListWatchActionsResponse = ListWatchActionsResponses[keyof ListWatchActionsResponses];
+
+export type GetWatchCapabilitiesData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/watches/{id}/capabilities';
+};
+
+export type GetWatchCapabilitiesErrors = {
+    /**
+     * Not signed in.
+     */
+    401: Error;
+    /**
+     * No such watch of yours.
+     */
+    404: Error;
+};
+
+export type GetWatchCapabilitiesError = GetWatchCapabilitiesErrors[keyof GetWatchCapabilitiesErrors];
+
+export type GetWatchCapabilitiesResponses = {
+    /**
+     * `{engine, release, capabilities: [{name, available, reason?}]}`. On a watch whose engine does not report this: `available: false` with `reason` (`not_supported_on_engine`, `no_report_yet`), never an error.
+     */
+    200: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetWatchCapabilitiesResponse = GetWatchCapabilitiesResponses[keyof GetWatchCapabilitiesResponses];
 
 export type ListDatasetClipsData = {
     body?: never;
@@ -7402,6 +7447,39 @@ export type GetDatasetClipThumbResponses = {
     200: unknown;
 };
 
+export type GetWatchEpisodeData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/watches/{id}/episode';
+};
+
+export type GetWatchEpisodeErrors = {
+    /**
+     * Not signed in.
+     */
+    401: Error;
+    /**
+     * No such watch of yours.
+     */
+    404: Error;
+};
+
+export type GetWatchEpisodeError = GetWatchEpisodeErrors[keyof GetWatchEpisodeErrors];
+
+export type GetWatchEpisodeResponses = {
+    /**
+     * `{available, reason?, episode}`. On a watch whose engine does not report this: `available: false` with `reason` (`not_supported_on_engine`, `no_report_yet`), never an error.
+     */
+    200: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetWatchEpisodeResponse = GetWatchEpisodeResponses[keyof GetWatchEpisodeResponses];
+
 export type ListWatchEventsData = {
     body?: never;
     path: {
@@ -7622,6 +7700,73 @@ export type GetEventKeyframeLinkResponses = {
 };
 
 export type GetEventKeyframeLinkResponse = GetEventKeyframeLinkResponses[keyof GetEventKeyframeLinkResponses];
+
+export type GetEventProofData = {
+    body?: never;
+    path: {
+        id: string;
+        eventId: string;
+    };
+    query?: never;
+    url: '/watches/{id}/events/{eventId}/proof';
+};
+
+export type GetEventProofErrors = {
+    /**
+     * Not signed in.
+     */
+    401: Error;
+    /**
+     * No such watch of yours.
+     */
+    404: Error;
+};
+
+export type GetEventProofError = GetEventProofErrors[keyof GetEventProofErrors];
+
+export type GetEventProofResponses = {
+    /**
+     * The proof for the event; empty lists when no requirement covers it. On a watch whose engine does not report this: `available: false` with `reason` (`not_supported_on_engine`, `no_report_yet`), never an error.
+     */
+    200: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetEventProofResponse = GetEventProofResponses[keyof GetEventProofResponses];
+
+export type GetWatchGapsData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/watches/{id}/gaps';
+};
+
+export type GetWatchGapsErrors = {
+    /**
+     * Not signed in.
+     */
+    401: Error;
+    /**
+     * No such watch of yours.
+     */
+    404: Error;
+};
+
+export type GetWatchGapsError = GetWatchGapsErrors[keyof GetWatchGapsErrors];
+
+export type GetWatchGapsResponses = {
+    /**
+     * `{available, reason?, asOf, stale, gaps}`. On a watch whose engine does not report this: `available: false` with `reason` (`not_supported_on_engine`, `no_report_yet`), never an error.
+     */
+    200: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetWatchGapsResponse = GetWatchGapsResponses[keyof GetWatchGapsResponses];
 
 export type ListWatchIntegrationsData = {
     body?: never;
@@ -7844,6 +7989,39 @@ export type ReportMissResponses = {
 
 export type ReportMissResponse = ReportMissResponses[keyof ReportMissResponses];
 
+export type GetWatchProofsData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/watches/{id}/proofs';
+};
+
+export type GetWatchProofsErrors = {
+    /**
+     * Not signed in.
+     */
+    401: Error;
+    /**
+     * No such watch of yours.
+     */
+    404: Error;
+};
+
+export type GetWatchProofsError = GetWatchProofsErrors[keyof GetWatchProofsErrors];
+
+export type GetWatchProofsResponses = {
+    /**
+     * `{available, reason?, proofs, unprovable}`. On a watch whose engine does not report this: `available: false` with `reason` (`not_supported_on_engine`, `no_report_yet`), never an error.
+     */
+    200: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetWatchProofsResponse = GetWatchProofsResponses[keyof GetWatchProofsResponses];
+
 export type GetWatchQualityData = {
     body?: never;
     path: {
@@ -7918,6 +8096,72 @@ export type RotateWatchSecretResponses = {
 };
 
 export type RotateWatchSecretResponse = RotateWatchSecretResponses[keyof RotateWatchSecretResponses];
+
+export type GetWatchStateData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/watches/{id}/state';
+};
+
+export type GetWatchStateErrors = {
+    /**
+     * Not signed in.
+     */
+    401: Error;
+    /**
+     * No such watch of yours.
+     */
+    404: Error;
+};
+
+export type GetWatchStateError = GetWatchStateErrors[keyof GetWatchStateErrors];
+
+export type GetWatchStateResponses = {
+    /**
+     * `{available, reason?, asOf, stale, rows: [{conditionId, value, ...}]}`; `available: false` on a line without `state`. On a watch whose engine does not report this: `available: false` with `reason` (`not_supported_on_engine`, `no_report_yet`), never an error.
+     */
+    200: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetWatchStateResponse = GetWatchStateResponses[keyof GetWatchStateResponses];
+
+export type GetWatchStatisticsData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/watches/{id}/statistics';
+};
+
+export type GetWatchStatisticsErrors = {
+    /**
+     * Not signed in.
+     */
+    401: Error;
+    /**
+     * No such watch of yours.
+     */
+    404: Error;
+};
+
+export type GetWatchStatisticsError = GetWatchStatisticsErrors[keyof GetWatchStatisticsErrors];
+
+export type GetWatchStatisticsResponses = {
+    /**
+     * `{available, reason?, asOf, stale, rows}`: counts carry observed and unobserved seconds; a number over a gap is "at least". On a watch whose engine does not report this: `available: false` with `reason` (`not_supported_on_engine`, `no_report_yet`), never an error.
+     */
+    200: {
+        [key: string]: unknown;
+    };
+};
+
+export type GetWatchStatisticsResponse = GetWatchStatisticsResponses[keyof GetWatchStatisticsResponses];
 
 export type TestWatchDeliveryData = {
     body?: never;

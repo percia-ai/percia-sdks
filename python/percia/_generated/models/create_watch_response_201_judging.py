@@ -55,6 +55,8 @@ class CreateWatchResponse201Judging:
             reported_at (Union[None, Unset, datetime.datetime]): When the container last reported (about every 30 s).
             stalled (Union[Unset, bool]):
             state (Union[Unset, CreateWatchResponse201JudgingState]):
+            text (Union[Unset, str]): Only while state is starting: a sentence for people, "Starting. This usually takes
+                under a minute.", or after about 2 minutes "Still starting. Busy right now, this can take a couple of minutes."
     """
 
     could_not_check: Union[Unset, list["CreateWatchResponse201JudgingCouldNotCheckItem"]] = UNSET
@@ -69,6 +71,7 @@ class CreateWatchResponse201Judging:
     reported_at: Union[None, Unset, datetime.datetime] = UNSET
     stalled: Union[Unset, bool] = UNSET
     state: Union[Unset, CreateWatchResponse201JudgingState] = UNSET
+    text: Union[Unset, str] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -147,6 +150,8 @@ class CreateWatchResponse201Judging:
         if not isinstance(self.state, Unset):
             state = self.state.value
 
+        text = self.text
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -174,6 +179,8 @@ class CreateWatchResponse201Judging:
             field_dict["stalled"] = stalled
         if state is not UNSET:
             field_dict["state"] = state
+        if text is not UNSET:
+            field_dict["text"] = text
 
         return field_dict
 
@@ -317,6 +324,8 @@ class CreateWatchResponse201Judging:
         else:
             state = CreateWatchResponse201JudgingState(_state)
 
+        text = d.pop("text", UNSET)
+
         create_watch_response_201_judging = cls(
             could_not_check=could_not_check,
             frames_received=frames_received,
@@ -330,6 +339,7 @@ class CreateWatchResponse201Judging:
             reported_at=reported_at,
             stalled=stalled,
             state=state,
+            text=text,
         )
 
         create_watch_response_201_judging.additional_properties = d
