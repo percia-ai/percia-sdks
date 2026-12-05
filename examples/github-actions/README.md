@@ -1,5 +1,7 @@
 # GitHub Actions examples
 
+Webhook docs: <https://percia.ai/docs/webhooks>
+
 | File | What it does |
 |---|---|
 | `percia-smoke.yml` | Daily (and manual) check of `GET /api/events` for the last 24 hours: fails on any `deliveryStatus: "failed"` event, and on zero events when `require_events` is true. Needs secret `PERCIA_API_KEY` (scope `events:read`). |

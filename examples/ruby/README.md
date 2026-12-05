@@ -1,5 +1,7 @@
 # Webhook verifier: Ruby
 
+Webhook docs: <https://percia.ai/docs/webhooks>
+
 `percia_verify.rb` needs only `openssl`. `server.rb` is a tiny WEBrick receiver (`bundle install` for the webrick gem); in Rails or Rack read `request.body.read` and call `PerciaVerify.verify!(raw, request.env["HTTP_PERCIA_SIGNATURE"], secret)`. Do not use `params`: it has been parsed.
 
 ```bash

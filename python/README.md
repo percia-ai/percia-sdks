@@ -1,5 +1,7 @@
 # percia (Python SDK)
 
+Docs: <https://percia.ai/docs>
+
 Python client for the [Percia](https://percia.ai) API: create watches on cameras and video URLs, read events, pair phone cameras, connect alert destinations, register REST hooks, and verify signed webhook deliveries.
 
 * Sync (`Percia`) and async (`AsyncPercia`) clients on `httpx`, fully type hinted (`py.typed`), Python 3.9+.
@@ -118,7 +120,7 @@ except WebhookSignatureError as e:
     print(e.code)    # malformed | stale_timestamp | mismatch
 ```
 
-The scheme is exactly [Percia webhook docs](https://playground.percia.ai/docs/): `Percia-Signature: t=<unix>,v1=<hex HMAC-SHA256 of "<t>.<raw body>">`, constant-time compare, 300 s replay window in both directions. It also verifies REST-hook deliveries (`client.hooks`) with the hook's `secret`. Deduplicate on the payload `id`: delivery is at least once.
+The scheme is exactly [Percia webhook docs](https://percia.ai/docs/webhooks): `Percia-Signature: t=<unix>,v1=<hex HMAC-SHA256 of "<t>.<raw body>">`, constant-time compare, 300 s replay window in both directions. It also verifies REST-hook deliveries (`client.hooks`) with the hook's `secret`. Deduplicate on the payload `id`: delivery is at least once.
 
 ### Escape hatch
 

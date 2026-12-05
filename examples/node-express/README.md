@@ -1,5 +1,7 @@
 # Webhook receiver: Node + Express
 
+Webhook docs: <https://percia.ai/docs/webhooks>
+
 ```bash
 cp .env.example .env     # then edit; or just export the variable
 npm install
