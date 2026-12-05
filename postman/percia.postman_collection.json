@@ -585,6 +585,108 @@
           "response": []
         },
         {
+          "name": "Which engine features this watch's engine line offers",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "var okCodes = [200];",
+                  "pm.test(\"status is a documented success code (\" + okCodes.join(\"/\") + \")\", function () {",
+                  "  if (okCodes.indexOf(pm.response.code) === -1) throw new Error(\"got \" + pm.response.code);",
+                  "});",
+                  "var body = null;",
+                  "try { body = pm.response.json(); } catch (e) { body = null; }",
+                  "pm.test(\"body is JSON\", function () {",
+                  "  if (body === null) throw new Error(\"response body is not JSON\");",
+                  "});",
+                  "pm.test(\"errors use the shared envelope\", function () {",
+                  "  if (pm.response.code < 400) return;",
+                  "  var e = null; try { e = pm.response.json(); } catch (x) { e = null; }",
+                  "  if (!e || typeof e.message !== \"string\") throw new Error(\"missing message\");",
+                  "  if (e.error && typeof e.error.code !== \"string\") throw new Error(\"missing error.code\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/watches/{{watchId}}/capabilities",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "watches",
+                "{{watchId}}",
+                "capabilities"
+              ]
+            },
+            "description": "operationId: getWatchCapabilities\n\nWhich engine features this watch's engine line offers\n\nScopes: watches:read."
+          },
+          "response": []
+        },
+        {
+          "name": "Tell-me-once episode state",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "var okCodes = [200];",
+                  "pm.test(\"status is a documented success code (\" + okCodes.join(\"/\") + \")\", function () {",
+                  "  if (okCodes.indexOf(pm.response.code) === -1) throw new Error(\"got \" + pm.response.code);",
+                  "});",
+                  "var body = null;",
+                  "try { body = pm.response.json(); } catch (e) { body = null; }",
+                  "pm.test(\"body is JSON\", function () {",
+                  "  if (body === null) throw new Error(\"response body is not JSON\");",
+                  "});",
+                  "pm.test(\"errors use the shared envelope\", function () {",
+                  "  if (pm.response.code < 400) return;",
+                  "  var e = null; try { e = pm.response.json(); } catch (x) { e = null; }",
+                  "  if (!e || typeof e.message !== \"string\") throw new Error(\"missing message\");",
+                  "  if (e.error && typeof e.error.code !== \"string\") throw new Error(\"missing error.code\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/watches/{{watchId}}/episode",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "watches",
+                "{{watchId}}",
+                "episode"
+              ]
+            },
+            "description": "operationId: getWatchEpisode\n\nTell-me-once episode state\n\nScopes: watches:read."
+          },
+          "response": []
+        },
+        {
           "name": "Page through a watch's events, newest first",
           "event": [
             {
@@ -657,6 +759,161 @@
           "response": []
         },
         {
+          "name": "The proof behind one event",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "var okCodes = [200];",
+                  "pm.test(\"status is a documented success code (\" + okCodes.join(\"/\") + \")\", function () {",
+                  "  if (okCodes.indexOf(pm.response.code) === -1) throw new Error(\"got \" + pm.response.code);",
+                  "});",
+                  "var body = null;",
+                  "try { body = pm.response.json(); } catch (e) { body = null; }",
+                  "pm.test(\"body is JSON\", function () {",
+                  "  if (body === null) throw new Error(\"response body is not JSON\");",
+                  "});",
+                  "pm.test(\"errors use the shared envelope\", function () {",
+                  "  if (pm.response.code < 400) return;",
+                  "  var e = null; try { e = pm.response.json(); } catch (x) { e = null; }",
+                  "  if (!e || typeof e.message !== \"string\") throw new Error(\"missing message\");",
+                  "  if (e.error && typeof e.error.code !== \"string\") throw new Error(\"missing error.code\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/watches/{{watchId}}/events/{{eventId}}/proof",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "watches",
+                "{{watchId}}",
+                "events",
+                "{{eventId}}",
+                "proof"
+              ]
+            },
+            "description": "operationId: getEventProof\n\nThe proof behind one event\n\nScopes: watches:read."
+          },
+          "response": []
+        },
+        {
+          "name": "Time the engine could not check",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "var okCodes = [200];",
+                  "pm.test(\"status is a documented success code (\" + okCodes.join(\"/\") + \")\", function () {",
+                  "  if (okCodes.indexOf(pm.response.code) === -1) throw new Error(\"got \" + pm.response.code);",
+                  "});",
+                  "var body = null;",
+                  "try { body = pm.response.json(); } catch (e) { body = null; }",
+                  "pm.test(\"body is JSON\", function () {",
+                  "  if (body === null) throw new Error(\"response body is not JSON\");",
+                  "});",
+                  "pm.test(\"errors use the shared envelope\", function () {",
+                  "  if (pm.response.code < 400) return;",
+                  "  var e = null; try { e = pm.response.json(); } catch (x) { e = null; }",
+                  "  if (!e || typeof e.message !== \"string\") throw new Error(\"missing message\");",
+                  "  if (e.error && typeof e.error.code !== \"string\") throw new Error(\"missing error.code\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/watches/{{watchId}}/gaps",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "watches",
+                "{{watchId}}",
+                "gaps"
+              ]
+            },
+            "description": "operationId: getWatchGaps\n\nTime the engine could not check\n\nScopes: watches:read."
+          },
+          "response": []
+        },
+        {
+          "name": "Proofs of the watch's requirements",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "var okCodes = [200];",
+                  "pm.test(\"status is a documented success code (\" + okCodes.join(\"/\") + \")\", function () {",
+                  "  if (okCodes.indexOf(pm.response.code) === -1) throw new Error(\"got \" + pm.response.code);",
+                  "});",
+                  "var body = null;",
+                  "try { body = pm.response.json(); } catch (e) { body = null; }",
+                  "pm.test(\"body is JSON\", function () {",
+                  "  if (body === null) throw new Error(\"response body is not JSON\");",
+                  "});",
+                  "pm.test(\"errors use the shared envelope\", function () {",
+                  "  if (pm.response.code < 400) return;",
+                  "  var e = null; try { e = pm.response.json(); } catch (x) { e = null; }",
+                  "  if (!e || typeof e.message !== \"string\") throw new Error(\"missing message\");",
+                  "  if (e.error && typeof e.error.code !== \"string\") throw new Error(\"missing error.code\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/watches/{{watchId}}/proofs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "watches",
+                "{{watchId}}",
+                "proofs"
+              ]
+            },
+            "description": "operationId: getWatchProofs\n\nProofs of the watch's requirements\n\nScopes: watches:read."
+          },
+          "response": []
+        },
+        {
           "name": "Rotate the webhook signing secret (the old one stops working at once)",
           "event": [
             {
@@ -705,6 +962,108 @@
               ]
             },
             "description": "operationId: rotateWatchSecret\n\nRotate the webhook signing secret (the old one stops working at once)\n\nScopes: watches:write, watches:delete.\n\nDestructive: also needs watches:delete (unless noted in the API description)."
+          },
+          "response": []
+        },
+        {
+          "name": "Live state of each condition",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "var okCodes = [200];",
+                  "pm.test(\"status is a documented success code (\" + okCodes.join(\"/\") + \")\", function () {",
+                  "  if (okCodes.indexOf(pm.response.code) === -1) throw new Error(\"got \" + pm.response.code);",
+                  "});",
+                  "var body = null;",
+                  "try { body = pm.response.json(); } catch (e) { body = null; }",
+                  "pm.test(\"body is JSON\", function () {",
+                  "  if (body === null) throw new Error(\"response body is not JSON\");",
+                  "});",
+                  "pm.test(\"errors use the shared envelope\", function () {",
+                  "  if (pm.response.code < 400) return;",
+                  "  var e = null; try { e = pm.response.json(); } catch (x) { e = null; }",
+                  "  if (!e || typeof e.message !== \"string\") throw new Error(\"missing message\");",
+                  "  if (e.error && typeof e.error.code !== \"string\") throw new Error(\"missing error.code\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/watches/{{watchId}}/state",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "watches",
+                "{{watchId}}",
+                "state"
+              ]
+            },
+            "description": "operationId: getWatchState\n\nLive state of each condition\n\nScopes: watches:read."
+          },
+          "response": []
+        },
+        {
+          "name": "Counts over observed time",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "var okCodes = [200];",
+                  "pm.test(\"status is a documented success code (\" + okCodes.join(\"/\") + \")\", function () {",
+                  "  if (okCodes.indexOf(pm.response.code) === -1) throw new Error(\"got \" + pm.response.code);",
+                  "});",
+                  "var body = null;",
+                  "try { body = pm.response.json(); } catch (e) { body = null; }",
+                  "pm.test(\"body is JSON\", function () {",
+                  "  if (body === null) throw new Error(\"response body is not JSON\");",
+                  "});",
+                  "pm.test(\"errors use the shared envelope\", function () {",
+                  "  if (pm.response.code < 400) return;",
+                  "  var e = null; try { e = pm.response.json(); } catch (x) { e = null; }",
+                  "  if (!e || typeof e.message !== \"string\") throw new Error(\"missing message\");",
+                  "  if (e.error && typeof e.error.code !== \"string\") throw new Error(\"missing error.code\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/watches/{{watchId}}/statistics",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "watches",
+                "{{watchId}}",
+                "statistics"
+              ]
+            },
+            "description": "operationId: getWatchStatistics\n\nCounts over observed time\n\nScopes: watches:read."
           },
           "response": []
         },

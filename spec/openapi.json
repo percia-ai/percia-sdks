@@ -1780,6 +1780,10 @@
                   "restarting",
                   "unknown"
                 ]
+              },
+              "text": {
+                "description": "Only while state is starting: a sentence for people, \"Starting. This usually takes under a minute.\", or after about 2 minutes \"Still starting. Busy right now, this can take a couple of minutes.\"",
+                "type": "string"
               }
             },
             "type": "object"
@@ -14512,6 +14516,10 @@
                             "restarting",
                             "unknown"
                           ]
+                        },
+                        "text": {
+                          "description": "Only while state is starting: a sentence for people, \"Starting. This usually takes under a minute.\", or after about 2 minutes \"Still starting. Busy right now, this can take a couple of minutes.\"",
+                          "type": "string"
                         }
                       },
                       "type": "object"
@@ -15157,6 +15165,10 @@
                             "restarting",
                             "unknown"
                           ]
+                        },
+                        "text": {
+                          "description": "Only while state is starting: a sentence for people, \"Starting. This usually takes under a minute.\", or after about 2 minutes \"Still starting. Busy right now, this can take a couple of minutes.\"",
+                          "type": "string"
                         }
                       },
                       "type": "object"
@@ -15778,6 +15790,68 @@
         ],
         "x-percia-scopes": [
           "events:read"
+        ]
+      }
+    },
+    "/watches/{id}/capabilities": {
+      "get": {
+        "operationId": "getWatchCapabilities",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object"
+                }
+              }
+            },
+            "description": "`{engine, release, capabilities: [{name, available, reason?}]}`. On a watch whose engine does not report this: `available: false` with `reason` (`not_supported_on_engine`, `no_report_yet`), never an error."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not signed in."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No such watch of yours."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "watches:read"
+            ]
+          }
+        ],
+        "summary": "Which engine features this watch's engine line offers",
+        "tags": [
+          "watches"
+        ],
+        "x-percia-scopes": [
+          "watches:read"
         ]
       }
     },
@@ -17158,6 +17232,68 @@
         ]
       }
     },
+    "/watches/{id}/episode": {
+      "get": {
+        "operationId": "getWatchEpisode",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object"
+                }
+              }
+            },
+            "description": "`{available, reason?, episode}`. On a watch whose engine does not report this: `available: false` with `reason` (`not_supported_on_engine`, `no_report_yet`), never an error."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not signed in."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No such watch of yours."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "watches:read"
+            ]
+          }
+        ],
+        "summary": "Tell-me-once episode state",
+        "tags": [
+          "watches"
+        ],
+        "x-percia-scopes": [
+          "watches:read"
+        ]
+      }
+    },
     "/watches/{id}/events": {
       "get": {
         "operationId": "listWatchEvents",
@@ -17691,6 +17827,138 @@
         ],
         "x-percia-scopes": [
           "events:read"
+        ]
+      }
+    },
+    "/watches/{id}/events/{eventId}/proof": {
+      "get": {
+        "operationId": "getEventProof",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "eventId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The proof for the event; empty lists when no requirement covers it. On a watch whose engine does not report this: `available: false` with `reason` (`not_supported_on_engine`, `no_report_yet`), never an error."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not signed in."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No such watch of yours."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "watches:read"
+            ]
+          }
+        ],
+        "summary": "The proof behind one event",
+        "tags": [
+          "watches"
+        ],
+        "x-percia-scopes": [
+          "watches:read"
+        ]
+      }
+    },
+    "/watches/{id}/gaps": {
+      "get": {
+        "operationId": "getWatchGaps",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object"
+                }
+              }
+            },
+            "description": "`{available, reason?, asOf, stale, gaps}`. On a watch whose engine does not report this: `available: false` with `reason` (`not_supported_on_engine`, `no_report_yet`), never an error."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not signed in."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No such watch of yours."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "watches:read"
+            ]
+          }
+        ],
+        "summary": "Time the engine could not check",
+        "tags": [
+          "watches"
+        ],
+        "x-percia-scopes": [
+          "watches:read"
         ]
       }
     },
@@ -18228,6 +18496,68 @@
         ]
       }
     },
+    "/watches/{id}/proofs": {
+      "get": {
+        "operationId": "getWatchProofs",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object"
+                }
+              }
+            },
+            "description": "`{available, reason?, proofs, unprovable}`. On a watch whose engine does not report this: `available: false` with `reason` (`not_supported_on_engine`, `no_report_yet`), never an error."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not signed in."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No such watch of yours."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "watches:read"
+            ]
+          }
+        ],
+        "summary": "Proofs of the watch's requirements",
+        "tags": [
+          "watches"
+        ],
+        "x-percia-scopes": [
+          "watches:read"
+        ]
+      }
+    },
     "/watches/{id}/quality": {
       "get": {
         "operationId": "getWatchQuality",
@@ -18378,6 +18708,130 @@
         "x-percia-scopes": [
           "watches:write",
           "watches:delete"
+        ]
+      }
+    },
+    "/watches/{id}/state": {
+      "get": {
+        "operationId": "getWatchState",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object"
+                }
+              }
+            },
+            "description": "`{available, reason?, asOf, stale, rows: [{conditionId, value, ...}]}`; `available: false` on a line without `state`. On a watch whose engine does not report this: `available: false` with `reason` (`not_supported_on_engine`, `no_report_yet`), never an error."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not signed in."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No such watch of yours."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "watches:read"
+            ]
+          }
+        ],
+        "summary": "Live state of each condition",
+        "tags": [
+          "watches"
+        ],
+        "x-percia-scopes": [
+          "watches:read"
+        ]
+      }
+    },
+    "/watches/{id}/statistics": {
+      "get": {
+        "operationId": "getWatchStatistics",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object"
+                }
+              }
+            },
+            "description": "`{available, reason?, asOf, stale, rows}`: counts carry observed and unobserved seconds; a number over a gap is \"at least\". On a watch whose engine does not report this: `available: false` with `reason` (`not_supported_on_engine`, `no_report_yet`), never an error."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not signed in."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No such watch of yours."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "watches:read"
+            ]
+          }
+        ],
+        "summary": "Counts over observed time",
+        "tags": [
+          "watches"
+        ],
+        "x-percia-scopes": [
+          "watches:read"
         ]
       }
     },

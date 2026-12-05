@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0 (2026-12-05)
+
+- Synced with the live API document of 2026-12-05 (165 operations): new reads on your own watches (any account, `watches:read`): `getWatchState`, `getWatchStatistics`, `getWatchGaps`, `getWatchCapabilities`, `getWatchEpisode`, `getWatchProofs` and `getEventProof` (`GET /watches/{id}/state` and siblings). A watch whose engine does not report a kind answers `available: false` with a `reason`. Additive: no operation removed or renamed.
+
 ## 0.3.6 (2026-12-04)
 
 - `client.watches.create(body, { engine: "preview-211" })` sends the optional `engine` field (also accepted in the body); `engineOf(watch)` returns `{ line, running, release }`. `SDK_VERSION` is 0.3.6. README: "Choosing an engine".

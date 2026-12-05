@@ -53,6 +53,8 @@ class WatchJudging:
             reported_at (Union[None, Unset, datetime.datetime]): When the container last reported (about every 30 s).
             stalled (Union[Unset, bool]):
             state (Union[Unset, WatchJudgingState]):
+            text (Union[Unset, str]): Only while state is starting: a sentence for people, "Starting. This usually takes
+                under a minute.", or after about 2 minutes "Still starting. Busy right now, this can take a couple of minutes."
     """
 
     could_not_check: Union[Unset, list["WatchJudgingCouldNotCheckItem"]] = UNSET
@@ -67,6 +69,7 @@ class WatchJudging:
     reported_at: Union[None, Unset, datetime.datetime] = UNSET
     stalled: Union[Unset, bool] = UNSET
     state: Union[Unset, WatchJudgingState] = UNSET
+    text: Union[Unset, str] = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -145,6 +148,8 @@ class WatchJudging:
         if not isinstance(self.state, Unset):
             state = self.state.value
 
+        text = self.text
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -172,6 +177,8 @@ class WatchJudging:
             field_dict["stalled"] = stalled
         if state is not UNSET:
             field_dict["state"] = state
+        if text is not UNSET:
+            field_dict["text"] = text
 
         return field_dict
 
@@ -315,6 +322,8 @@ class WatchJudging:
         else:
             state = WatchJudgingState(_state)
 
+        text = d.pop("text", UNSET)
+
         watch_judging = cls(
             could_not_check=could_not_check,
             frames_received=frames_received,
@@ -328,6 +337,7 @@ class WatchJudging:
             reported_at=reported_at,
             stalled=stalled,
             state=state,
+            text=text,
         )
 
         watch_judging.additional_properties = d
