@@ -87,6 +87,8 @@ from .agent_summary import AgentSummary
 from .agent_versions_item import AgentVersionsItem
 from .answer_watch_draft_body import AnswerWatchDraftBody
 from .answer_watch_draft_response_200 import AnswerWatchDraftResponse200
+from .ask_live_session_body import AskLiveSessionBody
+from .ask_live_session_response_200 import AskLiveSessionResponse200
 from .ask_site_body import AskSiteBody
 from .ask_site_response_200 import AskSiteResponse200
 from .build_agent_body import BuildAgentBody
@@ -296,6 +298,16 @@ from .get_credits_response_200_redemptions_item import (
 )
 from .get_event_proof_response_200 import GetEventProofResponse200
 from .get_health_response_200 import GetHealthResponse200
+from .get_live_session_response_200 import GetLiveSessionResponse200
+from .get_live_session_response_200_alerts import GetLiveSessionResponse200Alerts
+from .get_live_session_response_200_caps import GetLiveSessionResponse200Caps
+from .get_live_session_response_200_ended_reason import (
+    GetLiveSessionResponse200EndedReason,
+)
+from .get_live_session_response_200_source_kind import (
+    GetLiveSessionResponse200SourceKind,
+)
+from .get_live_session_response_200_status import GetLiveSessionResponse200Status
 from .get_metrics_days import GetMetricsDays
 from .get_metrics_response_200 import GetMetricsResponse200
 from .get_plan_response_200 import GetPlanResponse200
@@ -466,6 +478,32 @@ from .list_integration_services_response_200_item_connect_kind import (
 )
 from .list_integration_services_response_200_item_service import (
     ListIntegrationServicesResponse200ItemService,
+)
+from .list_live_session_events_response_200 import ListLiveSessionEventsResponse200
+from .list_live_session_events_response_200_events_item import (
+    ListLiveSessionEventsResponse200EventsItem,
+)
+from .list_live_session_events_response_200_events_item_type import (
+    ListLiveSessionEventsResponse200EventsItemType,
+)
+from .list_live_sessions_response_200 import ListLiveSessionsResponse200
+from .list_live_sessions_response_200_sessions_item import (
+    ListLiveSessionsResponse200SessionsItem,
+)
+from .list_live_sessions_response_200_sessions_item_alerts import (
+    ListLiveSessionsResponse200SessionsItemAlerts,
+)
+from .list_live_sessions_response_200_sessions_item_caps import (
+    ListLiveSessionsResponse200SessionsItemCaps,
+)
+from .list_live_sessions_response_200_sessions_item_ended_reason import (
+    ListLiveSessionsResponse200SessionsItemEndedReason,
+)
+from .list_live_sessions_response_200_sessions_item_source_kind import (
+    ListLiveSessionsResponse200SessionsItemSourceKind,
+)
+from .list_live_sessions_response_200_sessions_item_status import (
+    ListLiveSessionsResponse200SessionsItemStatus,
 )
 from .list_near_misses_response_200 import ListNearMissesResponse200
 from .list_near_misses_response_200_suggestions_item import (
@@ -641,6 +679,18 @@ from .site_watches_item_status import SiteWatchesItemStatus
 from .speak_talk_reply_body import SpeakTalkReplyBody
 from .start_camera_live_view_response_200 import StartCameraLiveViewResponse200
 from .start_connect_response_200 import StartConnectResponse200
+from .start_live_session_body import StartLiveSessionBody
+from .start_live_session_body_source import StartLiveSessionBodySource
+from .start_live_session_response_201 import StartLiveSessionResponse201
+from .start_live_session_response_201_alerts import StartLiveSessionResponse201Alerts
+from .start_live_session_response_201_caps import StartLiveSessionResponse201Caps
+from .start_live_session_response_201_ended_reason import (
+    StartLiveSessionResponse201EndedReason,
+)
+from .start_live_session_response_201_source_kind import (
+    StartLiveSessionResponse201SourceKind,
+)
+from .start_live_session_response_201_status import StartLiveSessionResponse201Status
 from .start_live_view_response_200 import StartLiveViewResponse200
 from .start_test_run_body import StartTestRunBody
 from .start_test_run_body_source import StartTestRunBodySource
@@ -669,6 +719,7 @@ from .start_test_run_response_201_window_type_0 import (
 )
 from .start_upload_body import StartUploadBody
 from .start_upload_response_201 import StartUploadResponse201
+from .stop_live_session_response_200 import StopLiveSessionResponse200
 from .test_agent_action_response_200 import TestAgentActionResponse200
 from .test_case_type_0 import TestCaseType0
 from .test_case_type_0_expected import TestCaseType0Expected
@@ -837,6 +888,8 @@ __all__ = (
     "AgentVersionsItem",
     "AnswerWatchDraftBody",
     "AnswerWatchDraftResponse200",
+    "AskLiveSessionBody",
+    "AskLiveSessionResponse200",
     "AskSiteBody",
     "AskSiteResponse200",
     "BuildAgentBody",
@@ -994,6 +1047,12 @@ __all__ = (
     "GetCreditsResponse200RedemptionsItem",
     "GetEventProofResponse200",
     "GetHealthResponse200",
+    "GetLiveSessionResponse200",
+    "GetLiveSessionResponse200Alerts",
+    "GetLiveSessionResponse200Caps",
+    "GetLiveSessionResponse200EndedReason",
+    "GetLiveSessionResponse200SourceKind",
+    "GetLiveSessionResponse200Status",
     "GetMetricsDays",
     "GetMetricsResponse200",
     "GetPlanResponse200",
@@ -1109,6 +1168,16 @@ __all__ = (
     "ListIntegrationServicesResponse200Item",
     "ListIntegrationServicesResponse200ItemConnectKind",
     "ListIntegrationServicesResponse200ItemService",
+    "ListLiveSessionEventsResponse200",
+    "ListLiveSessionEventsResponse200EventsItem",
+    "ListLiveSessionEventsResponse200EventsItemType",
+    "ListLiveSessionsResponse200",
+    "ListLiveSessionsResponse200SessionsItem",
+    "ListLiveSessionsResponse200SessionsItemAlerts",
+    "ListLiveSessionsResponse200SessionsItemCaps",
+    "ListLiveSessionsResponse200SessionsItemEndedReason",
+    "ListLiveSessionsResponse200SessionsItemSourceKind",
+    "ListLiveSessionsResponse200SessionsItemStatus",
     "ListNearMissesResponse200",
     "ListNearMissesResponse200SuggestionsItem",
     "ListNearMissesResponse200SuggestionsItemWhy",
@@ -1203,6 +1272,14 @@ __all__ = (
     "SpeakTalkReplyBody",
     "StartCameraLiveViewResponse200",
     "StartConnectResponse200",
+    "StartLiveSessionBody",
+    "StartLiveSessionBodySource",
+    "StartLiveSessionResponse201",
+    "StartLiveSessionResponse201Alerts",
+    "StartLiveSessionResponse201Caps",
+    "StartLiveSessionResponse201EndedReason",
+    "StartLiveSessionResponse201SourceKind",
+    "StartLiveSessionResponse201Status",
     "StartLiveViewResponse200",
     "StartTestRunBody",
     "StartTestRunBodySource",
@@ -1221,6 +1298,7 @@ __all__ = (
     "StartTestRunResponse201WindowType0",
     "StartUploadBody",
     "StartUploadResponse201",
+    "StopLiveSessionResponse200",
     "TestAgentActionResponse200",
     "TestCaseType0",
     "TestCaseType0Expected",

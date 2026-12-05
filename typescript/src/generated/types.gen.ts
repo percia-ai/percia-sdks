@@ -261,7 +261,7 @@ export type Entity = {
  */
 export type Error = {
     error: {
-        code: 'unauthenticated' | 'invalid_api_key' | 'insufficient_scope' | 'not_found' | 'invalid_request' | 'rate_limited' | 'bot_check_failed' | 'conflict' | 'forbidden' | 'internal' | 'instant_disabled' | 'daily_cap' | 'ip_cap' | 'pairing_invalid' | 'camera_in_use' | 'unsupported_type' | 'too_large' | 'too_long' | 'bad_container' | 'bad_codec' | 'bad_part' | 'upload_limit' | 'invalid_url' | 'fetch_failed' | 'in_use' | 'draft_closed' | 'draft_ready' | 'draft_refused' | 'draft_too_long' | 'draft_not_ready' | 'draft_changed' | 'draft_multi_watch' | 'draft_unreadable' | 'clarification_needed' | 'unsupported_not_acknowledged' | 'layer_unconfigured' | 'layer_budget' | 'layer_unavailable' | 'wrong_kind' | 'demo_unavailable' | 'demo_capped' | 'session_frames' | 'session_over' | 'bad_token' | 'judge_failed' | 'camera_limit' | 'goal_not_allowed' | 'agent_limit' | 'nothing_to_publish' | 'agent_in_use' | 'agent_not_published' | 'agent_deploy_unavailable' | 'builder_unavailable' | 'gone' | 'site_limit' | 'ask_unavailable' | 'judge_unavailable' | 'live_unavailable' | 'camera_offline' | 'plan_limit' | 'key_invalid' | 'keys_unavailable' | 'selling_disabled' | 'payment_required' | 'integration_unavailable' | 'reauth_required' | 'deletion_incomplete' | 'code_invalid' | 'code_already_redeemed' | 'code_fully_claimed' | 'event_unavailable' | 'event_full' | 'discord_not_configured' | 'card_required' | 'already_subscribed' | 'advanced_unavailable' | 'advanced_needs_percia_camera' | 'advanced_signal_undeclared' | 'not_supported_on_engine' | 'zone_unknown' | 'zone_needs_site' | 'advanced_required' | 'revision_mismatch' | 'context_limit' | 'signal_rejected' | 'signals_unavailable' | 'voice_limit' | 'voice_unavailable' | 'event_here' | 'tests_unavailable' | 'test_running' | 'clip_unavailable';
+        code: 'unauthenticated' | 'invalid_api_key' | 'insufficient_scope' | 'not_found' | 'invalid_request' | 'rate_limited' | 'bot_check_failed' | 'conflict' | 'forbidden' | 'internal' | 'instant_disabled' | 'daily_cap' | 'ip_cap' | 'pairing_invalid' | 'camera_in_use' | 'unsupported_type' | 'too_large' | 'too_long' | 'bad_container' | 'bad_codec' | 'bad_part' | 'upload_limit' | 'invalid_url' | 'fetch_failed' | 'in_use' | 'draft_closed' | 'draft_ready' | 'draft_refused' | 'draft_too_long' | 'draft_not_ready' | 'draft_changed' | 'draft_multi_watch' | 'draft_unreadable' | 'clarification_needed' | 'unsupported_not_acknowledged' | 'layer_unconfigured' | 'layer_budget' | 'layer_unavailable' | 'wrong_kind' | 'demo_unavailable' | 'demo_capped' | 'session_frames' | 'session_over' | 'bad_token' | 'judge_failed' | 'camera_limit' | 'goal_not_allowed' | 'agent_limit' | 'nothing_to_publish' | 'agent_in_use' | 'agent_not_published' | 'agent_deploy_unavailable' | 'builder_unavailable' | 'gone' | 'site_limit' | 'ask_unavailable' | 'judge_unavailable' | 'live_unavailable' | 'live_busy' | 'live_limit' | 'live_starting' | 'live_disabled' | 'camera_not_found' | 'session_ended' | 'camera_offline' | 'plan_limit' | 'key_invalid' | 'keys_unavailable' | 'selling_disabled' | 'payment_required' | 'integration_unavailable' | 'reauth_required' | 'deletion_incomplete' | 'code_invalid' | 'code_already_redeemed' | 'code_fully_claimed' | 'event_unavailable' | 'event_full' | 'discord_not_configured' | 'card_required' | 'already_subscribed' | 'advanced_unavailable' | 'advanced_needs_percia_camera' | 'advanced_signal_undeclared' | 'not_supported_on_engine' | 'zone_unknown' | 'zone_needs_site' | 'advanced_required' | 'revision_mismatch' | 'context_limit' | 'signal_rejected' | 'signals_unavailable' | 'voice_limit' | 'voice_unavailable' | 'event_here' | 'tests_unavailable' | 'test_running' | 'clip_unavailable';
         /**
          * Name of the offending request field, on validation errors.
          */
@@ -3890,6 +3890,430 @@ export type DeleteApiKeyResponses = {
      */
     200: unknown;
 };
+
+export type ListLiveSessionsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/live/sessions';
+};
+
+export type ListLiveSessionsErrors = {
+    /**
+     * No key, or a key that is not valid.
+     */
+    401: Error;
+    /**
+     * `insufficient_scope`: the key lacks `watches:write` (start, ask, stop) or `watches:read` (reads).
+     */
+    403: Error;
+    /**
+     * `not_found`: no such session of yours (another account's session answers the same).
+     */
+    404: Error;
+};
+
+export type ListLiveSessionsError = ListLiveSessionsErrors[keyof ListLiveSessionsErrors];
+
+export type ListLiveSessionsResponses = {
+    /**
+     * `{sessions: [Session]}`.
+     */
+    200: {
+        sessions?: Array<{
+            /**
+             * Whether an alert carries a 4 second clip as well as a picture.
+             */
+            alertClips?: boolean;
+            /**
+             * Alerts so far (open sessions).
+             */
+            alerts?: {
+                count?: number;
+                lastAt?: string;
+            };
+            /**
+             * Always 0 while Live is free in the Beta.
+             */
+            billedMinutes?: number;
+            capabilities?: Array<string>;
+            caps?: {
+                idleTimeoutS?: number;
+                maxDurationS?: number;
+                maxSpendUsd?: number;
+            };
+            /**
+             * Why it ended, once it did.
+             */
+            endedReason?: 'max_duration' | 'max_spend' | 'idle' | 'user' | 'start_failed' | 'unavailable';
+            secondsOpen?: number;
+            sessionId?: string;
+            /**
+             * Always `camera` through the API.
+             */
+            sourceKind?: 'camera';
+            /**
+             * What the session cost so far (answers and alert checks), at most `caps.maxSpendUsd`.
+             */
+            spendUsd?: number;
+            startedAt?: string;
+            status?: 'open' | 'ended';
+        }>;
+    };
+};
+
+export type ListLiveSessionsResponse = ListLiveSessionsResponses[keyof ListLiveSessionsResponses];
+
+export type StartLiveSessionData = {
+    body: {
+        /**
+         * "Tell me when ...": the alert condition the session watches for while it is open.
+         */
+        alertWhen?: string;
+        source: {
+            /**
+             * A paired, push or link camera you own, online.
+             */
+            cameraId: string;
+        };
+    };
+    path?: never;
+    query?: never;
+    url: '/live/sessions';
+};
+
+export type StartLiveSessionErrors = {
+    /**
+     * `invalid_request`: no `source.cameraId`, or a source other than a camera.
+     */
+    400: Error;
+    /**
+     * No key, or a key that is not valid.
+     */
+    401: Error;
+    /**
+     * payment_required: the last payment failed and the 48-hour grace is over. Body: error.code payment_required, paymentState blocked, billingUrl. Reads still work. Tell the person to update their payment method on the Billing page; do not retry.
+     */
+    402: Error;
+    /**
+     * `insufficient_scope`: the key lacks `watches:write` (start, ask, stop) or `watches:read` (reads).
+     */
+    403: Error;
+    /**
+     * `camera_not_found`: not a camera of yours.
+     */
+    404: Error;
+    /**
+     * `camera_offline`: the camera is not sending video.
+     */
+    409: Error;
+    /**
+     * `live_limit` (`which`: open_sessions = 5 open sessions, daily_spend = USD 50 a day) or `live_busy` (every Live slot is taken, try again in a minute; Retry-After).
+     */
+    429: Error;
+    /**
+     * `live_disabled` (Live is switched off for now) or `live_unavailable` (not available on your engine line, or the engine did not start).
+     */
+    503: Error;
+};
+
+export type StartLiveSessionError = StartLiveSessionErrors[keyof StartLiveSessionErrors];
+
+export type StartLiveSessionResponses = {
+    /**
+     * Started: `{sessionId, status: "open", caps, capabilities, alertClips, startedAt, ...}`.
+     */
+    201: {
+        /**
+         * Whether an alert carries a 4 second clip as well as a picture.
+         */
+        alertClips?: boolean;
+        /**
+         * Alerts so far (open sessions).
+         */
+        alerts?: {
+            count?: number;
+            lastAt?: string;
+        };
+        /**
+         * Always 0 while Live is free in the Beta.
+         */
+        billedMinutes?: number;
+        capabilities?: Array<string>;
+        caps?: {
+            idleTimeoutS?: number;
+            maxDurationS?: number;
+            maxSpendUsd?: number;
+        };
+        /**
+         * Why it ended, once it did.
+         */
+        endedReason?: 'max_duration' | 'max_spend' | 'idle' | 'user' | 'start_failed' | 'unavailable';
+        secondsOpen?: number;
+        sessionId?: string;
+        /**
+         * Always `camera` through the API.
+         */
+        sourceKind?: 'camera';
+        /**
+         * What the session cost so far (answers and alert checks), at most `caps.maxSpendUsd`.
+         */
+        spendUsd?: number;
+        startedAt?: string;
+        status?: 'open' | 'ended';
+    };
+};
+
+export type StartLiveSessionResponse = StartLiveSessionResponses[keyof StartLiveSessionResponses];
+
+export type GetLiveSessionData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/live/sessions/{id}';
+};
+
+export type GetLiveSessionErrors = {
+    /**
+     * No key, or a key that is not valid.
+     */
+    401: Error;
+    /**
+     * `insufficient_scope`: the key lacks `watches:write` (start, ask, stop) or `watches:read` (reads).
+     */
+    403: Error;
+    /**
+     * `not_found`: no such session of yours (another account's session answers the same).
+     */
+    404: Error;
+};
+
+export type GetLiveSessionError = GetLiveSessionErrors[keyof GetLiveSessionErrors];
+
+export type GetLiveSessionResponses = {
+    /**
+     * The session.
+     */
+    200: {
+        /**
+         * Whether an alert carries a 4 second clip as well as a picture.
+         */
+        alertClips?: boolean;
+        /**
+         * Alerts so far (open sessions).
+         */
+        alerts?: {
+            count?: number;
+            lastAt?: string;
+        };
+        /**
+         * Always 0 while Live is free in the Beta.
+         */
+        billedMinutes?: number;
+        capabilities?: Array<string>;
+        caps?: {
+            idleTimeoutS?: number;
+            maxDurationS?: number;
+            maxSpendUsd?: number;
+        };
+        /**
+         * Why it ended, once it did.
+         */
+        endedReason?: 'max_duration' | 'max_spend' | 'idle' | 'user' | 'start_failed' | 'unavailable';
+        secondsOpen?: number;
+        sessionId?: string;
+        /**
+         * Always `camera` through the API.
+         */
+        sourceKind?: 'camera';
+        /**
+         * What the session cost so far (answers and alert checks), at most `caps.maxSpendUsd`.
+         */
+        spendUsd?: number;
+        startedAt?: string;
+        status?: 'open' | 'ended';
+    };
+};
+
+export type GetLiveSessionResponse = GetLiveSessionResponses[keyof GetLiveSessionResponses];
+
+export type AskLiveSessionData = {
+    body: {
+        /**
+         * What to ask about what the camera sees now (1 to 500 characters).
+         */
+        question: string;
+    };
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/live/sessions/{id}/ask';
+};
+
+export type AskLiveSessionErrors = {
+    /**
+     * `invalid_request`: a question of 1 to 500 characters is needed.
+     */
+    400: Error;
+    /**
+     * No key, or a key that is not valid.
+     */
+    401: Error;
+    /**
+     * payment_required: the last payment failed and the 48-hour grace is over. Body: error.code payment_required, paymentState blocked, billingUrl. Reads still work. Tell the person to update their payment method on the Billing page; do not retry.
+     */
+    402: Error;
+    /**
+     * `insufficient_scope`: the key lacks `watches:write` (start, ask, stop) or `watches:read` (reads).
+     */
+    403: Error;
+    /**
+     * `not_found`: no such session of yours (another account's session answers the same).
+     */
+    404: Error;
+    /**
+     * `session_ended` (`endedReason`): the session is over; start a new one.
+     */
+    409: Error;
+    /**
+     * `live_limit` (`which`: daily_spend or session_spend).
+     */
+    429: Error;
+    /**
+     * `live_starting`: the session is still starting (first 90 seconds), try again in a few seconds; `live_disabled`; or `live_unavailable`.
+     */
+    503: Error;
+};
+
+export type AskLiveSessionError = AskLiveSessionErrors[keyof AskLiveSessionErrors];
+
+export type AskLiveSessionResponses = {
+    /**
+     * `{answer, keyframeId, keyframeUrl, costUsd}`.
+     */
+    200: {
+        answer?: string;
+        /**
+         * The session's spend so far.
+         */
+        costUsd?: number;
+        keyframeId?: string | null;
+        /**
+         * Signed link, ten minutes.
+         */
+        keyframeUrl?: string | null;
+    };
+};
+
+export type AskLiveSessionResponse = AskLiveSessionResponses[keyof AskLiveSessionResponses];
+
+export type ListLiveSessionEventsData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: {
+        /**
+         * The `seq` of the last event you saw; 0 or absent = from the start.
+         */
+        after?: number;
+    };
+    url: '/live/sessions/{id}/events';
+};
+
+export type ListLiveSessionEventsErrors = {
+    /**
+     * No key, or a key that is not valid.
+     */
+    401: Error;
+    /**
+     * `insufficient_scope`: the key lacks `watches:write` (start, ask, stop) or `watches:read` (reads).
+     */
+    403: Error;
+    /**
+     * `not_found`: no such session of yours (another account's session answers the same).
+     */
+    404: Error;
+};
+
+export type ListLiveSessionEventsError = ListLiveSessionEventsErrors[keyof ListLiveSessionEventsErrors];
+
+export type ListLiveSessionEventsResponses = {
+    /**
+     * `{events: [Event]}`, in order.
+     */
+    200: {
+        events?: Array<{
+            at?: string;
+            /**
+             * A signed link to the 4 second alert clip (MP4, byte ranges), valid ten minutes.
+             */
+            clipUrl?: string | null;
+            conditionId?: string;
+            /**
+             * A signed link to the picture (JPEG), valid ten minutes; no credential needed.
+             */
+            keyframeUrl?: string | null;
+            /**
+             * Pass the last one you saw as `after`.
+             */
+            seq?: number;
+            /**
+             * The answer, the alert text or the reason the session ended.
+             */
+            text?: string;
+            type?: 'live.answer' | 'live.item' | 'live.alert' | 'live.budget_warning' | 'live.ended';
+        }>;
+    };
+};
+
+export type ListLiveSessionEventsResponse = ListLiveSessionEventsResponses[keyof ListLiveSessionEventsResponses];
+
+export type StopLiveSessionData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/live/sessions/{id}/stop';
+};
+
+export type StopLiveSessionErrors = {
+    /**
+     * No key, or a key that is not valid.
+     */
+    401: Error;
+    /**
+     * payment_required: the last payment failed and the 48-hour grace is over. Body: error.code payment_required, paymentState blocked, billingUrl. Reads still work. Tell the person to update their payment method on the Billing page; do not retry.
+     */
+    402: Error;
+    /**
+     * `insufficient_scope`: the key lacks `watches:write` (start, ask, stop) or `watches:read` (reads).
+     */
+    403: Error;
+    /**
+     * `not_found`: no such session of yours (another account's session answers the same).
+     */
+    404: Error;
+};
+
+export type StopLiveSessionError = StopLiveSessionErrors[keyof StopLiveSessionErrors];
+
+export type StopLiveSessionResponses = {
+    /**
+     * `{ended: true, billedMinutes, spendUsd}`.
+     */
+    200: {
+        billedMinutes?: number;
+        ended?: boolean;
+        spendUsd?: number;
+    };
+};
+
+export type StopLiveSessionResponse = StopLiveSessionResponses[keyof StopLiveSessionResponses];
 
 export type GetAccountData = {
     body?: never;

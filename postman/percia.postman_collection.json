@@ -87,6 +87,11 @@
       "type": "string"
     },
     {
+      "key": "sessionId",
+      "value": "",
+      "type": "string"
+    },
+    {
       "key": "siteId",
       "value": "",
       "type": "string"
@@ -5872,6 +5877,352 @@
               ]
             },
             "description": "operationId: getStatus\n\nPublic status of each alert destination\n\nAuth: none."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "live",
+      "item": [
+        {
+          "name": "Your recent Live sessions, newest first.",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "var okCodes = [200];",
+                  "pm.test(\"status is a documented success code (\" + okCodes.join(\"/\") + \")\", function () {",
+                  "  if (okCodes.indexOf(pm.response.code) === -1) throw new Error(\"got \" + pm.response.code);",
+                  "});",
+                  "var body = null;",
+                  "try { body = pm.response.json(); } catch (e) { body = null; }",
+                  "pm.test(\"body is JSON\", function () {",
+                  "  if (body === null) throw new Error(\"response body is not JSON\");",
+                  "});",
+                  "pm.test(\"errors use the shared envelope\", function () {",
+                  "  if (pm.response.code < 400) return;",
+                  "  var e = null; try { e = pm.response.json(); } catch (x) { e = null; }",
+                  "  if (!e || typeof e.message !== \"string\") throw new Error(\"missing message\");",
+                  "  if (e.error && typeof e.error.code !== \"string\") throw new Error(\"missing error.code\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/live/sessions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "live",
+                "sessions"
+              ]
+            },
+            "description": "operationId: listLiveSessions\n\nYour recent Live sessions, newest first.\n\nScopes: watches:read."
+          },
+          "response": []
+        },
+        {
+          "name": "Start a Live (Beta) session on one of your cameras: ask it questions and get alerts. Caps for every account: a session lasts at most 600 s and USD 10 (the engine currently ends a session at USD 5.00, so read `endedReason` and `spendUsd`), ends after 120 s without a question or poll, USD 50 a day per account; 5 open sessions per account, 20 open in all. Free during the Beta: `billedMinutes` is 0. Cameras only in this version (paired, push or link cameras that are online); the browser-frames source (\"this device's camera\") stays in the app. `alertWhen` is the alert condition (\"tell me when ...\"). The session starts in the background: an ask in the first 90 seconds can answer 503 `live_starting`. Stop it with POST /live/sessions/{id}/stop.",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "var okCodes = [201];",
+                  "pm.test(\"status is a documented success code (\" + okCodes.join(\"/\") + \")\", function () {",
+                  "  if (okCodes.indexOf(pm.response.code) === -1) throw new Error(\"got \" + pm.response.code);",
+                  "});",
+                  "var body = null;",
+                  "try { body = pm.response.json(); } catch (e) { body = null; }",
+                  "pm.test(\"body is JSON\", function () {",
+                  "  if (body === null) throw new Error(\"response body is not JSON\");",
+                  "});",
+                  "pm.test(\"errors use the shared envelope\", function () {",
+                  "  if (pm.response.code < 400) return;",
+                  "  var e = null; try { e = pm.response.json(); } catch (x) { e = null; }",
+                  "  if (!e || typeof e.message !== \"string\") throw new Error(\"missing message\");",
+                  "  if (e.error && typeof e.error.code !== \"string\") throw new Error(\"missing error.code\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"alertWhen\": \"a person is at the front door\",\n  \"source\": {\n    \"cameraId\": \"cam_8f3k2\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/live/sessions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "live",
+                "sessions"
+              ]
+            },
+            "description": "operationId: startLiveSession\n\nStart a Live (Beta) session on one of your cameras: ask it questions and get alerts. Caps for every account: a session lasts at most 600 s and USD 10 (the engine currently ends a session at USD 5.00, so read `endedReason` and `spendUsd`), ends after 120 s without a question or poll, USD 50 a day per account; 5 open sessions per account, 20 open in all. Free during the Beta: `billedMinutes` is 0. Cameras only in this version (paired, push or link cameras that are online); the browser-frames source (\"this device's camera\") stays in the app. `alertWhen` is the alert condition (\"tell me when ...\"). The session starts in the background: an ask in the first 90 seconds can answer 503 `live_starting`. Stop it with POST /live/sessions/{id}/stop.\n\nScopes: watches:write."
+          },
+          "response": []
+        },
+        {
+          "name": "One Live session: `status`, `caps`, `spendUsd`, `billedMinutes` and, once it ended, `endedReason`. Reads still work while Live is switched off.",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "var okCodes = [200];",
+                  "pm.test(\"status is a documented success code (\" + okCodes.join(\"/\") + \")\", function () {",
+                  "  if (okCodes.indexOf(pm.response.code) === -1) throw new Error(\"got \" + pm.response.code);",
+                  "});",
+                  "var body = null;",
+                  "try { body = pm.response.json(); } catch (e) { body = null; }",
+                  "pm.test(\"body is JSON\", function () {",
+                  "  if (body === null) throw new Error(\"response body is not JSON\");",
+                  "});",
+                  "pm.test(\"errors use the shared envelope\", function () {",
+                  "  if (pm.response.code < 400) return;",
+                  "  var e = null; try { e = pm.response.json(); } catch (x) { e = null; }",
+                  "  if (!e || typeof e.message !== \"string\") throw new Error(\"missing message\");",
+                  "  if (e.error && typeof e.error.code !== \"string\") throw new Error(\"missing error.code\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/live/sessions/{{sessionId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "live",
+                "sessions",
+                "{{sessionId}}"
+              ]
+            },
+            "description": "operationId: getLiveSession\n\nOne Live session: `status`, `caps`, `spendUsd`, `billedMinutes` and, once it ended, `endedReason`. Reads still work while Live is switched off.\n\nScopes: watches:read."
+          },
+          "response": []
+        },
+        {
+          "name": "Ask a question about what the camera sees now. Answers in a few seconds with the picture it looked at. Counts as activity.",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "var okCodes = [200];",
+                  "pm.test(\"status is a documented success code (\" + okCodes.join(\"/\") + \")\", function () {",
+                  "  if (okCodes.indexOf(pm.response.code) === -1) throw new Error(\"got \" + pm.response.code);",
+                  "});",
+                  "var body = null;",
+                  "try { body = pm.response.json(); } catch (e) { body = null; }",
+                  "pm.test(\"body is JSON\", function () {",
+                  "  if (body === null) throw new Error(\"response body is not JSON\");",
+                  "});",
+                  "pm.test(\"errors use the shared envelope\", function () {",
+                  "  if (pm.response.code < 400) return;",
+                  "  var e = null; try { e = pm.response.json(); } catch (x) { e = null; }",
+                  "  if (!e || typeof e.message !== \"string\") throw new Error(\"missing message\");",
+                  "  if (e.error && typeof e.error.code !== \"string\") throw new Error(\"missing error.code\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"How many people are in the room?\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/live/sessions/{{sessionId}}/ask",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "live",
+                "sessions",
+                "{{sessionId}}",
+                "ask"
+              ]
+            },
+            "description": "operationId: askLiveSession\n\nAsk a question about what the camera sees now. Answers in a few seconds with the picture it looked at. Counts as activity.\n\nScopes: watches:write."
+          },
+          "response": []
+        },
+        {
+          "name": "What happened in a session after `after` (0 = from the start): answers, alerts with a keyframe and clip link, and `live.ended`. Poll every 2 seconds while open; each poll counts as activity for the idle timeout. After the end it answers one `live.ended` event.",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "var okCodes = [200];",
+                  "pm.test(\"status is a documented success code (\" + okCodes.join(\"/\") + \")\", function () {",
+                  "  if (okCodes.indexOf(pm.response.code) === -1) throw new Error(\"got \" + pm.response.code);",
+                  "});",
+                  "var body = null;",
+                  "try { body = pm.response.json(); } catch (e) { body = null; }",
+                  "pm.test(\"body is JSON\", function () {",
+                  "  if (body === null) throw new Error(\"response body is not JSON\");",
+                  "});",
+                  "pm.test(\"errors use the shared envelope\", function () {",
+                  "  if (pm.response.code < 400) return;",
+                  "  var e = null; try { e = pm.response.json(); } catch (x) { e = null; }",
+                  "  if (!e || typeof e.message !== \"string\") throw new Error(\"missing message\");",
+                  "  if (e.error && typeof e.error.code !== \"string\") throw new Error(\"missing error.code\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/live/sessions/{{sessionId}}/events?after=",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "live",
+                "sessions",
+                "{{sessionId}}",
+                "events"
+              ],
+              "query": [
+                {
+                  "key": "after",
+                  "value": "",
+                  "disabled": true,
+                  "description": "The `seq` of the last event you saw; 0 or absent = from the start."
+                }
+              ]
+            },
+            "description": "operationId: listLiveSessionEvents\n\nWhat happened in a session after `after` (0 = from the start): answers, alerts with a keyframe and clip link, and `live.ended`. Poll every 2 seconds while open; each poll counts as activity for the idle timeout. After the end it answers one `live.ended` event.\n\nScopes: watches:read."
+          },
+          "response": []
+        },
+        {
+          "name": "Stop a session now. Safe to repeat. Always stop a session you are done with: it frees the account's open-session slot.",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "var okCodes = [200];",
+                  "pm.test(\"status is a documented success code (\" + okCodes.join(\"/\") + \")\", function () {",
+                  "  if (okCodes.indexOf(pm.response.code) === -1) throw new Error(\"got \" + pm.response.code);",
+                  "});",
+                  "var body = null;",
+                  "try { body = pm.response.json(); } catch (e) { body = null; }",
+                  "pm.test(\"body is JSON\", function () {",
+                  "  if (body === null) throw new Error(\"response body is not JSON\");",
+                  "});",
+                  "pm.test(\"errors use the shared envelope\", function () {",
+                  "  if (pm.response.code < 400) return;",
+                  "  var e = null; try { e = pm.response.json(); } catch (x) { e = null; }",
+                  "  if (!e || typeof e.message !== \"string\") throw new Error(\"missing message\");",
+                  "  if (e.error && typeof e.error.code !== \"string\") throw new Error(\"missing error.code\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/live/sessions/{{sessionId}}/stop",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "live",
+                "sessions",
+                "{{sessionId}}",
+                "stop"
+              ]
+            },
+            "description": "operationId: stopLiveSession\n\nStop a session now. Safe to repeat. Always stop a session you are done with: it frees the account's open-session slot.\n\nScopes: watches:write."
           },
           "response": []
         }

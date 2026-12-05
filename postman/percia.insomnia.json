@@ -40,6 +40,7 @@
         "integrationId": "",
         "n": "",
         "pairUrl": "",
+        "sessionId": "",
         "siteId": "",
         "testId": "",
         "uploadId": "",
@@ -2586,13 +2587,170 @@
       "metaSortKey": -887
     },
     {
+      "_id": "fld_075624559a12af6b",
+      "_type": "request_group",
+      "parentId": "wrk_efbafea825540508",
+      "name": "live",
+      "description": "",
+      "environment": {},
+      "metaSortKey": -886
+    },
+    {
+      "_id": "req_772c4473f020dfdd",
+      "_type": "request",
+      "parentId": "fld_075624559a12af6b",
+      "name": "Your recent Live sessions, newest first.",
+      "description": "operationId: listLiveSessions\n\nYour recent Live sessions, newest first.\n\nScopes: watches:read.",
+      "method": "GET",
+      "url": "{{ _.baseUrl }}/api/live/sessions",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.apiKey }}"
+      },
+      "metaSortKey": -885
+    },
+    {
+      "_id": "req_859f2ddb942d78ac",
+      "_type": "request",
+      "parentId": "fld_075624559a12af6b",
+      "name": "Start a Live (Beta) session on one of your cameras: ask it questions and get alerts. Caps for every account: a session lasts at most 600 s and USD 10 (the engine currently ends a session at USD 5.00, so read `endedReason` and `spendUsd`), ends after 120 s without a question or poll, USD 50 a day per account; 5 open sessions per account, 20 open in all. Free during the Beta: `billedMinutes` is 0. Cameras only in this version (paired, push or link cameras that are online); the browser-frames source (\"this device's camera\") stays in the app. `alertWhen` is the alert condition (\"tell me when ...\"). The session starts in the background: an ask in the first 90 seconds can answer 503 `live_starting`. Stop it with POST /live/sessions/{id}/stop.",
+      "description": "operationId: startLiveSession\n\nStart a Live (Beta) session on one of your cameras: ask it questions and get alerts. Caps for every account: a session lasts at most 600 s and USD 10 (the engine currently ends a session at USD 5.00, so read `endedReason` and `spendUsd`), ends after 120 s without a question or poll, USD 50 a day per account; 5 open sessions per account, 20 open in all. Free during the Beta: `billedMinutes` is 0. Cameras only in this version (paired, push or link cameras that are online); the browser-frames source (\"this device's camera\") stays in the app. `alertWhen` is the alert condition (\"tell me when ...\"). The session starts in the background: an ask in the first 90 seconds can answer 503 `live_starting`. Stop it with POST /live/sessions/{id}/stop.\n\nScopes: watches:write.",
+      "method": "POST",
+      "url": "{{ _.baseUrl }}/api/live/sessions",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"alertWhen\": \"a person is at the front door\",\n  \"source\": {\n    \"cameraId\": \"cam_8f3k2\"\n  }\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.apiKey }}"
+      },
+      "metaSortKey": -884
+    },
+    {
+      "_id": "req_4f9703159aaf7325",
+      "_type": "request",
+      "parentId": "fld_075624559a12af6b",
+      "name": "One Live session: `status`, `caps`, `spendUsd`, `billedMinutes` and, once it ended, `endedReason`. Reads still work while Live is switched off.",
+      "description": "operationId: getLiveSession\n\nOne Live session: `status`, `caps`, `spendUsd`, `billedMinutes` and, once it ended, `endedReason`. Reads still work while Live is switched off.\n\nScopes: watches:read.",
+      "method": "GET",
+      "url": "{{ _.baseUrl }}/api/live/sessions/{{ _.sessionId }}",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.apiKey }}"
+      },
+      "metaSortKey": -883
+    },
+    {
+      "_id": "req_43f04262d53e6429",
+      "_type": "request",
+      "parentId": "fld_075624559a12af6b",
+      "name": "Ask a question about what the camera sees now. Answers in a few seconds with the picture it looked at. Counts as activity.",
+      "description": "operationId: askLiveSession\n\nAsk a question about what the camera sees now. Answers in a few seconds with the picture it looked at. Counts as activity.\n\nScopes: watches:write.",
+      "method": "POST",
+      "url": "{{ _.baseUrl }}/api/live/sessions/{{ _.sessionId }}/ask",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"question\": \"How many people are in the room?\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.apiKey }}"
+      },
+      "metaSortKey": -882
+    },
+    {
+      "_id": "req_817497a4eb82f75a",
+      "_type": "request",
+      "parentId": "fld_075624559a12af6b",
+      "name": "What happened in a session after `after` (0 = from the start): answers, alerts with a keyframe and clip link, and `live.ended`. Poll every 2 seconds while open; each poll counts as activity for the idle timeout. After the end it answers one `live.ended` event.",
+      "description": "operationId: listLiveSessionEvents\n\nWhat happened in a session after `after` (0 = from the start): answers, alerts with a keyframe and clip link, and `live.ended`. Poll every 2 seconds while open; each poll counts as activity for the idle timeout. After the end it answers one `live.ended` event.\n\nScopes: watches:read.",
+      "method": "GET",
+      "url": "{{ _.baseUrl }}/api/live/sessions/{{ _.sessionId }}/events",
+      "parameters": [
+        {
+          "name": "after",
+          "value": "",
+          "disabled": true
+        }
+      ],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.apiKey }}"
+      },
+      "metaSortKey": -881
+    },
+    {
+      "_id": "req_11d19d7d451e8001",
+      "_type": "request",
+      "parentId": "fld_075624559a12af6b",
+      "name": "Stop a session now. Safe to repeat. Always stop a session you are done with: it frees the account's open-session slot.",
+      "description": "operationId: stopLiveSession\n\nStop a session now. Safe to repeat. Always stop a session you are done with: it frees the account's open-session slot.\n\nScopes: watches:write.",
+      "method": "POST",
+      "url": "{{ _.baseUrl }}/api/live/sessions/{{ _.sessionId }}/stop",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.apiKey }}"
+      },
+      "metaSortKey": -880
+    },
+    {
       "_id": "fld_3a25a2dfe7e8e38e",
       "_type": "request_group",
       "parentId": "wrk_efbafea825540508",
       "name": "tests",
       "description": "",
       "environment": {},
-      "metaSortKey": -886
+      "metaSortKey": -879
     },
     {
       "_id": "req_36abef66452a59dd",
@@ -2613,7 +2771,7 @@
         "type": "bearer",
         "token": "{{ _.apiKey }}"
       },
-      "metaSortKey": -885
+      "metaSortKey": -878
     },
     {
       "_id": "req_7fbd2e5e2cdc9a8a",
@@ -2634,7 +2792,7 @@
         "type": "bearer",
         "token": "{{ _.apiKey }}"
       },
-      "metaSortKey": -884
+      "metaSortKey": -877
     },
     {
       "_id": "req_ae71de270f54eabb",
@@ -2655,7 +2813,7 @@
         "type": "bearer",
         "token": "{{ _.apiKey }}"
       },
-      "metaSortKey": -883
+      "metaSortKey": -876
     },
     {
       "_id": "req_b10610ae5bb46767",
@@ -2676,7 +2834,7 @@
         "type": "bearer",
         "token": "{{ _.apiKey }}"
       },
-      "metaSortKey": -882
+      "metaSortKey": -875
     },
     {
       "_id": "req_487429207d9ce6e9",
@@ -2705,7 +2863,7 @@
         "type": "bearer",
         "token": "{{ _.apiKey }}"
       },
-      "metaSortKey": -881
+      "metaSortKey": -874
     },
     {
       "_id": "req_fc49f61897412b77",
@@ -2726,7 +2884,7 @@
         "type": "bearer",
         "token": "{{ _.apiKey }}"
       },
-      "metaSortKey": -880
+      "metaSortKey": -873
     },
     {
       "_id": "req_091e7c97af219651",
@@ -2755,7 +2913,7 @@
         "type": "bearer",
         "token": "{{ _.apiKey }}"
       },
-      "metaSortKey": -879
+      "metaSortKey": -872
     },
     {
       "_id": "req_d17b76a92d14ee59",
@@ -2784,7 +2942,7 @@
         "type": "bearer",
         "token": "{{ _.apiKey }}"
       },
-      "metaSortKey": -878
+      "metaSortKey": -871
     },
     {
       "_id": "req_61373882f1cbaa12",
@@ -2813,7 +2971,7 @@
         "type": "bearer",
         "token": "{{ _.apiKey }}"
       },
-      "metaSortKey": -877
+      "metaSortKey": -870
     },
     {
       "_id": "req_a70274c2ee0f3c46",
@@ -2834,7 +2992,7 @@
         "type": "bearer",
         "token": "{{ _.apiKey }}"
       },
-      "metaSortKey": -876
+      "metaSortKey": -869
     },
     {
       "_id": "req_dfd0f2d441b4bc19",
@@ -2855,7 +3013,7 @@
         "type": "bearer",
         "token": "{{ _.apiKey }}"
       },
-      "metaSortKey": -875
+      "metaSortKey": -868
     },
     {
       "_id": "req_61277825517a802e",
@@ -2884,7 +3042,7 @@
         "type": "bearer",
         "token": "{{ _.apiKey }}"
       },
-      "metaSortKey": -874
+      "metaSortKey": -867
     },
     {
       "_id": "req_ae78f78409432b59",
@@ -2905,7 +3063,7 @@
         "type": "bearer",
         "token": "{{ _.apiKey }}"
       },
-      "metaSortKey": -873
+      "metaSortKey": -866
     },
     {
       "_id": "fld_d07ed0a9cb451eda",
@@ -2914,7 +3072,7 @@
       "name": "advanced",
       "description": "",
       "environment": {},
-      "metaSortKey": -872
+      "metaSortKey": -865
     },
     {
       "_id": "req_11d96b01140b6835",
@@ -2943,7 +3101,7 @@
         "type": "bearer",
         "token": "{{ _.apiKey }}"
       },
-      "metaSortKey": -871
+      "metaSortKey": -864
     },
     {
       "_id": "req_07c69dfe0a6dcfe0",
@@ -2964,7 +3122,7 @@
         "type": "bearer",
         "token": "{{ _.apiKey }}"
       },
-      "metaSortKey": -870
+      "metaSortKey": -863
     },
     {
       "_id": "req_5a009dc47c27343d",
@@ -2993,7 +3151,7 @@
         "type": "bearer",
         "token": "{{ _.apiKey }}"
       },
-      "metaSortKey": -869
+      "metaSortKey": -862
     },
     {
       "_id": "req_a537e2ebcdb97ecc",
@@ -3014,7 +3172,7 @@
         "type": "bearer",
         "token": "{{ _.apiKey }}"
       },
-      "metaSortKey": -868
+      "metaSortKey": -861
     },
     {
       "_id": "req_f80345e330e99d28",
@@ -3046,7 +3204,7 @@
         "type": "bearer",
         "token": "{{ _.apiKey }}"
       },
-      "metaSortKey": -867
+      "metaSortKey": -860
     },
     {
       "_id": "fld_05e48074ddb8eaef",
@@ -3055,7 +3213,7 @@
       "name": "uploads",
       "description": "",
       "environment": {},
-      "metaSortKey": -866
+      "metaSortKey": -859
     },
     {
       "_id": "req_05d06f40985b4bbe",
@@ -3076,7 +3234,7 @@
         "type": "bearer",
         "token": "{{ _.apiKey }}"
       },
-      "metaSortKey": -865
+      "metaSortKey": -858
     },
     {
       "_id": "req_be30db6079eca09a",
@@ -3105,7 +3263,7 @@
         "type": "bearer",
         "token": "{{ _.apiKey }}"
       },
-      "metaSortKey": -864
+      "metaSortKey": -857
     },
     {
       "_id": "req_f492ed94a3c87233",
@@ -3126,7 +3284,7 @@
         "type": "bearer",
         "token": "{{ _.apiKey }}"
       },
-      "metaSortKey": -863
+      "metaSortKey": -856
     },
     {
       "_id": "req_608e266ea9df0395",
@@ -3147,7 +3305,7 @@
         "type": "bearer",
         "token": "{{ _.apiKey }}"
       },
-      "metaSortKey": -862
+      "metaSortKey": -855
     },
     {
       "_id": "req_33675fb683c9b783",
@@ -3176,7 +3334,7 @@
         "type": "bearer",
         "token": "{{ _.apiKey }}"
       },
-      "metaSortKey": -861
+      "metaSortKey": -854
     },
     {
       "_id": "req_8af209fd12c52935",
@@ -3197,7 +3355,7 @@
         "type": "bearer",
         "token": "{{ _.apiKey }}"
       },
-      "metaSortKey": -860
+      "metaSortKey": -853
     },
     {
       "_id": "req_92b0b5da706878b9",
@@ -3218,7 +3376,7 @@
         "type": "bearer",
         "token": "{{ _.apiKey }}"
       },
-      "metaSortKey": -859
+      "metaSortKey": -852
     },
     {
       "_id": "req_999d41f2e855d57d",
@@ -3247,7 +3405,7 @@
         "type": "bearer",
         "token": "{{ _.apiKey }}"
       },
-      "metaSortKey": -858
+      "metaSortKey": -851
     },
     {
       "_id": "req_9e9b9a4299df0e6f",
@@ -3268,7 +3426,7 @@
         "type": "bearer",
         "token": "{{ _.apiKey }}"
       },
-      "metaSortKey": -857
+      "metaSortKey": -850
     },
     {
       "_id": "fld_4327e26a53c9b44c",
@@ -3277,7 +3435,7 @@
       "name": "identity",
       "description": "",
       "environment": {},
-      "metaSortKey": -856
+      "metaSortKey": -849
     },
     {
       "_id": "req_0dd7ba435fb93b7a",
@@ -3298,7 +3456,7 @@
         "type": "bearer",
         "token": "{{ _.apiKey }}"
       },
-      "metaSortKey": -855
+      "metaSortKey": -848
     }
   ]
 }
