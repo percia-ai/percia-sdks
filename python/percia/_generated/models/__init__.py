@@ -117,8 +117,6 @@ from .complete_upload_response_200_container_type_1 import (
     CompleteUploadResponse200ContainerType1,
 )
 from .complete_upload_response_200_status import CompleteUploadResponse200Status
-from .confirm_talk_action_body import ConfirmTalkActionBody
-from .confirm_talk_action_body_via import ConfirmTalkActionBodyVia
 from .connect_with_key_body import ConnectWithKeyBody
 from .connect_with_key_body_severity import ConnectWithKeyBodySeverity
 from .connect_with_key_response_201 import ConnectWithKeyResponse201
@@ -175,7 +173,6 @@ from .create_link_camera_body import CreateLinkCameraBody
 from .create_link_camera_response_200 import CreateLinkCameraResponse200
 from .create_link_camera_response_201 import CreateLinkCameraResponse201
 from .create_site_body import CreateSiteBody
-from .create_talk_mic_token_response_200 import CreateTalkMicTokenResponse200
 from .create_upload_link_response_201 import CreateUploadLinkResponse201
 from .create_watch_body import CreateWatchBody
 from .create_watch_body_advanced import CreateWatchBodyAdvanced
@@ -255,10 +252,6 @@ from .delete_site_response_200 import DeleteSiteResponse200
 from .delete_site_zone_response_200 import DeleteSiteZoneResponse200
 from .delete_test_case_response_200 import DeleteTestCaseResponse200
 from .delete_watch_response_200 import DeleteWatchResponse200
-from .end_talk_handsfree_body import EndTalkHandsfreeBody
-from .end_talk_handsfree_body_outcome import EndTalkHandsfreeBodyOutcome
-from .end_talk_mic_hold_body import EndTalkMicHoldBody
-from .end_talk_mic_hold_body_outcome import EndTalkMicHoldBodyOutcome
 from .entity import Entity
 from .entity_state import EntityState
 from .error import Error
@@ -659,30 +652,6 @@ from .send_event_feedback_response_200_engine_type_0_state import (
 from .send_event_feedback_response_200_feedback import (
     SendEventFeedbackResponse200Feedback,
 )
-from .send_talk_message_body import SendTalkMessageBody
-from .send_talk_message_body_context import SendTalkMessageBodyContext
-from .send_talk_message_body_context_extras import SendTalkMessageBodyContextExtras
-from .send_talk_message_body_context_extras_count import (
-    SendTalkMessageBodyContextExtrasCount,
-)
-from .send_talk_message_body_context_extras_count_method import (
-    SendTalkMessageBodyContextExtrasCountMethod,
-)
-from .send_talk_message_body_context_extras_delivery import (
-    SendTalkMessageBodyContextExtrasDelivery,
-)
-from .send_talk_message_body_context_extras_site import (
-    SendTalkMessageBodyContextExtrasSite,
-)
-from .send_talk_message_body_context_mode import SendTalkMessageBodyContextMode
-from .send_talk_message_body_context_things_item import (
-    SendTalkMessageBodyContextThingsItem,
-)
-from .send_talk_message_body_context_things_item_kind import (
-    SendTalkMessageBodyContextThingsItemKind,
-)
-from .send_talk_message_body_history_item import SendTalkMessageBodyHistoryItem
-from .send_talk_message_body_history_item_role import SendTalkMessageBodyHistoryItemRole
 from .set_billing_cap_body import SetBillingCapBody
 from .set_billing_cap_response_200 import SetBillingCapResponse200
 from .set_watch_integrations_body import SetWatchIntegrationsBody
@@ -692,7 +661,6 @@ from .site_region import SiteRegion
 from .site_summary import SiteSummary
 from .site_watches_item import SiteWatchesItem
 from .site_watches_item_status import SiteWatchesItemStatus
-from .speak_talk_reply_body import SpeakTalkReplyBody
 from .start_camera_live_view_response_200 import StartCameraLiveViewResponse200
 from .start_connect_response_200 import StartConnectResponse200
 from .start_live_session_body import StartLiveSessionBody
@@ -930,8 +898,6 @@ __all__ = (
     "CompleteUploadResponse200CodecType1",
     "CompleteUploadResponse200ContainerType1",
     "CompleteUploadResponse200Status",
-    "ConfirmTalkActionBody",
-    "ConfirmTalkActionBodyVia",
     "Connection",
     "ConnectionDeliveriesWeekType0",
     "ConnectionLastDeliveryType0",
@@ -978,7 +944,6 @@ __all__ = (
     "CreateLinkCameraResponse200",
     "CreateLinkCameraResponse201",
     "CreateSiteBody",
-    "CreateTalkMicTokenResponse200",
     "CreateUploadLinkResponse201",
     "CreateWatchBody",
     "CreateWatchBodyAdvanced",
@@ -1028,10 +993,6 @@ __all__ = (
     "DeleteSiteZoneResponse200",
     "DeleteTestCaseResponse200",
     "DeleteWatchResponse200",
-    "EndTalkHandsfreeBody",
-    "EndTalkHandsfreeBodyOutcome",
-    "EndTalkMicHoldBody",
-    "EndTalkMicHoldBodyOutcome",
     "Entity",
     "EntityState",
     "Error",
@@ -1272,18 +1233,6 @@ __all__ = (
     "SendEventFeedbackResponse200EngineType0",
     "SendEventFeedbackResponse200EngineType0State",
     "SendEventFeedbackResponse200Feedback",
-    "SendTalkMessageBody",
-    "SendTalkMessageBodyContext",
-    "SendTalkMessageBodyContextExtras",
-    "SendTalkMessageBodyContextExtrasCount",
-    "SendTalkMessageBodyContextExtrasCountMethod",
-    "SendTalkMessageBodyContextExtrasDelivery",
-    "SendTalkMessageBodyContextExtrasSite",
-    "SendTalkMessageBodyContextMode",
-    "SendTalkMessageBodyContextThingsItem",
-    "SendTalkMessageBodyContextThingsItemKind",
-    "SendTalkMessageBodyHistoryItem",
-    "SendTalkMessageBodyHistoryItemRole",
     "SetBillingCapBody",
     "SetBillingCapResponse200",
     "SetWatchIntegrationsBody",
@@ -1293,7 +1242,6 @@ __all__ = (
     "SiteSummary",
     "SiteWatchesItem",
     "SiteWatchesItemStatus",
-    "SpeakTalkReplyBody",
     "StartCameraLiveViewResponse200",
     "StartConnectResponse200",
     "StartLiveSessionBody",
