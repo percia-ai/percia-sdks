@@ -120,6 +120,11 @@
       "key": "whipUrl",
       "value": "",
       "type": "string"
+    },
+    {
+      "key": "zoneId",
+      "value": "",
+      "type": "string"
     }
   ],
   "item": [
@@ -2454,7 +2459,7 @@
           "response": []
         },
         {
-          "name": "Make a camera from a public video link (rtsp, rtsps, http or https). Percia pulls it on its media host while a watch on it is active, so the camera then works like any other: use percia-cam://<id> as a watch's sourceUrl. The same link returns the same camera (200, existing true). A watch created with the link itself as sourceUrl does this for you. A private address (192.168.x.x, 10.x.x.x, localhost, an ONVIF/RTSP/Frigate/Home Assistant camera on a home network) is refused with 400 and a pointer to the Percia bridge. 404 unless link cameras are on.",
+          "name": "Make a camera from a public video link (rtsp, rtsps, http or https). Percia pulls it while a watch on it is active, so the camera then works like any other: use percia-cam://<id> as a watch's sourceUrl. The same link returns the same camera (200, existing true). A watch created with the link itself as sourceUrl does this for you. A private address (192.168.x.x, 10.x.x.x, localhost, an ONVIF/RTSP/Frigate/Home Assistant camera on a home network) is refused with 400 and a pointer to the Percia bridge. 404 unless link cameras are on.",
           "event": [
             {
               "listen": "test",
@@ -2512,7 +2517,7 @@
                 "link"
               ]
             },
-            "description": "operationId: createLinkCamera\n\nMake a camera from a public video link (rtsp, rtsps, http or https). Percia pulls it on its media host while a watch on it is active, so the camera then works like any other: use percia-cam://<id> as a watch's sourceUrl. The same link returns the same camera (200, existing true). A watch created with the link itself as sourceUrl does this for you. A private address (192.168.x.x, 10.x.x.x, localhost, an ONVIF/RTSP/Frigate/Home Assistant camera on a home network) is refused with 400 and a pointer to the Percia bridge. 404 unless link cameras are on.\n\nScopes: cameras:write."
+            "description": "operationId: createLinkCamera\n\nMake a camera from a public video link (rtsp, rtsps, http or https). Percia pulls it while a watch on it is active, so the camera then works like any other: use percia-cam://<id> as a watch's sourceUrl. The same link returns the same camera (200, existing true). A watch created with the link itself as sourceUrl does this for you. A private address (192.168.x.x, 10.x.x.x, localhost, an ONVIF/RTSP/Frigate/Home Assistant camera on a home network) is refused with 400 and a pointer to the Percia bridge. 404 unless link cameras are on.\n\nScopes: cameras:write."
           },
           "response": []
         },
@@ -6848,7 +6853,7 @@
           "response": []
         },
         {
-          "name": "Start a test. JSON {source: \"recent\", minutes?: 1..10} replays the camera's last minutes, {source: \"window\", from, minutes?: 1..10} an earlier time (up to 14 days back, ending at least a minute ago; the host's recording for about two hours, the sealed archive beyond that), {source: \"dataset\"} replays the dataset clips (the newest 40) and scores them: Caught = should_match clips the judge said yes on, False alarms = should_not and counterfactual clips it said yes on. Or multipart/form-data with `file` tests one uploaded clip (deleted afterwards; no labels, so no scores, only what it would alert on). Uses the pool's judge at half the camera's hourly cap. 10 tests an hour per user, one at a time per watch.",
+          "name": "Start a test. JSON {source: \"recent\", minutes?: 1..10} replays the camera's last minutes, {source: \"window\", from, minutes?: 1..10} an earlier time (up to 14 days back, ending at least a minute ago; recent recordings and the archive), {source: \"dataset\"} replays the dataset clips (the newest 40) and scores them: Caught = should_match clips the judge said yes on, False alarms = should_not and counterfactual clips it said yes on. Or multipart/form-data with `file` tests one uploaded clip (deleted afterwards; no labels, so no scores, only what it would alert on). Uses the pool's judge at half the camera's hourly cap. 10 tests an hour per user, one at a time per watch.",
           "event": [
             {
               "listen": "test",
@@ -6907,7 +6912,7 @@
                 "tests"
               ]
             },
-            "description": "operationId: startTestRun\n\nStart a test. JSON {source: \"recent\", minutes?: 1..10} replays the camera's last minutes, {source: \"window\", from, minutes?: 1..10} an earlier time (up to 14 days back, ending at least a minute ago; the host's recording for about two hours, the sealed archive beyond that), {source: \"dataset\"} replays the dataset clips (the newest 40) and scores them: Caught = should_match clips the judge said yes on, False alarms = should_not and counterfactual clips it said yes on. Or multipart/form-data with `file` tests one uploaded clip (deleted afterwards; no labels, so no scores, only what it would alert on). Uses the pool's judge at half the camera's hourly cap. 10 tests an hour per user, one at a time per watch.\n\nScopes: watches:write."
+            "description": "operationId: startTestRun\n\nStart a test. JSON {source: \"recent\", minutes?: 1..10} replays the camera's last minutes, {source: \"window\", from, minutes?: 1..10} an earlier time (up to 14 days back, ending at least a minute ago; recent recordings and the archive), {source: \"dataset\"} replays the dataset clips (the newest 40) and scores them: Caught = should_match clips the judge said yes on, False alarms = should_not and counterfactual clips it said yes on. Or multipart/form-data with `file` tests one uploaded clip (deleted afterwards; no labels, so no scores, only what it would alert on). Uses the pool's judge at half the camera's hourly cap. 10 tests an hour per user, one at a time per watch.\n\nScopes: watches:write."
           },
           "response": []
         },
@@ -7193,6 +7198,118 @@
               ]
             },
             "description": "operationId: getSiteZones\n\nList the named zones of a site: id, name, per-camera polygons, and whether the engine has seen them (advanced)\n\nThe named zones a site defines (`named_zones` of its context: polygons per camera, in fractions of the picture). Each says `observability.state: unvalidated`: defined, not yet shown to be seen by the engine. Name them in a watch with `advanced.conditions[].zone_ids` (engine lines that list the `zones` capability only; others answer 422 `not_supported_on_engine`).\n\nScopes: watches:read."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete a named zone (or, with ?cameraId=, its polygon on one camera) (advanced)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "var okCodes = [200];",
+                  "pm.test(\"status is a documented success code (\" + okCodes.join(\"/\") + \")\", function () {",
+                  "  if (okCodes.indexOf(pm.response.code) === -1) throw new Error(\"got \" + pm.response.code);",
+                  "});",
+                  "var body = null;",
+                  "try { body = pm.response.json(); } catch (e) { body = null; }",
+                  "pm.test(\"body is JSON\", function () {",
+                  "  if (body === null) throw new Error(\"response body is not JSON\");",
+                  "});",
+                  "pm.test(\"errors use the shared envelope\", function () {",
+                  "  if (pm.response.code < 400) return;",
+                  "  var e = null; try { e = pm.response.json(); } catch (x) { e = null; }",
+                  "  if (!e || typeof e.message !== \"string\") throw new Error(\"missing message\");",
+                  "  if (e.error && typeof e.error.code !== \"string\") throw new Error(\"missing error.code\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/sites/{{siteId}}/zones/{{zoneId}}?cameraId=",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "sites",
+                "{{siteId}}",
+                "zones",
+                "{{zoneId}}"
+              ],
+              "query": [
+                {
+                  "key": "cameraId",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Only remove the polygon drawn on this camera."
+                }
+              ]
+            },
+            "description": "operationId: deleteSiteZone\n\nDelete a named zone (or, with ?cameraId=, its polygon on one camera) (advanced)\n\nScopes: context:write, watches:delete.\n\nDestructive: also needs watches:delete (unless noted in the API description)."
+          },
+          "response": []
+        },
+        {
+          "name": "Draw or change one named zone on one camera (advanced): JSON `{cameraId, polygon: [{x, y}, ...], label?, aliases?}`, points are fractions of the picture, 0 to 1 from the top left",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "var okCodes = [200];",
+                  "pm.test(\"status is a documented success code (\" + okCodes.join(\"/\") + \")\", function () {",
+                  "  if (okCodes.indexOf(pm.response.code) === -1) throw new Error(\"got \" + pm.response.code);",
+                  "});",
+                  "var body = null;",
+                  "try { body = pm.response.json(); } catch (e) { body = null; }",
+                  "pm.test(\"body is JSON\", function () {",
+                  "  if (body === null) throw new Error(\"response body is not JSON\");",
+                  "});",
+                  "pm.test(\"errors use the shared envelope\", function () {",
+                  "  if (pm.response.code < 400) return;",
+                  "  var e = null; try { e = pm.response.json(); } catch (x) { e = null; }",
+                  "  if (!e || typeof e.message !== \"string\") throw new Error(\"missing message\");",
+                  "  if (e.error && typeof e.error.code !== \"string\") throw new Error(\"missing error.code\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/sites/{{siteId}}/zones/{{zoneId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "sites",
+                "{{siteId}}",
+                "zones",
+                "{{zoneId}}"
+              ]
+            },
+            "description": "operationId: putSiteZone\n\nDraw or change one named zone on one camera (advanced): JSON `{cameraId, polygon: [{x, y}, ...], label?, aliases?}`, points are fractions of the picture, 0 to 1 from the top left\n\nScopes: context:write."
           },
           "response": []
         },

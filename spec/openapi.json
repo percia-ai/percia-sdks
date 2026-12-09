@@ -769,6 +769,9 @@
                   "advanced_signal_undeclared",
                   "not_supported_on_engine",
                   "zone_unknown",
+                  "wrong_source",
+                  "vision_disabled",
+                  "invalid_credential",
                   "zone_needs_site",
                   "advanced_required",
                   "revision_mismatch",
@@ -4655,7 +4658,7 @@
           }
         },
         "security": [],
-        "summary": "Where this camera publishes right now. Authorization: Bearer <camera token>. Returns {whipUrl}: the camera's home relay host while it is up, else another up relay. Ask on every (re)connect so a relay failure moves the camera by itself; a client that stored the URL stays on that relay. 401 for a wrong or revoked token, 404 when cameras are switched off.",
+        "summary": "Where this camera publishes right now. Authorization: Bearer <camera token>. Returns {whipUrl}: the address this camera publishes to now. Ask on every (re)connect so a relay failure moves the camera by itself; a client that stored the URL stays on that relay. 401 for a wrong or revoked token, 404 when cameras are switched off.",
         "tags": [
           "cameras"
         ]
@@ -5153,7 +5156,7 @@
             ]
           }
         ],
-        "summary": "Make a camera from a public video link (rtsp, rtsps, http or https). Percia pulls it on its media host while a watch on it is active, so the camera then works like any other: use percia-cam://<id> as a watch's sourceUrl. The same link returns the same camera (200, existing true). A watch created with the link itself as sourceUrl does this for you. A private address (192.168.x.x, 10.x.x.x, localhost, an ONVIF/RTSP/Frigate/Home Assistant camera on a home network) is refused with 400 and a pointer to the Percia bridge. 404 unless link cameras are on.",
+        "summary": "Make a camera from a public video link (rtsp, rtsps, http or https). Percia pulls it while a watch on it is active, so the camera then works like any other: use percia-cam://<id> as a watch's sourceUrl. The same link returns the same camera (200, existing true). A watch created with the link itself as sourceUrl does this for you. A private address (192.168.x.x, 10.x.x.x, localhost, an ONVIF/RTSP/Frigate/Home Assistant camera on a home network) is refused with 400 and a pointer to the Percia bridge. 404 unless link cameras are on.",
         "tags": [
           "cameras"
         ],
@@ -12247,6 +12250,216 @@
         ]
       }
     },
+    "/sites/{id}/zones/{zoneId}": {
+      "delete": {
+        "operationId": "deleteSiteZone",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "zoneId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Only remove the polygon drawn on this camera.",
+            "in": "query",
+            "name": "cameraId",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object"
+                }
+              }
+            },
+            "description": "`{siteId, revision, changed, zones}`."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not signed in."
+          },
+          "402": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "payment_required: the last payment failed and the 48-hour grace is over. Body: error.code payment_required, paymentState blocked, billingUrl. Reads still work. Tell the person to update their payment method on the Billing page; do not retry."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "insufficient_scope: needs context:write and watches:delete."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not found."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "context:write",
+              "watches:delete"
+            ]
+          }
+        ],
+        "summary": "Delete a named zone (or, with ?cameraId=, its polygon on one camera) (advanced)",
+        "tags": [
+          "advanced"
+        ],
+        "x-percia-destructive": true,
+        "x-percia-scopes": [
+          "context:write",
+          "watches:delete"
+        ]
+      },
+      "put": {
+        "operationId": "putSiteZone",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "zoneId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object"
+                }
+              }
+            },
+            "description": "`{siteId, revision, changed, zones}` (the same list as GET /sites/{id}/zones). The zone is added to the site's `named_zones` when new; other cameras' polygons of the zone are kept. The site's running advanced watches re-plan on the new revision. Needs a line with the `zones` capability to be used by a watch."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Invalid field: a polygon of 3 to 64 points, each x and y between 0 and 1 (0,0 is the top left), not crossing itself; the camera must be yours."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not signed in."
+          },
+          "402": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "payment_required: the last payment failed and the 48-hour grace is over. Body: error.code payment_required, paymentState blocked, billingUrl. Reads still work. Tell the person to update their payment method on the Billing page; do not retry."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "insufficient_scope: needs context:write."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Not found, or advanced features are not available on this deployment."
+          },
+          "412": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "revision_mismatch: the context changed while the zone was written. Read it again."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": [
+              "context:write"
+            ]
+          }
+        ],
+        "summary": "Draw or change one named zone on one camera (advanced): JSON `{cameraId, polygon: [{x, y}, ...], label?, aliases?}`, points are fractions of the picture, 0 to 1 from the top left",
+        "tags": [
+          "advanced"
+        ],
+        "x-percia-scopes": [
+          "context:write"
+        ]
+      }
+    },
     "/status": {
       "get": {
         "operationId": "getStatus",
@@ -12359,8 +12572,104 @@
                         "pattern": "^[a-z][a-z0-9_-]{0,23}$",
                         "type": "string"
                       },
+                      "extras": {
+                        "properties": {
+                          "count": {
+                            "properties": {
+                              "conditionId": {
+                                "maxLength": 64,
+                                "minLength": 1,
+                                "type": "string"
+                              },
+                              "method": {
+                                "enum": [
+                                  "auto",
+                                  "box",
+                                  "pose",
+                                  "vlm_bucketed"
+                                ],
+                                "type": "string"
+                              },
+                              "valueMax": {
+                                "maximum": 100000,
+                                "minimum": 0,
+                                "type": "number"
+                              },
+                              "valueMin": {
+                                "maximum": 100000,
+                                "minimum": 0,
+                                "type": "number"
+                              },
+                              "words": {
+                                "maxLength": 200,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "conditionId",
+                              "method",
+                              "words"
+                            ],
+                            "type": "object"
+                          },
+                          "delivery": {
+                            "properties": {
+                              "lines": {
+                                "items": {
+                                  "maxLength": 200,
+                                  "type": "string"
+                                },
+                                "maxItems": 6,
+                                "type": "array"
+                              },
+                              "token": {
+                                "maxLength": 24000,
+                                "minLength": 20,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "token",
+                              "lines"
+                            ],
+                            "type": "object"
+                          },
+                          "name": {
+                            "maxLength": 60,
+                            "type": "string"
+                          },
+                          "site": {
+                            "properties": {
+                              "id": {
+                                "maxLength": 64,
+                                "minLength": 1,
+                                "type": "string"
+                              },
+                              "name": {
+                                "maxLength": 80,
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name"
+                            ],
+                            "type": "object"
+                          }
+                        },
+                        "type": "object",
+                        "x-internal": true
+                      },
                       "link": {
                         "pattern": "^link-\\d{1,2}$",
+                        "type": "string"
+                      },
+                      "mode": {
+                        "description": "A tester's replies are spoken: keep them short.",
+                        "enum": [
+                          "text",
+                          "voice"
+                        ],
                         "type": "string"
                       },
                       "sourceUrl": {
@@ -12818,7 +13127,7 @@
         "operationId": "startTalkHandsfree",
         "responses": {
           "200": {
-            "description": "`sessionId`, `token`, `url`, `speechModel`, turn silence settings, `maxSeconds`, `silenceSeconds`. The browser streams audio to AssemblyAI itself."
+            "description": "`sessionId`, `token`, `url`, `speechModel`, turn silence settings, `maxSeconds`, `silenceSeconds`. The browser streams audio to the speech service itself."
           },
           "401": {
             "content": {
@@ -13021,7 +13330,7 @@
                 }
               }
             },
-            "description": "Open `url` with `token` and `speech_model` within 30 seconds; record at most `maxSeconds`. The browser sends the audio to AssemblyAI itself."
+            "description": "Open `url` with `token` and `speech_model` within 30 seconds; record at most `maxSeconds`. The browser sends the audio to the speech service itself."
           },
           "401": {
             "content": {
@@ -20622,7 +20931,7 @@
             ]
           }
         ],
-        "summary": "Start a test. JSON {source: \"recent\", minutes?: 1..10} replays the camera's last minutes, {source: \"window\", from, minutes?: 1..10} an earlier time (up to 14 days back, ending at least a minute ago; the host's recording for about two hours, the sealed archive beyond that), {source: \"dataset\"} replays the dataset clips (the newest 40) and scores them: Caught = should_match clips the judge said yes on, False alarms = should_not and counterfactual clips it said yes on. Or multipart/form-data with `file` tests one uploaded clip (deleted afterwards; no labels, so no scores, only what it would alert on). Uses the pool's judge at half the camera's hourly cap. 10 tests an hour per user, one at a time per watch.",
+        "summary": "Start a test. JSON {source: \"recent\", minutes?: 1..10} replays the camera's last minutes, {source: \"window\", from, minutes?: 1..10} an earlier time (up to 14 days back, ending at least a minute ago; recent recordings and the archive), {source: \"dataset\"} replays the dataset clips (the newest 40) and scores them: Caught = should_match clips the judge said yes on, False alarms = should_not and counterfactual clips it said yes on. Or multipart/form-data with `file` tests one uploaded clip (deleted afterwards; no labels, so no scores, only what it would alert on). Uses the pool's judge at half the camera's hourly cap. 10 tests an hour per user, one at a time per watch.",
         "tags": [
           "tests"
         ],

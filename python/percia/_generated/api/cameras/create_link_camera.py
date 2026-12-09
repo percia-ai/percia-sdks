@@ -91,12 +91,12 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: CreateLinkCameraBody,
 ) -> Response[Union[CreateLinkCameraResponse200, CreateLinkCameraResponse201, Error]]:
-    """Make a camera from a public video link (rtsp, rtsps, http or https). Percia pulls it on its media
-    host while a watch on it is active, so the camera then works like any other: use percia-cam://<id>
-    as a watch's sourceUrl. The same link returns the same camera (200, existing true). A watch created
-    with the link itself as sourceUrl does this for you. A private address (192.168.x.x, 10.x.x.x,
-    localhost, an ONVIF/RTSP/Frigate/Home Assistant camera on a home network) is refused with 400 and a
-    pointer to the Percia bridge. 404 unless link cameras are on.
+    """Make a camera from a public video link (rtsp, rtsps, http or https). Percia pulls it while a watch
+    on it is active, so the camera then works like any other: use percia-cam://<id> as a watch's
+    sourceUrl. The same link returns the same camera (200, existing true). A watch created with the link
+    itself as sourceUrl does this for you. A private address (192.168.x.x, 10.x.x.x, localhost, an
+    ONVIF/RTSP/Frigate/Home Assistant camera on a home network) is refused with 400 and a pointer to the
+    Percia bridge. 404 unless link cameras are on.
 
     Args:
         body (CreateLinkCameraBody):
@@ -125,12 +125,12 @@ def sync(
     client: AuthenticatedClient,
     body: CreateLinkCameraBody,
 ) -> Optional[Union[CreateLinkCameraResponse200, CreateLinkCameraResponse201, Error]]:
-    """Make a camera from a public video link (rtsp, rtsps, http or https). Percia pulls it on its media
-    host while a watch on it is active, so the camera then works like any other: use percia-cam://<id>
-    as a watch's sourceUrl. The same link returns the same camera (200, existing true). A watch created
-    with the link itself as sourceUrl does this for you. A private address (192.168.x.x, 10.x.x.x,
-    localhost, an ONVIF/RTSP/Frigate/Home Assistant camera on a home network) is refused with 400 and a
-    pointer to the Percia bridge. 404 unless link cameras are on.
+    """Make a camera from a public video link (rtsp, rtsps, http or https). Percia pulls it while a watch
+    on it is active, so the camera then works like any other: use percia-cam://<id> as a watch's
+    sourceUrl. The same link returns the same camera (200, existing true). A watch created with the link
+    itself as sourceUrl does this for you. A private address (192.168.x.x, 10.x.x.x, localhost, an
+    ONVIF/RTSP/Frigate/Home Assistant camera on a home network) is refused with 400 and a pointer to the
+    Percia bridge. 404 unless link cameras are on.
 
     Args:
         body (CreateLinkCameraBody):
@@ -154,12 +154,12 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: CreateLinkCameraBody,
 ) -> Response[Union[CreateLinkCameraResponse200, CreateLinkCameraResponse201, Error]]:
-    """Make a camera from a public video link (rtsp, rtsps, http or https). Percia pulls it on its media
-    host while a watch on it is active, so the camera then works like any other: use percia-cam://<id>
-    as a watch's sourceUrl. The same link returns the same camera (200, existing true). A watch created
-    with the link itself as sourceUrl does this for you. A private address (192.168.x.x, 10.x.x.x,
-    localhost, an ONVIF/RTSP/Frigate/Home Assistant camera on a home network) is refused with 400 and a
-    pointer to the Percia bridge. 404 unless link cameras are on.
+    """Make a camera from a public video link (rtsp, rtsps, http or https). Percia pulls it while a watch
+    on it is active, so the camera then works like any other: use percia-cam://<id> as a watch's
+    sourceUrl. The same link returns the same camera (200, existing true). A watch created with the link
+    itself as sourceUrl does this for you. A private address (192.168.x.x, 10.x.x.x, localhost, an
+    ONVIF/RTSP/Frigate/Home Assistant camera on a home network) is refused with 400 and a pointer to the
+    Percia bridge. 404 unless link cameras are on.
 
     Args:
         body (CreateLinkCameraBody):
@@ -186,12 +186,12 @@ async def asyncio(
     client: AuthenticatedClient,
     body: CreateLinkCameraBody,
 ) -> Optional[Union[CreateLinkCameraResponse200, CreateLinkCameraResponse201, Error]]:
-    """Make a camera from a public video link (rtsp, rtsps, http or https). Percia pulls it on its media
-    host while a watch on it is active, so the camera then works like any other: use percia-cam://<id>
-    as a watch's sourceUrl. The same link returns the same camera (200, existing true). A watch created
-    with the link itself as sourceUrl does this for you. A private address (192.168.x.x, 10.x.x.x,
-    localhost, an ONVIF/RTSP/Frigate/Home Assistant camera on a home network) is refused with 400 and a
-    pointer to the Percia bridge. 404 unless link cameras are on.
+    """Make a camera from a public video link (rtsp, rtsps, http or https). Percia pulls it while a watch
+    on it is active, so the camera then works like any other: use percia-cam://<id> as a watch's
+    sourceUrl. The same link returns the same camera (200, existing true). A watch created with the link
+    itself as sourceUrl does this for you. A private address (192.168.x.x, 10.x.x.x, localhost, an
+    ONVIF/RTSP/Frigate/Home Assistant camera on a home network) is refused with 400 and a pointer to the
+    Percia bridge. 404 unless link cameras are on.
 
     Args:
         body (CreateLinkCameraBody):

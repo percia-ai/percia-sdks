@@ -2,6 +2,10 @@
 
 Per-package changelogs: [typescript](typescript/CHANGELOG.md), [cli](cli/CHANGELOG.md), [python](python/CHANGELOG.md).
 
+## Unreleased
+
+- Synced with the live API document of 2026-12-09 (173 operations): new `putSiteZone` (`PUT /sites/{id}/zones/{zoneId}`) and `deleteSiteZone` (`DELETE /sites/{id}/zones/{zoneId}`), and clearer descriptions on `getCameraWhipUrl`, `createLinkCamera`, `sendTalkMessage`, `startTalkHandsfree`, `createTalkMicToken` and `startTestRun`. Package metadata (author and support email) now points at support@percia.ai. No other API or behaviour change.
+
 ## 0.5.0 (2026-12-05)
 
 - Synced with the live API document of 2026-12-05 (171 operations): Live (Beta) sessions on your own cameras: `startLiveSession` (`POST /live/sessions`), `listLiveSessions`, `getLiveSession`, `listLiveSessionEvents`, `askLiveSession` (ask what the camera sees now) and `stopLiveSession`. New error codes: `live_busy`, `live_limit`, `live_starting`, `live_disabled`, `camera_not_found`, `session_ended`. Additive: no operation removed or renamed.

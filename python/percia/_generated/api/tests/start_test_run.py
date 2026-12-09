@@ -106,12 +106,11 @@ def sync_detailed(
 ) -> Response[Union[Error, StartTestRunResponse201]]:
     r"""Start a test. JSON {source: \"recent\", minutes?: 1..10} replays the camera's last minutes, {source:
     \"window\", from, minutes?: 1..10} an earlier time (up to 14 days back, ending at least a minute
-    ago; the host's recording for about two hours, the sealed archive beyond that), {source:
-    \"dataset\"} replays the dataset clips (the newest 40) and scores them: Caught = should_match clips
-    the judge said yes on, False alarms = should_not and counterfactual clips it said yes on. Or
-    multipart/form-data with `file` tests one uploaded clip (deleted afterwards; no labels, so no
-    scores, only what it would alert on). Uses the pool's judge at half the camera's hourly cap. 10
-    tests an hour per user, one at a time per watch.
+    ago; recent recordings and the archive), {source: \"dataset\"} replays the dataset clips (the newest
+    40) and scores them: Caught = should_match clips the judge said yes on, False alarms = should_not
+    and counterfactual clips it said yes on. Or multipart/form-data with `file` tests one uploaded clip
+    (deleted afterwards; no labels, so no scores, only what it would alert on). Uses the pool's judge at
+    half the camera's hourly cap. 10 tests an hour per user, one at a time per watch.
 
     Args:
         id (str):
@@ -145,12 +144,11 @@ def sync(
 ) -> Optional[Union[Error, StartTestRunResponse201]]:
     r"""Start a test. JSON {source: \"recent\", minutes?: 1..10} replays the camera's last minutes, {source:
     \"window\", from, minutes?: 1..10} an earlier time (up to 14 days back, ending at least a minute
-    ago; the host's recording for about two hours, the sealed archive beyond that), {source:
-    \"dataset\"} replays the dataset clips (the newest 40) and scores them: Caught = should_match clips
-    the judge said yes on, False alarms = should_not and counterfactual clips it said yes on. Or
-    multipart/form-data with `file` tests one uploaded clip (deleted afterwards; no labels, so no
-    scores, only what it would alert on). Uses the pool's judge at half the camera's hourly cap. 10
-    tests an hour per user, one at a time per watch.
+    ago; recent recordings and the archive), {source: \"dataset\"} replays the dataset clips (the newest
+    40) and scores them: Caught = should_match clips the judge said yes on, False alarms = should_not
+    and counterfactual clips it said yes on. Or multipart/form-data with `file` tests one uploaded clip
+    (deleted afterwards; no labels, so no scores, only what it would alert on). Uses the pool's judge at
+    half the camera's hourly cap. 10 tests an hour per user, one at a time per watch.
 
     Args:
         id (str):
@@ -179,12 +177,11 @@ async def asyncio_detailed(
 ) -> Response[Union[Error, StartTestRunResponse201]]:
     r"""Start a test. JSON {source: \"recent\", minutes?: 1..10} replays the camera's last minutes, {source:
     \"window\", from, minutes?: 1..10} an earlier time (up to 14 days back, ending at least a minute
-    ago; the host's recording for about two hours, the sealed archive beyond that), {source:
-    \"dataset\"} replays the dataset clips (the newest 40) and scores them: Caught = should_match clips
-    the judge said yes on, False alarms = should_not and counterfactual clips it said yes on. Or
-    multipart/form-data with `file` tests one uploaded clip (deleted afterwards; no labels, so no
-    scores, only what it would alert on). Uses the pool's judge at half the camera's hourly cap. 10
-    tests an hour per user, one at a time per watch.
+    ago; recent recordings and the archive), {source: \"dataset\"} replays the dataset clips (the newest
+    40) and scores them: Caught = should_match clips the judge said yes on, False alarms = should_not
+    and counterfactual clips it said yes on. Or multipart/form-data with `file` tests one uploaded clip
+    (deleted afterwards; no labels, so no scores, only what it would alert on). Uses the pool's judge at
+    half the camera's hourly cap. 10 tests an hour per user, one at a time per watch.
 
     Args:
         id (str):
@@ -216,12 +213,11 @@ async def asyncio(
 ) -> Optional[Union[Error, StartTestRunResponse201]]:
     r"""Start a test. JSON {source: \"recent\", minutes?: 1..10} replays the camera's last minutes, {source:
     \"window\", from, minutes?: 1..10} an earlier time (up to 14 days back, ending at least a minute
-    ago; the host's recording for about two hours, the sealed archive beyond that), {source:
-    \"dataset\"} replays the dataset clips (the newest 40) and scores them: Caught = should_match clips
-    the judge said yes on, False alarms = should_not and counterfactual clips it said yes on. Or
-    multipart/form-data with `file` tests one uploaded clip (deleted afterwards; no labels, so no
-    scores, only what it would alert on). Uses the pool's judge at half the camera's hourly cap. 10
-    tests an hour per user, one at a time per watch.
+    ago; recent recordings and the archive), {source: \"dataset\"} replays the dataset clips (the newest
+    40) and scores them: Caught = should_match clips the judge said yes on, False alarms = should_not
+    and counterfactual clips it said yes on. Or multipart/form-data with `file` tests one uploaded clip
+    (deleted afterwards; no labels, so no scores, only what it would alert on). Uses the pool's judge at
+    half the camera's hourly cap. 10 tests an hour per user, one at a time per watch.
 
     Args:
         id (str):

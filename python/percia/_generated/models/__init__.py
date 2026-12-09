@@ -252,6 +252,7 @@ from .delete_dataset_clip_response_200 import DeleteDatasetClipResponse200
 from .delete_hook_response_200 import DeleteHookResponse200
 from .delete_integration_response_200 import DeleteIntegrationResponse200
 from .delete_site_response_200 import DeleteSiteResponse200
+from .delete_site_zone_response_200 import DeleteSiteZoneResponse200
 from .delete_test_case_response_200 import DeleteTestCaseResponse200
 from .delete_watch_response_200 import DeleteWatchResponse200
 from .end_talk_handsfree_body import EndTalkHandsfreeBody
@@ -630,6 +631,7 @@ from .put_site_context_response_200_open_requests_item import (
 from .put_site_context_response_200_open_requests_item_request import (
     PutSiteContextResponse200OpenRequestsItemRequest,
 )
+from .put_site_zone_response_200 import PutSiteZoneResponse200
 from .redeem_credit_code_body import RedeemCreditCodeBody
 from .redeem_credit_code_response_200 import RedeemCreditCodeResponse200
 from .register_device_body import RegisterDeviceBody
@@ -659,6 +661,20 @@ from .send_event_feedback_response_200_feedback import (
 )
 from .send_talk_message_body import SendTalkMessageBody
 from .send_talk_message_body_context import SendTalkMessageBodyContext
+from .send_talk_message_body_context_extras import SendTalkMessageBodyContextExtras
+from .send_talk_message_body_context_extras_count import (
+    SendTalkMessageBodyContextExtrasCount,
+)
+from .send_talk_message_body_context_extras_count_method import (
+    SendTalkMessageBodyContextExtrasCountMethod,
+)
+from .send_talk_message_body_context_extras_delivery import (
+    SendTalkMessageBodyContextExtrasDelivery,
+)
+from .send_talk_message_body_context_extras_site import (
+    SendTalkMessageBodyContextExtrasSite,
+)
+from .send_talk_message_body_context_mode import SendTalkMessageBodyContextMode
 from .send_talk_message_body_context_things_item import (
     SendTalkMessageBodyContextThingsItem,
 )
@@ -1009,6 +1025,7 @@ __all__ = (
     "DeleteHookResponse200",
     "DeleteIntegrationResponse200",
     "DeleteSiteResponse200",
+    "DeleteSiteZoneResponse200",
     "DeleteTestCaseResponse200",
     "DeleteWatchResponse200",
     "EndTalkHandsfreeBody",
@@ -1233,6 +1250,7 @@ __all__ = (
     "PutSiteContextResponse200Context",
     "PutSiteContextResponse200OpenRequestsItem",
     "PutSiteContextResponse200OpenRequestsItemRequest",
+    "PutSiteZoneResponse200",
     "RedeemCreditCodeBody",
     "RedeemCreditCodeResponse200",
     "RegisterDeviceBody",
@@ -1256,6 +1274,12 @@ __all__ = (
     "SendEventFeedbackResponse200Feedback",
     "SendTalkMessageBody",
     "SendTalkMessageBodyContext",
+    "SendTalkMessageBodyContextExtras",
+    "SendTalkMessageBodyContextExtrasCount",
+    "SendTalkMessageBodyContextExtrasCountMethod",
+    "SendTalkMessageBodyContextExtrasDelivery",
+    "SendTalkMessageBodyContextExtrasSite",
+    "SendTalkMessageBodyContextMode",
     "SendTalkMessageBodyContextThingsItem",
     "SendTalkMessageBodyContextThingsItemKind",
     "SendTalkMessageBodyHistoryItem",

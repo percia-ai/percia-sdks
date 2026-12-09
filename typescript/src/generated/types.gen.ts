@@ -261,7 +261,7 @@ export type Entity = {
  */
 export type Error = {
     error: {
-        code: 'unauthenticated' | 'invalid_api_key' | 'insufficient_scope' | 'not_found' | 'invalid_request' | 'rate_limited' | 'bot_check_failed' | 'conflict' | 'forbidden' | 'internal' | 'instant_disabled' | 'daily_cap' | 'ip_cap' | 'pairing_invalid' | 'camera_in_use' | 'unsupported_type' | 'too_large' | 'too_long' | 'bad_container' | 'bad_codec' | 'bad_part' | 'upload_limit' | 'invalid_url' | 'fetch_failed' | 'in_use' | 'draft_closed' | 'draft_ready' | 'draft_refused' | 'draft_too_long' | 'draft_not_ready' | 'draft_changed' | 'draft_multi_watch' | 'draft_unreadable' | 'clarification_needed' | 'unsupported_not_acknowledged' | 'layer_unconfigured' | 'layer_budget' | 'layer_unavailable' | 'wrong_kind' | 'demo_unavailable' | 'demo_capped' | 'session_frames' | 'session_over' | 'bad_token' | 'judge_failed' | 'camera_limit' | 'goal_not_allowed' | 'agent_limit' | 'nothing_to_publish' | 'agent_in_use' | 'agent_not_published' | 'agent_deploy_unavailable' | 'builder_unavailable' | 'gone' | 'site_limit' | 'ask_unavailable' | 'judge_unavailable' | 'live_unavailable' | 'live_busy' | 'live_limit' | 'live_starting' | 'live_disabled' | 'camera_not_found' | 'session_ended' | 'camera_offline' | 'plan_limit' | 'key_invalid' | 'keys_unavailable' | 'selling_disabled' | 'payment_required' | 'integration_unavailable' | 'reauth_required' | 'deletion_incomplete' | 'code_invalid' | 'code_already_redeemed' | 'code_fully_claimed' | 'event_unavailable' | 'event_full' | 'discord_not_configured' | 'card_required' | 'already_subscribed' | 'advanced_unavailable' | 'advanced_needs_percia_camera' | 'advanced_signal_undeclared' | 'not_supported_on_engine' | 'zone_unknown' | 'zone_needs_site' | 'advanced_required' | 'revision_mismatch' | 'context_limit' | 'signal_rejected' | 'signals_unavailable' | 'voice_limit' | 'voice_unavailable' | 'event_here' | 'tests_unavailable' | 'test_running' | 'clip_unavailable';
+        code: 'unauthenticated' | 'invalid_api_key' | 'insufficient_scope' | 'not_found' | 'invalid_request' | 'rate_limited' | 'bot_check_failed' | 'conflict' | 'forbidden' | 'internal' | 'instant_disabled' | 'daily_cap' | 'ip_cap' | 'pairing_invalid' | 'camera_in_use' | 'unsupported_type' | 'too_large' | 'too_long' | 'bad_container' | 'bad_codec' | 'bad_part' | 'upload_limit' | 'invalid_url' | 'fetch_failed' | 'in_use' | 'draft_closed' | 'draft_ready' | 'draft_refused' | 'draft_too_long' | 'draft_not_ready' | 'draft_changed' | 'draft_multi_watch' | 'draft_unreadable' | 'clarification_needed' | 'unsupported_not_acknowledged' | 'layer_unconfigured' | 'layer_budget' | 'layer_unavailable' | 'wrong_kind' | 'demo_unavailable' | 'demo_capped' | 'session_frames' | 'session_over' | 'bad_token' | 'judge_failed' | 'camera_limit' | 'goal_not_allowed' | 'agent_limit' | 'nothing_to_publish' | 'agent_in_use' | 'agent_not_published' | 'agent_deploy_unavailable' | 'builder_unavailable' | 'gone' | 'site_limit' | 'ask_unavailable' | 'judge_unavailable' | 'live_unavailable' | 'live_busy' | 'live_limit' | 'live_starting' | 'live_disabled' | 'camera_not_found' | 'session_ended' | 'camera_offline' | 'plan_limit' | 'key_invalid' | 'keys_unavailable' | 'selling_disabled' | 'payment_required' | 'integration_unavailable' | 'reauth_required' | 'deletion_incomplete' | 'code_invalid' | 'code_already_redeemed' | 'code_fully_claimed' | 'event_unavailable' | 'event_full' | 'discord_not_configured' | 'card_required' | 'already_subscribed' | 'advanced_unavailable' | 'advanced_needs_percia_camera' | 'advanced_signal_undeclared' | 'not_supported_on_engine' | 'zone_unknown' | 'wrong_source' | 'vision_disabled' | 'invalid_credential' | 'zone_needs_site' | 'advanced_required' | 'revision_mismatch' | 'context_limit' | 'signal_rejected' | 'signals_unavailable' | 'voice_limit' | 'voice_unavailable' | 'event_here' | 'tests_unavailable' | 'test_running' | 'clip_unavailable';
         /**
          * Name of the offending request field, on validation errors.
          */
@@ -5302,6 +5302,103 @@ export type GetSiteZonesResponses = {
 
 export type GetSiteZonesResponse = GetSiteZonesResponses[keyof GetSiteZonesResponses];
 
+export type DeleteSiteZoneData = {
+    body?: never;
+    path: {
+        id: string;
+        zoneId: string;
+    };
+    query?: {
+        /**
+         * Only remove the polygon drawn on this camera.
+         */
+        cameraId?: string;
+    };
+    url: '/sites/{id}/zones/{zoneId}';
+};
+
+export type DeleteSiteZoneErrors = {
+    /**
+     * Not signed in.
+     */
+    401: Error;
+    /**
+     * payment_required: the last payment failed and the 48-hour grace is over. Body: error.code payment_required, paymentState blocked, billingUrl. Reads still work. Tell the person to update their payment method on the Billing page; do not retry.
+     */
+    402: Error;
+    /**
+     * insufficient_scope: needs context:write and watches:delete.
+     */
+    403: Error;
+    /**
+     * Not found.
+     */
+    404: Error;
+};
+
+export type DeleteSiteZoneError = DeleteSiteZoneErrors[keyof DeleteSiteZoneErrors];
+
+export type DeleteSiteZoneResponses = {
+    /**
+     * `{siteId, revision, changed, zones}`.
+     */
+    200: {
+        [key: string]: unknown;
+    };
+};
+
+export type DeleteSiteZoneResponse = DeleteSiteZoneResponses[keyof DeleteSiteZoneResponses];
+
+export type PutSiteZoneData = {
+    body?: never;
+    path: {
+        id: string;
+        zoneId: string;
+    };
+    query?: never;
+    url: '/sites/{id}/zones/{zoneId}';
+};
+
+export type PutSiteZoneErrors = {
+    /**
+     * Invalid field: a polygon of 3 to 64 points, each x and y between 0 and 1 (0,0 is the top left), not crossing itself; the camera must be yours.
+     */
+    400: Error;
+    /**
+     * Not signed in.
+     */
+    401: Error;
+    /**
+     * payment_required: the last payment failed and the 48-hour grace is over. Body: error.code payment_required, paymentState blocked, billingUrl. Reads still work. Tell the person to update their payment method on the Billing page; do not retry.
+     */
+    402: Error;
+    /**
+     * insufficient_scope: needs context:write.
+     */
+    403: Error;
+    /**
+     * Not found, or advanced features are not available on this deployment.
+     */
+    404: Error;
+    /**
+     * revision_mismatch: the context changed while the zone was written. Read it again.
+     */
+    412: Error;
+};
+
+export type PutSiteZoneError = PutSiteZoneErrors[keyof PutSiteZoneErrors];
+
+export type PutSiteZoneResponses = {
+    /**
+     * `{siteId, revision, changed, zones}` (the same list as GET /sites/{id}/zones). The zone is added to the site's `named_zones` when new; other cameras' polygons of the zone are kept. The site's running advanced watches re-plan on the new revision. Needs a line with the `zones` capability to be used by a watch.
+     */
+    200: {
+        [key: string]: unknown;
+    };
+};
+
+export type PutSiteZoneResponse = PutSiteZoneResponses[keyof PutSiteZoneResponses];
+
 export type GetStatusData = {
     body?: never;
     path?: never;
@@ -5376,7 +5473,29 @@ export type SendTalkMessageData = {
              * The engine a tester chose for the open draft (checked on the server).
              */
             engine?: string;
+            extras?: {
+                count?: {
+                    conditionId: string;
+                    method: 'auto' | 'box' | 'pose' | 'vlm_bucketed';
+                    valueMax?: number;
+                    valueMin?: number;
+                    words: string;
+                };
+                delivery?: {
+                    lines: Array<string>;
+                    token: string;
+                };
+                name?: string;
+                site?: {
+                    id: string;
+                    name: string;
+                };
+            };
             link?: string;
+            /**
+             * A tester's replies are spoken: keep them short.
+             */
+            mode?: 'text' | 'voice';
             /**
              * The video link or uploaded file chosen on screen, kept by the page until another source is chosen.
              */
@@ -5613,7 +5732,7 @@ export type StartTalkHandsfreeError = StartTalkHandsfreeErrors[keyof StartTalkHa
 
 export type StartTalkHandsfreeResponses = {
     /**
-     * `sessionId`, `token`, `url`, `speechModel`, turn silence settings, `maxSeconds`, `silenceSeconds`. The browser streams audio to AssemblyAI itself.
+     * `sessionId`, `token`, `url`, `speechModel`, turn silence settings, `maxSeconds`, `silenceSeconds`. The browser streams audio to the speech service itself.
      */
     200: unknown;
 };
@@ -5703,7 +5822,7 @@ export type CreateTalkMicTokenError = CreateTalkMicTokenErrors[keyof CreateTalkM
 
 export type CreateTalkMicTokenResponses = {
     /**
-     * Open `url` with `token` and `speech_model` within 30 seconds; record at most `maxSeconds`. The browser sends the audio to AssemblyAI itself.
+     * Open `url` with `token` and `speech_model` within 30 seconds; record at most `maxSeconds`. The browser sends the audio to the speech service itself.
      */
     200: {
         holdId?: string;

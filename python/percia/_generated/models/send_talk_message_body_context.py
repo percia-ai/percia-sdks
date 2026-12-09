@@ -10,9 +10,13 @@ from uuid import UUID
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..models.send_talk_message_body_context_mode import SendTalkMessageBodyContextMode
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.send_talk_message_body_context_extras import (
+        SendTalkMessageBodyContextExtras,
+    )
     from ..models.send_talk_message_body_context_things_item import (
         SendTalkMessageBodyContextThingsItem,
     )
@@ -31,7 +35,9 @@ class SendTalkMessageBodyContext:
         camera_id (Union[Unset, str]):
         draft_id (Union[Unset, UUID]):
         engine (Union[Unset, str]): The engine a tester chose for the open draft (checked on the server).
+        extras (Union[Unset, SendTalkMessageBodyContextExtras]):
         link (Union[Unset, str]):
+        mode (Union[Unset, SendTalkMessageBodyContextMode]): A tester's replies are spoken: keep them short.
         source_url (Union[Unset, str]): The video link or uploaded file chosen on screen, kept by the page until another
             source is chosen.
         start_asked (Union[Unset, bool]): The person's own message asked to start, and the page starts a ready watch by
@@ -47,7 +53,9 @@ class SendTalkMessageBodyContext:
     camera_id: Union[Unset, str] = UNSET
     draft_id: Union[Unset, UUID] = UNSET
     engine: Union[Unset, str] = UNSET
+    extras: Union[Unset, "SendTalkMessageBodyContextExtras"] = UNSET
     link: Union[Unset, str] = UNSET
+    mode: Union[Unset, SendTalkMessageBodyContextMode] = UNSET
     source_url: Union[Unset, str] = UNSET
     start_asked: Union[Unset, bool] = UNSET
     things: Union[Unset, list["SendTalkMessageBodyContextThingsItem"]] = UNSET
@@ -69,7 +77,15 @@ class SendTalkMessageBodyContext:
 
         engine = self.engine
 
+        extras: Union[Unset, dict[str, Any]] = UNSET
+        if not isinstance(self.extras, Unset):
+            extras = self.extras.to_dict()
+
         link = self.link
+
+        mode: Union[Unset, str] = UNSET
+        if not isinstance(self.mode, Unset):
+            mode = self.mode.value
 
         source_url = self.source_url
 
@@ -101,8 +117,12 @@ class SendTalkMessageBodyContext:
             field_dict["draftId"] = draft_id
         if engine is not UNSET:
             field_dict["engine"] = engine
+        if extras is not UNSET:
+            field_dict["extras"] = extras
         if link is not UNSET:
             field_dict["link"] = link
+        if mode is not UNSET:
+            field_dict["mode"] = mode
         if source_url is not UNSET:
             field_dict["sourceUrl"] = source_url
         if start_asked is not UNSET:
@@ -120,6 +140,9 @@ class SendTalkMessageBodyContext:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.send_talk_message_body_context_extras import (
+            SendTalkMessageBodyContextExtras,
+        )
         from ..models.send_talk_message_body_context_things_item import (
             SendTalkMessageBodyContextThingsItem,
         )
@@ -140,7 +163,21 @@ class SendTalkMessageBodyContext:
 
         engine = d.pop("engine", UNSET)
 
+        _extras = d.pop("extras", UNSET)
+        extras: Union[Unset, SendTalkMessageBodyContextExtras]
+        if isinstance(_extras, Unset):
+            extras = UNSET
+        else:
+            extras = SendTalkMessageBodyContextExtras.from_dict(_extras)
+
         link = d.pop("link", UNSET)
+
+        _mode = d.pop("mode", UNSET)
+        mode: Union[Unset, SendTalkMessageBodyContextMode]
+        if isinstance(_mode, Unset):
+            mode = UNSET
+        else:
+            mode = SendTalkMessageBodyContextMode(_mode)
 
         source_url = d.pop("sourceUrl", UNSET)
 
@@ -165,7 +202,9 @@ class SendTalkMessageBodyContext:
             camera_id=camera_id,
             draft_id=draft_id,
             engine=engine,
+            extras=extras,
             link=link,
+            mode=mode,
             source_url=source_url,
             start_asked=start_asked,
             things=things,

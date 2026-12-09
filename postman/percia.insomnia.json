@@ -47,7 +47,8 @@
         "version": "",
         "watchId": "",
         "webhookSecret": "",
-        "whipUrl": ""
+        "whipUrl": "",
+        "zoneId": ""
       }
     },
     {
@@ -1069,11 +1070,11 @@
       "metaSortKey": -955
     },
     {
-      "_id": "req_ddade29412d226b4",
+      "_id": "req_20ebbcb49d60cc4d",
       "_type": "request",
       "parentId": "fld_44e50d96137af533",
-      "name": "Make a camera from a public video link (rtsp, rtsps, http or https). Percia pulls it on its media host while a watch on it is active, so the camera then works like any other: use percia-cam://<id> as a watch's sourceUrl. The same link returns the same camera (200, existing true). A watch created with the link itself as sourceUrl does this for you. A private address (192.168.x.x, 10.x.x.x, localhost, an ONVIF/RTSP/Frigate/Home Assistant camera on a home network) is refused with 400 and a pointer to the Percia bridge. 404 unless link cameras are on.",
-      "description": "operationId: createLinkCamera\n\nMake a camera from a public video link (rtsp, rtsps, http or https). Percia pulls it on its media host while a watch on it is active, so the camera then works like any other: use percia-cam://<id> as a watch's sourceUrl. The same link returns the same camera (200, existing true). A watch created with the link itself as sourceUrl does this for you. A private address (192.168.x.x, 10.x.x.x, localhost, an ONVIF/RTSP/Frigate/Home Assistant camera on a home network) is refused with 400 and a pointer to the Percia bridge. 404 unless link cameras are on.\n\nScopes: cameras:write.",
+      "name": "Make a camera from a public video link (rtsp, rtsps, http or https). Percia pulls it while a watch on it is active, so the camera then works like any other: use percia-cam://<id> as a watch's sourceUrl. The same link returns the same camera (200, existing true). A watch created with the link itself as sourceUrl does this for you. A private address (192.168.x.x, 10.x.x.x, localhost, an ONVIF/RTSP/Frigate/Home Assistant camera on a home network) is refused with 400 and a pointer to the Percia bridge. 404 unless link cameras are on.",
+      "description": "operationId: createLinkCamera\n\nMake a camera from a public video link (rtsp, rtsps, http or https). Percia pulls it while a watch on it is active, so the camera then works like any other: use percia-cam://<id> as a watch's sourceUrl. The same link returns the same camera (200, existing true). A watch created with the link itself as sourceUrl does this for you. A private address (192.168.x.x, 10.x.x.x, localhost, an ONVIF/RTSP/Frigate/Home Assistant camera on a home network) is refused with 400 and a pointer to the Percia bridge. 404 unless link cameras are on.\n\nScopes: cameras:write.",
       "method": "POST",
       "url": "{{ _.baseUrl }}/api/cameras/link",
       "parameters": [],
@@ -3016,11 +3017,11 @@
       "metaSortKey": -868
     },
     {
-      "_id": "req_61277825517a802e",
+      "_id": "req_280c07946249b85c",
       "_type": "request",
       "parentId": "fld_3a25a2dfe7e8e38e",
-      "name": "Start a test. JSON {source: \"recent\", minutes?: 1..10} replays the camera's last minutes, {source: \"window\", from, minutes?: 1..10} an earlier time (up to 14 days back, ending at least a minute ago; the host's recording for about two hours, the sealed archive beyond that), {source: \"dataset\"} replays the dataset clips (the newest 40) and scores them: Caught = should_match clips the judge said yes on, False alarms = should_not and counterfactual clips it said yes on. Or multipart/form-data with `file` tests one uploaded clip (deleted afterwards; no labels, so no scores, only what it would alert on). Uses the pool's judge at half the camera's hourly cap. 10 tests an hour per user, one at a time per watch.",
-      "description": "operationId: startTestRun\n\nStart a test. JSON {source: \"recent\", minutes?: 1..10} replays the camera's last minutes, {source: \"window\", from, minutes?: 1..10} an earlier time (up to 14 days back, ending at least a minute ago; the host's recording for about two hours, the sealed archive beyond that), {source: \"dataset\"} replays the dataset clips (the newest 40) and scores them: Caught = should_match clips the judge said yes on, False alarms = should_not and counterfactual clips it said yes on. Or multipart/form-data with `file` tests one uploaded clip (deleted afterwards; no labels, so no scores, only what it would alert on). Uses the pool's judge at half the camera's hourly cap. 10 tests an hour per user, one at a time per watch.\n\nScopes: watches:write.",
+      "name": "Start a test. JSON {source: \"recent\", minutes?: 1..10} replays the camera's last minutes, {source: \"window\", from, minutes?: 1..10} an earlier time (up to 14 days back, ending at least a minute ago; recent recordings and the archive), {source: \"dataset\"} replays the dataset clips (the newest 40) and scores them: Caught = should_match clips the judge said yes on, False alarms = should_not and counterfactual clips it said yes on. Or multipart/form-data with `file` tests one uploaded clip (deleted afterwards; no labels, so no scores, only what it would alert on). Uses the pool's judge at half the camera's hourly cap. 10 tests an hour per user, one at a time per watch.",
+      "description": "operationId: startTestRun\n\nStart a test. JSON {source: \"recent\", minutes?: 1..10} replays the camera's last minutes, {source: \"window\", from, minutes?: 1..10} an earlier time (up to 14 days back, ending at least a minute ago; recent recordings and the archive), {source: \"dataset\"} replays the dataset clips (the newest 40) and scores them: Caught = should_match clips the judge said yes on, False alarms = should_not and counterfactual clips it said yes on. Or multipart/form-data with `file` tests one uploaded clip (deleted afterwards; no labels, so no scores, only what it would alert on). Uses the pool's judge at half the camera's hourly cap. 10 tests an hour per user, one at a time per watch.\n\nScopes: watches:write.",
       "method": "POST",
       "url": "{{ _.baseUrl }}/api/watches/{{ _.watchId }}/tests",
       "parameters": [],
@@ -3175,6 +3176,54 @@
       "metaSortKey": -861
     },
     {
+      "_id": "req_4be7750c1000e29f",
+      "_type": "request",
+      "parentId": "fld_d07ed0a9cb451eda",
+      "name": "Delete a named zone (or, with ?cameraId=, its polygon on one camera) (advanced)",
+      "description": "operationId: deleteSiteZone\n\nDelete a named zone (or, with ?cameraId=, its polygon on one camera) (advanced)\n\nScopes: context:write, watches:delete.\n\nDestructive: also needs watches:delete (unless noted in the API description).",
+      "method": "DELETE",
+      "url": "{{ _.baseUrl }}/api/sites/{{ _.siteId }}/zones/{{ _.zoneId }}",
+      "parameters": [
+        {
+          "name": "cameraId",
+          "value": "",
+          "disabled": true
+        }
+      ],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.apiKey }}"
+      },
+      "metaSortKey": -860
+    },
+    {
+      "_id": "req_1131bd629753035e",
+      "_type": "request",
+      "parentId": "fld_d07ed0a9cb451eda",
+      "name": "Draw or change one named zone on one camera (advanced): JSON `{cameraId, polygon: [{x, y}, ...], label?, aliases?}`, points are fractions of the picture, 0 to 1 from the top left",
+      "description": "operationId: putSiteZone\n\nDraw or change one named zone on one camera (advanced): JSON `{cameraId, polygon: [{x, y}, ...], label?, aliases?}`, points are fractions of the picture, 0 to 1 from the top left\n\nScopes: context:write.",
+      "method": "PUT",
+      "url": "{{ _.baseUrl }}/api/sites/{{ _.siteId }}/zones/{{ _.zoneId }}",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.apiKey }}"
+      },
+      "metaSortKey": -859
+    },
+    {
       "_id": "req_f80345e330e99d28",
       "_type": "request",
       "parentId": "fld_d07ed0a9cb451eda",
@@ -3204,7 +3253,7 @@
         "type": "bearer",
         "token": "{{ _.apiKey }}"
       },
-      "metaSortKey": -860
+      "metaSortKey": -858
     },
     {
       "_id": "fld_05e48074ddb8eaef",
@@ -3213,7 +3262,7 @@
       "name": "uploads",
       "description": "",
       "environment": {},
-      "metaSortKey": -859
+      "metaSortKey": -857
     },
     {
       "_id": "req_05d06f40985b4bbe",
@@ -3234,7 +3283,7 @@
         "type": "bearer",
         "token": "{{ _.apiKey }}"
       },
-      "metaSortKey": -858
+      "metaSortKey": -856
     },
     {
       "_id": "req_be30db6079eca09a",
@@ -3263,7 +3312,7 @@
         "type": "bearer",
         "token": "{{ _.apiKey }}"
       },
-      "metaSortKey": -857
+      "metaSortKey": -855
     },
     {
       "_id": "req_f492ed94a3c87233",
@@ -3284,7 +3333,7 @@
         "type": "bearer",
         "token": "{{ _.apiKey }}"
       },
-      "metaSortKey": -856
+      "metaSortKey": -854
     },
     {
       "_id": "req_608e266ea9df0395",
@@ -3305,7 +3354,7 @@
         "type": "bearer",
         "token": "{{ _.apiKey }}"
       },
-      "metaSortKey": -855
+      "metaSortKey": -853
     },
     {
       "_id": "req_33675fb683c9b783",
@@ -3334,7 +3383,7 @@
         "type": "bearer",
         "token": "{{ _.apiKey }}"
       },
-      "metaSortKey": -854
+      "metaSortKey": -852
     },
     {
       "_id": "req_8af209fd12c52935",
@@ -3355,7 +3404,7 @@
         "type": "bearer",
         "token": "{{ _.apiKey }}"
       },
-      "metaSortKey": -853
+      "metaSortKey": -851
     },
     {
       "_id": "req_92b0b5da706878b9",
@@ -3376,7 +3425,7 @@
         "type": "bearer",
         "token": "{{ _.apiKey }}"
       },
-      "metaSortKey": -852
+      "metaSortKey": -850
     },
     {
       "_id": "req_999d41f2e855d57d",
@@ -3405,7 +3454,7 @@
         "type": "bearer",
         "token": "{{ _.apiKey }}"
       },
-      "metaSortKey": -851
+      "metaSortKey": -849
     },
     {
       "_id": "req_9e9b9a4299df0e6f",
@@ -3426,7 +3475,7 @@
         "type": "bearer",
         "token": "{{ _.apiKey }}"
       },
-      "metaSortKey": -850
+      "metaSortKey": -848
     },
     {
       "_id": "fld_4327e26a53c9b44c",
@@ -3435,7 +3484,7 @@
       "name": "identity",
       "description": "",
       "environment": {},
-      "metaSortKey": -849
+      "metaSortKey": -847
     },
     {
       "_id": "req_0dd7ba435fb93b7a",
@@ -3456,7 +3505,7 @@
         "type": "bearer",
         "token": "{{ _.apiKey }}"
       },
-      "metaSortKey": -848
+      "metaSortKey": -846
     }
   ]
 }
